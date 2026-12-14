@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Tiện ích Nội bộ - Khoa YHCT / Chi bộ 11</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- ExcelJS (hỗ trợ đầy đủ định dạng font Times New Roman, viền ô, merge cell và chèn ảnh) -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <!-- Tesseract.js (OCR nhận diện tiếng Việt trực tiếp trên trình duyệt) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .tab-btn.active {
+      background-color: #b91c1c;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+    .dropzone-active {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-red-800 via-red-700 to-red-800 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="text-xs uppercase tracking-wider text-red-200 font-semibold">Đảng bộ Bộ phận Bệnh viện Đa khoa Bình Dương • Khoa YHCT</div>
+        <h1 class="text-xl md:text-2xl font-bold flex items-center gap-2 mt-0.5">
+          <span>🇻🇳</span> Cổng Tiện Ích & Công Cụ Hỗ Trợ Nghiệp Vụ
+        </h1>
+      </div>
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2">
+        <button onclick="switchTab('tab-bc-dang')" id="btn-tab-bc-dang" class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold border border-red-400/40 bg-red-900/40 hover:bg-red-600 transition cursor-pointer shadow-sm">
+          📋 Tạo BC minh chứng Đảng
+        </button>
+        <button onclick="switchTab('tab-huong-dan')" id="btn-tab-huong-dan" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-red-400/40 bg-red-900/40 text-red-100 hover:bg-red-600 transition cursor-pointer">
+          📖 Hướng dẫn & Tích hợp thêm
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- TAB 1: TẠO BC MINH CHỨNG ĐẢNG -->
+    <section id="tab-bc-dang" class="space-y-6">
+      
+      <!-- Cấu hình tiêu đề báo cáo -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-red-800">Tạo BC minh chứng Đảng (Tự động nhận diện ảnh & xuất Excel)</h2>
+            <p class="text-sm text-slate-500">Tải file Excel danh sách mẫu (hoặc dùng danh sách mặc định Chi bộ 11) + thả toàn bộ ảnh chụp màn hình / ảnh Zalo vào.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="downloadSampleTemplate()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 font-medium text-slate-700 cursor-pointer">
+              ⬇️ Tải file Excel mẫu chuẩn
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tên cuộc thi / Đợt học tập (Dòng 6)</label>
+            <input type="text" id="cfg-contest" value="TÌM HIỂU NGHỊ QUYẾT ĐẠI HỘI XIV " class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Đợt / Lần thi (Dòng 7)</label>
+            <input type="text" id="cfg-round" value="LẦN 1" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Ngày ký báo cáo (Dòng 2)</label>
+            <input type="text" id="cfg-date" value="TP. Hồ Chí Minh, ngày 12 tháng 12 năm 2026" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Người lập bảng (Dòng 31)</label>
+            <input type="text" id="cfg-creator" value="BÙI ANH TUẤN" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Khu vực tải file -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Cột trái: Upload Excel & Ảnh -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Bước 1: File Excel -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-slate-800">1. Danh sách Đảng viên (.xlsx)</span>
+              <span id="excel-status" class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-medium">Đang dùng DS mặc định (14 đ/c)</span>
+            </div>
+            <label id="excel-dropzone" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:border-red-400 hover:bg-red-50/30 transition">
+              <span class="text-2xl mb-1">📊</span>
+              <span class="text-sm font-medium text-slate-700">Chọn hoặc kéo thả file Excel danh sách</span>
+              <span class="text-xs text-slate-400 mt-0.5">(Bỏ qua nếu dùng danh sách 14 đ/c Chi bộ 11 có sẵn)</span>
+              <input type="file" id="excel-input" accept=".xlsx" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Bước 2: Ảnh minh chứng -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-slate-800">2. Ảnh kết quả thi / Ảnh Zalo</span>
+              <span id="img-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">0 ảnh</span>
+            </div>
+            <label id="img-dropzone" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-6 text-center cursor-pointer hover:border-red-400 hover:bg-red-50/30 transition">
+              <span class="text-3xl mb-2">🖼️</span>
+              <span class="text-sm font-semibold text-slate-700">Kéo thả hoặc nhấn để chọn nhiều ảnh cùng lúc</span>
+              <span class="text-xs text-slate-500 mt-1">Hỗ trợ ảnh chụp màn hình điện thoại & ảnh chụp tin nhắn nhóm Zalo (.jpg, .png)</span>
+              <input type="file" id="img-input" accept="image/*" multiple class="hidden" />
+            </label>
+
+            <!-- Tùy chọn nguồn thời gian fallback -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+              <span>Nếu ảnh không rõ dòng giờ thi:</span>
+              <select id="time-fallback-mode" class="border border-slate-300 rounded px-2 py-1 bg-white text-slate-700">
+                <option value="zalo">Lấy giờ gửi tin nhắn Zalo trên ảnh</option>
+                <option value="file">Lấy giờ lưu file ảnh</option>
+                <option value="empty">Để trống để nhập tay</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Nút chạy xử lý -->
+          <button id="btn-process" onclick="processAllImages()" disabled class="w-full py-3.5 px-5 rounded-xl bg-red-700 hover:bg-red-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>⚙️</span> <span id="btn-process-text">Bắt đầu nhận diện & Cắt ảnh minh chứng</span>
+          </button>
+
+          <!-- Thanh tiến trình -->
+          <div id="progress-box" class="hidden bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="flex justify-between text-xs font-semibold text-slate-700">
+              <span id="progress-label">Đang khởi tạo bộ đọc chữ tiếng Việt...</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div id="progress-bar" class="bg-red-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng xem trước & Xuất file -->
+        <div class="lg:col-span-7 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">Bảng kiểm tra kết quả trước khi xuất Excel</h3>
+              <p class="text-xs text-slate-500">Có thể sửa trực tiếp thời gian hoặc thay ảnh minh chứng từng dòng nếu cần.</p>
+            </div>
+            <button id="btn-export" onclick="exportFormattedExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer shrink-0">
+              <span>📥</span> Xuất file Excel hoàn chỉnh
+            </button>
+          </div>
+
+          <!-- Thống kê nhanh -->
+          <div class="grid grid-cols-3 gap-3 my-4 text-center">
+            <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200/70">
+              <div class="text-xs text-slate-500">Tổng Đảng viên</div>
+              <div id="stat-total" class="text-lg font-bold text-slate-800">14</div>
+            </div>
+            <div class="bg-emerald-50 rounded-lg p-2.5 border border-emerald-200/70">
+              <div class="text-xs text-emerald-700">Đã khớp minh chứng</div>
+              <div id="stat-matched" class="text-lg font-bold text-emerald-700">0</div>
+            </div>
+            <div class="bg-amber-50 rounded-lg p-2.5 border border-amber-200/70">
+              <div class="text-xs text-amber-700">Chưa có ảnh</div>
+              <div id="stat-missing" class="text-lg font-bold text-amber-700">14</div>
+            </div>
+          </div>
+
+          <!-- Bảng dữ liệu -->
+          <div class="overflow-x-auto flex-1 border border-slate-200 rounded-lg">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-2.5 text-center w-10">STT</th>
+                  <th class="py-2.5 px-3">Họ tên đảng viên</th>
+                  <th class="py-2.5 px-2.5 text-center">Số CCCD</th>
+                  <th class="py-2.5 px-3 text-center">Thời gian tham gia</th>
+                  <th class="py-2.5 px-3 text-center w-36">Minh chứng</th>
+                </tr>
+              </thead>
+              <tbody id="preview-tbody" class="divide-y divide-slate-200">
+                <!-- Render bằng JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: HƯỚNG DẪN ĐƯA LÊN GITHUB PAGES & MỞ RỘNG -->
+    <section id="tab-huong-dan" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-5 max-w-4xl mx-auto">
+      <h2 class="text-xl font-bold text-red-800 border-b pb-3">Hướng dẫn đưa trang web lên GitHub Pages miễn phí</h2>
+      <ol class="list-decimal list-inside space-y-3 text-sm text-slate-700 leading-relaxed">
+        <li><strong>Lưu file mã nguồn:</strong> Tải file <code>index.html</code> này về máy tính.</li>
+        <li><strong>Tạo kho lưu trữ trên GitHub:</strong> Đăng nhập <a href="https://github.com" target="_blank" class="text-red-700 underline font-semibold">GitHub.com</a> &rarr; nhấn dấu <code>+</code> góc trên bên phải &rarr; chọn <strong>New repository</strong> &rarr; đặt tên (ví dụ: <code>chibo11</code> hoặc <code>yhct</code>) &rarr; chọn <strong>Public</strong> &rarr; nhấn <strong>Create repository</strong>.</li>
+        <li><strong>Tải file lên:</strong> Nhấn <strong>uploading an existing file</strong> &rarr; kéo thả file <code>index.html</code> vào &rarr; nhấn <strong>Commit changes</strong>.</li>
+        <li><strong>Bật GitHub Pages:</strong> Vào tab <strong>Settings</strong> &rarr; chọn mục <strong>Pages</strong> ở cột bên trái &rarr; tại mục <em>Branch</em> chọn <code>main</code> (thư mục <code>/root</code>) &rarr; nhấn <strong>Save</strong>. Sau 1–2 phút, trang web sẽ hoạt động tại địa chỉ <code>https://&lt;tên-tài-khoản&gt;.github.io/&lt;tên-kho&gt;/</code>.</li>
+      </ol>
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs text-amber-900 space-y-1">
+        <div class="font-bold">💡 Mẹo tích hợp thêm các công cụ khác vào cùng trang web này:</div>
+        <p>Trang web đã được thiết kế sẵn thanh điều hướng dạng thẻ (Tab) ở phía trên. Khi cần thêm công cụ mới (như Tra cứu mã YHCT - ICD10, Bảng điểm 83 tiêu chí chất lượng...), bạn chỉ cần thêm 1 nút <code>&lt;button&gt;</code> trên thanh <code>&lt;nav&gt;</code> và 1 khối <code>&lt;section&gt;</code> tương ứng trong file <code>index.html</code> là dùng chung một đường link duy nhất.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+    Chi bộ 11 • Đảng bộ Bộ phận Bệnh viện Đa khoa Bình Dương — Công cụ xử lý hoàn toàn trên trình duyệt, bảo mật dữ liệu nội bộ.
+  </footer>
+
+  <!-- Canvas ẩn phục vụ cắt ảnh -->
+  <canvas id="crop-canvas" class="hidden"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU DANH SÁCH MẶC ĐỊNH CHI BỘ 11 (Đúng thứ tự & CCCD chuẩn)
+    // =========================================================================
+    const DEFAULT_MEMBERS = [
+      { stt: 1, chibo: "Chi bộ 11", name: "Nguyễn Văn Nam", cccd: "004067003575", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 2, chibo: "Chi bộ 11", name: "Bùi Thanh Xuân", cccd: "074178001604", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 3, chibo: "Chi bộ 11", name: "Nguyễn Thanh Trúc", cccd: "046075004800", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 4, chibo: "Chi bộ 11", name: "Hoàng Thị Thu", cccd: "038185050459", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 5, chibo: "Chi bộ 11", name: "Nguyễn Bình Phương Trúc", cccd: "074195008135", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 6, chibo: "Chi bộ 11", name: "Trần Thị Ngọc Hà", cccd: "074187002152", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 7, chibo: "Chi bộ 11", name: "Huỳnh Ngọc Thư", cccd: "084193000546", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 8, chibo: "Chi bộ 11", name: "Mai Thị Hương", cccd: "070187001692", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 9, chibo: "Chi bộ 11", name: "Danh Vinh", cccd: "091092010232", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 10, chibo: "Chi bộ 11", name: "Hoàng Văn Lợi", cccd: "035081015587", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 11, chibo: "Chi bộ 11", name: "Tô Tuấn Anh", cccd: "074078012051", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 12, chibo: "Chi bộ 11", name: "Bùi Anh Tuấn", cccd: "068089003387", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 13, chibo: "Chi bộ 11", name: "Lê Thị Ngọc Huệ", cccd: "045187007575", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
+      { stt: 14, chibo: "Chi bộ 11", name: "Đinh Văn Đạo", cccd: "044092012344", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" }
+    ];
+
+    let membersData = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+    let uploadedImages = [];
+
+    // =========================================================================
+    // 2. CHUYỂN TAB & TIỆN ÍCH CHUẨN HÓA TIẾNG VIỆT
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-red-100');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.add('active');
+      activeBtn.classList.remove('text-red-100');
+    }
+
+    function normalizeVN(str) {
+      if (!str) return "";
+      return str.normalize('NFC')
+        .toLowerCase()
+        .replace(/[^a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Tính độ tương đồng Levenshtein để bắt chính xác kể cả khi OCR nhầm 1-2 dấu thanh
+    function similarity(s1, s2) {
+      const a = normalizeVN(s1), b = normalizeVN(s2);
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      const matrix = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) matrix[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          matrix[i][j] = Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + cost);
+        }
+      }
+      return 1 - matrix[a.length][b.length] / Math.max(a.length, b.length);
+    }
+
+    function findBestMemberMatch(extractedText) {
+      const clean = normalizeVN(extractedText);
+      let bestIdx = -1;
+      let bestScore = 0;
+      membersData.forEach((m, idx) => {
+        const mNorm = normalizeVN(m.name);
+        if (clean.includes(mNorm)) {
+          bestScore = 1.0;
+          bestIdx = idx;
+          return;
+        }
+        const score = similarity(clean, mNorm);
+        if (score > bestScore && score >= 0.72) {
+          bestScore = score;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    // =========================================================================
+    // 3. HIỂN THỊ BẢNG XEM TRƯỚC
+    // =========================================================================
+    function renderTable() {
+      const tbody = document.getElementById('preview-tbody');
+      tbody.innerHTML = "";
+      let matched = 0;
+
+      membersData.forEach((m, idx) => {
+        if (m.imgDataUrl || m.time) matched++;
+        const tr = document.createElement('tr');
+        tr.className = m.imgDataUrl ? "bg-emerald-50/30 hover:bg-emerald-50/60" : "hover:bg-slate-50";
+        tr.innerHTML = `
+          <td class="py-2 px-2.5 text-center font-medium text-slate-600">${idx + 1}</td>
+          <td class="py-2 px-3 font-semibold text-slate-800">${m.name}</td>
+          <td class="py-2 px-2.5 text-center text-xs font-mono text-slate-600">${m.cccd}</td>
+          <td class="py-2 px-2 text-center">
+            <input type="text" value="${m.time}" placeholder="HH:MM:SS DD/MM/YYYY"
+              onchange="updateMemberTime(${idx}, this.value)"
+              class="w-40 text-center text-xs px-2 py-1.5 border border-slate-300 rounded focus:border-red-500 outline-none bg-white" />
+          </td>
+          <td class="py-2 px-2 text-center">
+            ${m.imgDataUrl
+              ? `<div class="relative inline-block group">
+                   <img src="${m.imgDataUrl}" class="h-14 mx-auto rounded border border-slate-300 shadow-xs object-contain bg-white" />
+                   <button onclick="clearMemberEvidence(${idx})" title="Xóa ảnh này" class="hidden group-hover:flex absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-600 text-white rounded-full text-xs items-center justify-center cursor-pointer">×</button>
+                 </div>`
+              : `<label class="inline-block text-xs px-2.5 py-1 rounded border border-dashed border-slate-300 text-slate-500 hover:border-red-400 hover:text-red-700 cursor-pointer">
+                   + Chọn ảnh
+                   <input type="file" accept="image/*" class="hidden" onchange="manualUploadSingle(${idx}, this)" />
+                 </label>`
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('stat-total').textContent = membersData.length;
+      document.getElementById('stat-matched').textContent = matched;
+      document.getElementById('stat-missing').textContent = membersData.length - matched;
+    }
+
+    function updateMemberTime(idx, val) {
+      membersData[idx].time = val.trim();
+      renderTable();
+    }
+
+    function clearMemberEvidence(idx) {
+      membersData[idx].imgDataUrl = null;
+      membersData[idx].time = "";
+      renderTable();
+    }
+
+    // Cho phép chọn ảnh thủ công cho 1 đồng chí bất kỳ (tự động cắt gọn trung tâm)
+    function manualUploadSingle(idx, input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const cropped = cropEvidenceBox(img, 0.24, 0.66, 0.08, 0.92);
+          membersData[idx].imgDataUrl = cropped.dataUrl;
+          membersData[idx].imgW = cropped.w;
+          membersData[idx].imgH = cropped.h;
+          if (!membersData[idx].time) {
+            const d = new Date(file.lastModified);
+            membersData[idx].time = formatDateTime(d);
+          }
+          renderTable();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function formatDateTime(d) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    }
+
+    // =========================================================================
+    // 4. ĐỌC FILE EXCEL MẪU NẾU NGƯỜI DÙNG TẢI LÊN
+    // =========================================================================
+    document.getElementById('excel-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(buf);
+      const ws = workbook.worksheets[0];
+
+      // Đọc tiêu đề từ file mẫu nếu có
+      const c6 = ws.getCell('A6').value;
+      const c7 = ws.getCell('A7').value;
+      const c2 = ws.getCell('D2').value;
+      const c31 = ws.getCell('C31').value;
+      if (c6) document.getElementById('cfg-contest').value = String(c6);
+      if (c7) document.getElementById('cfg-round').value = String(c7);
+      if (c2) document.getElementById('cfg-date').value = String(c2);
+      if (c31) document.getElementById('cfg-creator').value = String(c31);
+
+      const newList = [];
+      for (let r = 10; r <= ws.rowCount; r++) {
+        const nameVal = ws.getCell(r, 3).value;
+        if (!nameVal) break;
+        const nameStr = typeof nameVal === 'object' ? (nameVal.text || '') : String(nameVal);
+        if (!nameStr.trim()) break;
+        const chiboVal = ws.getCell(r, 2).value || "Chi bộ 11";
+        const cccdVal = ws.getCell(r, 4).value || "";
+        const timeVal = ws.getCell(r, 5).value || "";
+        newList.push({
+          stt: newList.length + 1,
+          chibo: String(chiboVal).trim(),
+          name: nameStr.trim(),
+          cccd: String(cccdVal).trim(),
+          time: String(timeVal).trim(),
+          imgDataUrl: null,
+          imgW: 0,
+          imgH: 0,
+          note: ""
+        });
+      }
+
+      if (newList.length > 0) {
+        membersData = newList;
+        document.getElementById('excel-status').textContent = `Đã nạp ${newList.length} đ/c từ file`;
+        renderTable();
+      }
+    });
+
+    // =========================================================================
+    // 5. NHẬN DIỆN OCR & CẮT GỌN ẢNH MINH CHỨNG TỰ ĐỘNG
+    // =========================================================================
+    const imgInput = document.getElementById('img-input');
+    const imgDropzone = document.getElementById('img-dropzone');
+
+    imgInput.addEventListener('change', (e) => {
+      uploadedImages = Array.from(e.target.files);
+      updateImageSelectionUI();
+    });
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      imgDropzone.addEventListener(evt, e => { e.preventDefault(); imgDropzone.classList.add('dropzone-active'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      imgDropzone.addEventListener(evt, e => { e.preventDefault(); imgDropzone.classList.remove('dropzone-active'); });
+    });
+    imgDropzone.addEventListener('drop', e => {
+      const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+      if (files.length) {
+        uploadedImages = files;
+        updateImageSelectionUI();
+      }
+    });
+
+    function updateImageSelectionUI() {
+      document.getElementById('img-count-badge').textContent = `${uploadedImages.length} ảnh đã chọn`;
+      document.getElementById('btn-process').disabled = uploadedImages.length === 0;
+    }
+
+    // Cắt ảnh gọn theo tỷ lệ chuẩn hóa & thêm viền xám mảnh
+    function cropEvidenceBox(imgEl, yTopRatio, yBotRatio, xLeftRatio, xRightRatio) {
+      const w = imgEl.naturalWidth || imgEl.width;
+      const h = imgEl.naturalHeight || imgEl.height;
+      const sx = Math.max(0, Math.floor(w * xLeftRatio));
+      const sy = Math.max(0, Math.floor(h * yTopRatio));
+      const sw = Math.min(w - sx, Math.floor(w * (xRightRatio - xLeftRatio)));
+      const sh = Math.min(h - sy, Math.floor(h * (yBotRatio - yTopRatio)));
+
+      // Co giãn về chiều cao chuẩn 96px (giữ nguyên tỷ lệ khung hình như file mẫu)
+      const targetH = 96;
+      const scale = targetH / sh;
+      const targetW = Math.round(sw * scale);
+
+      const canvas = document.getElementById('crop-canvas');
+      canvas.width = targetW + 4;
+      canvas.height = targetH + 4;
+      const ctx = canvas.getContext('2d');
+
+      // Nền trắng & viền xám nhạt
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(imgEl, sx, sy, sw, sh, 2, 2, targetW, targetH);
+      ctx.strokeStyle = "#d2d2d2";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+
+      return {
+        dataUrl: canvas.toDataURL("image/png"),
+        w: canvas.width,
+        h: canvas.height
+      };
+    }
+
+    async function processAllImages() {
+      if (!uploadedImages.length) return;
+      const btn = document.getElementById('btn-process');
+      const progressBox = document.getElementById('progress-box');
+      const progressBar = document.getElementById('progress-bar');
+      const progressLabel = document.getElementById('progress-label');
+      const progressPct = document.getElementById('progress-pct');
+
+      btn.disabled = true;
+      progressBox.classList.remove('hidden');
+      progressLabel.textContent = "Đang tải mô hình nhận diện tiếng Việt (chỉ mất vài giây lần đầu)...";
+      progressBar.style.width = "5%";
+
+      const worker = await Tesseract.createWorker('vie');
+      const fallbackMode = document.getElementById('time-fallback-mode').value;
+
+      for (let i = 0; i < uploadedImages.length; i++) {
+        const file = uploadedImages[i];
+        const pct = Math.round(((i + 0.5) / uploadedImages.length) * 100);
+        progressLabel.textContent = `Đang đọc ảnh ${i + 1}/${uploadedImages.length}: ${file.name}`;
+        progressBar.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+
+        const dataUrl = await readFileAsDataURL(file);
+        const imgEl = await loadImage(dataUrl);
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+
+        const ret = await worker.recognize(dataUrl);
+        const lines = ret.data.lines || [];
+
+        // Tìm các dòng chứa "hoàn thành bài thi"
+        for (let lIdx = 0; lIdx < lines.length; lIdx++) {
+          const lineText = lines[lIdx].text || "";
+          const normLine = normalizeVN(lineText);
+
+          if (normLine.includes("hoan thanh bai thi") || normLine.includes("hoàn thành bài thi")) {
+            const rawNamePart = lineText.split(/đã hoàn thành|hoàn thành/i)[0].trim();
+            const memberIdx = findBestMemberMatch(rawNamePart);
+
+            if (memberIdx !== -1) {
+              // Quét 4 dòng ngay bên dưới để trích xuất thời gian hoàn thành (HH:MM:SS và DD/MM/YYYY)
+              let foundTime = "";
+              let foundDate = "";
+              let yBottomPx = lines[lIdx].bbox.y1;
+
+              for (let k = lIdx + 1; k < Math.min(lIdx + 6, lines.length); k++) {
+                const subText = lines[k].text || "";
+                const tMatch = subText.match(/(\d{1,2}:\d{2}:\d{2})/);
+                const dMatch = subText.match(/(\d{1,2}\/\d{2}\/\d{4})/);
+                if (tMatch && !foundTime) {
+                  foundTime = tMatch[1].padStart(8, '0');
+                  yBottomPx = lines[k].bbox.y1;
+                }
+                if (dMatch && !foundDate) {
+                  foundDate = dMatch[1];
+                  yBottomPx = lines[k].bbox.y1;
+                }
+              }
+
+              // Nếu ảnh không đủ dòng ngày/giờ thi -> dùng giờ tin nhắn Zalo trên ảnh (nếu chọn)
+              let finalTimeStr = "";
+              if (foundTime && foundDate) {
+                finalTimeStr = `${foundTime} ${foundDate}`;
+              } else if (foundTime) {
+                const today = new Date();
+                const dStr = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+                finalTimeStr = `${foundTime} ${dStr}`;
+              } else if (fallbackMode === "zalo") {
+                // Tìm giờ gửi tin nhắn Zalo dạng HH:MM trên ảnh
+                const fullText = ret.data.text || "";
+                const zaloTimes = [...fullText.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g)];
+                if (zaloTimes.length > 0) {
+                  const lastZalo = zaloTimes[zaloTimes.length - 1][0];
+                  const d = new Date(file.lastModified);
+                  const dStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+                  finalTimeStr = `${lastZalo}:00 ${dStr}`;
+                }
+              } else if (fallbackMode === "file") {
+                finalTimeStr = formatDateTime(new Date(file.lastModified));
+              }
+
+              // Tính vùng cắt gọn bao gồm: biểu tượng dấu tích xanh phía trên + họ tên + kết quả + thời điểm hoàn thành
+              const nameBbox = lines[lIdx].bbox;
+              const blockH = Math.max(60, yBottomPx - nameBbox.y0);
+              const yTopRatio = Math.max(0, (nameBbox.y0 - blockH * 1.45) / h);
+              const yBotRatio = Math.min(1, (yBottomPx + blockH * 0.25) / h);
+              const xCenter = (nameBbox.x0 + nameBbox.x1) / 2;
+              const halfSpan = Math.max((nameBbox.x1 - nameBbox.x0) * 0.72, w * 0.22);
+              const xLeftRatio = Math.max(0, (xCenter - halfSpan) / w);
+              const xRightRatio = Math.min(1, (xCenter + halfSpan) / w);
+
+              const cropped = cropEvidenceBox(imgEl, yTopRatio, yBotRatio, xLeftRatio, xRightRatio);
+
+              membersData[memberIdx].time = finalTimeStr;
+              membersData[memberIdx].imgDataUrl = cropped.dataUrl;
+              membersData[memberIdx].imgW = cropped.w;
+              membersData[memberIdx].imgH = cropped.h;
+            }
+          }
+        }
+      }
+
+      await worker.terminate();
+      progressBar.style.width = "100%";
+      progressPct.textContent = "100%";
+      progressLabel.textContent = "✅ Hoàn tất nhận diện & cắt ảnh minh chứng!";
+      btn.disabled = false;
+      renderTable();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise(res => {
+        const r = new FileReader();
+        r.onload = e => res(e.target.result);
+        r.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(src) {
+      return new Promise(res => {
+        const img = new Image();
+        img.onload = () => res(img);
+        img.src = src;
+      });
+    }
+
+    // =========================================================================
+    // 6. XUẤT FILE EXCEL CHUẨN ĐỊNH DẠNG CHI BỘ 11 (BẰNG EXCELJS)
+    // =========================================================================
+    async function buildFormattedWorkbook(includeEvidence) {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('Sheet1');
+
+      // Thiết lập độ rộng các cột A -> G chuẩn như file mẫu
+      ws.columns = [
+        { key: 'A', width: 6 },
+        { key: 'B', width: 11 },
+        { key: 'C', width: 25 },
+        { key: 'D', width: 16 },
+        { key: 'E', width: 24 },
+        { key: 'F', width: 18 },
+        { key: 'G', width: 11 }
+      ];
+
+      // Gộp ô tiêu đề hành chính
+      ws.mergeCells('A1:C1');
+      ws.mergeCells('A2:C2');
+      ws.mergeCells('D2:G2');
+      ws.mergeCells('A3:C3');
+      ws.mergeCells('A5:G5');
+      ws.mergeCells('A6:G6');
+      ws.mergeCells('A7:G7');
+
+      // Tiêu đề quốc hiệu & đơn vị
+      ws.getCell('A1').value = 'ĐẢNG BỘ SỞ Y TẾ TP. HỒ CHÍ MINH';
+      ws.getCell('A1').font = { name: 'Times New Roman', size: 14 };
+      ws.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle' };
+
+      ws.getCell('G1').value = 'ĐẢNG CỘNG SẢN VIỆT NAM';
+      ws.getCell('G1').font = { name: 'Times New Roman', size: 15, bold: true };
+      ws.getCell('G1').alignment = { horizontal: 'right', vertical: 'middle' };
+
+      ws.getCell('A2').value = 'ĐẢNG ỦY BỘ PHẬN \nBỆNH VIỆN ĐA KHOA BÌNH DƯƠNG';
+      ws.getCell('A2').font = { name: 'Times New Roman', size: 14, bold: true };
+      ws.getCell('A2').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+
+      ws.getCell('D2').value = document.getElementById('cfg-date').value;
+      ws.getCell('D2').font = { name: 'Times New Roman', size: 14, italic: true };
+      ws.getCell('D2').alignment = { horizontal: 'right', vertical: 'middle' };
+
+      ws.getCell('A3').value = 'CHI BỘ 11\n*';
+      ws.getCell('A3').font = { name: 'Times New Roman', size: 14, bold: true };
+      ws.getCell('A3').alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+
+      ws.getCell('A5').value = 'DANH SÁCH HỒ SƠ ĐẢNG VIÊN THAM GIA THI TRỰC TUYẾN';
+      ws.getCell('A5').font = { name: 'Times New Roman', size: 14, bold: true };
+      ws.getCell('A5').alignment = { horizontal: 'center', vertical: 'middle' };
+
+      ws.getCell('A6').value = document.getElementById('cfg-contest').value;
+      ws.getCell('A6').font = { name: 'Times New Roman', size: 14, bold: true };
+      ws.getCell('A6').alignment = { horizontal: 'center', vertical: 'middle' };
+
+      ws.getCell('A7').value = document.getElementById('cfg-round').value;
+      ws.getCell('A7').font = { name: 'Times New Roman', size: 14, bold: true };
+      ws.getCell('A7').alignment = { horizontal: 'center', vertical: 'middle' };
+
+      // Chiều cao các dòng đầu
+      ws.getRow(1).height = 20;
+      ws.getRow(2).height = 43;
+      ws.getRow(3).height = 36;
+      ws.getRow(5).height = 20;
+      ws.getRow(6).height = 20;
+      ws.getRow(7).height = 20;
+
+      // Dòng 9: Tiêu đề bảng
+      const headers = ['STT', 'Tên chi bộ', 'Họ tên đảng viên', 'Số CCCD', 'Thời gian tham gia', 'Minh Chứng', 'Ghi chú'];
+      const headerRow = ws.getRow(9);
+      headerRow.height = 32;
+      const thinBorder = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+
+      headers.forEach((hText, i) => {
+        const cell = headerRow.getCell(i + 1);
+        cell.value = hText;
+        cell.font = { name: 'Times New Roman', size: 12, bold: true };
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+        cell.border = thinBorder;
+      });
+
+      // Các dòng dữ liệu Đảng viên (từ dòng 10)
+      membersData.forEach((m, idx) => {
+        const rNum = 10 + idx;
+        const row = ws.getRow(rNum);
+        row.height = (includeEvidence && m.imgDataUrl) ? 78 : 26;
+
+        const vals = [
+          idx === 0 ? 1 : { formula: `A${rNum - 1}+1` },
+          m.chibo,
+          m.name,
+          m.cccd,
+          includeEvidence ? m.time : '',
+          '',
+          m.note || ''
+        ];
+
+        vals.forEach((v, cIdx) => {
+          const cell = row.getCell(cIdx + 1);
+          cell.value = v;
+          cell.font = { name: 'Times New Roman', size: 12, bold: cIdx === 6 };
+          cell.alignment = {
+            horizontal: cIdx === 2 ? 'left' : 'center',
+            vertical: 'middle',
+            wrapText: true
+          };
+          cell.border = thinBorder;
+        });
+
+        // Chèn ảnh minh chứng vào cột F (col index = 5 theo hệ 0-based)
+        if (includeEvidence && m.imgDataUrl) {
+          const imgId = wb.addImage({
+            base64: m.imgDataUrl,
+            extension: 'png'
+          });
+          ws.addImage(imgId, {
+            tl: { col: 5.08, row: rNum - 1 + 0.04 },
+            ext: { width: m.imgW || 102, height: m.imgH || 96 },
+            editAs: 'oneCell'
+          });
+        }
+      });
+
+      // Phần chữ ký cuối bảng
+      const signStart = 10 + membersData.length + 1;
+      ws.mergeCells(`E${signStart}:G${signStart}`);
+      ws.mergeCells(`E${signStart + 1}:G${signStart + 1}`);
+
+      const cCreatorTitle = ws.getCell(`C${signStart}`);
+      cCreatorTitle.value = 'NGƯỜI LẬP BẢNG';
+      cCreatorTitle.font = { name: 'Times New Roman', size: 14, bold: true };
+      cCreatorTitle.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      const cBranchTitle = ws.getCell(`E${signStart}`);
+      cBranchTitle.value = 'T/M CHI BỘ';
+      cBranchTitle.font = { name: 'Times New Roman', size: 14, bold: true };
+      cBranchTitle.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      const cSecTitle = ws.getCell(`E${signStart + 1}`);
+      cSecTitle.value = 'BÍ THƯ';
+      cSecTitle.font = { name: 'Times New Roman', size: 14 };
+      cSecTitle.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      const cCreatorName = ws.getCell(`C${signStart + 6}`);
+      cCreatorName.value = document.getElementById('cfg-creator').value;
+      cCreatorName.font = { name: 'Times New Roman', size: 12, bold: true };
+      cCreatorName.alignment = { horizontal: 'center', vertical: 'middle' };
+
+      return wb;
+    }
+
+    async function exportFormattedExcel() {
+      const wb = await buildFormattedWorkbook(true);
+      const buffer = await wb.xlsx.writeBuffer();
+      const roundSlug = normalizeVN(document.getElementById('cfg-round').value).replace(/\s+/g, '_').toUpperCase() || 'LAN_1';
+      triggerDownload(buffer, `BC_THAM_GIA_NQ_DH_XIV_${roundSlug}_CHI_BO_11.xlsx`);
+    }
+
+    async function downloadSampleTemplate() {
+      const wb = await buildFormattedWorkbook(false);
+      const buffer = await wb.xlsx.writeBuffer();
+      triggerDownload(buffer, `MAU_DS_DANG_VIEN_CHI_BO_11.xlsx`);
+    }
+
+    function triggerDownload(buffer, filename) {
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Khởi tạo bảng ban đầu
+    renderTable();
+  </script>
+</body>
+</html>
