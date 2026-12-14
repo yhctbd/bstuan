@@ -36,11 +36,14 @@
       </div>
       <!-- Navigation Tabs -->
       <nav class="flex flex-wrap gap-2">
-        <button onclick="switchTab('tab-bc-dang')" id="btn-tab-bc-dang" class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold border border-red-400/40 bg-red-900/40 hover:bg-red-600 transition cursor-pointer shadow-sm">
+        <button onclick="switchTab('tab-thuoc-tp')" id="btn-tab-thuoc-tp" class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold border border-red-400/40 bg-red-900/40 hover:bg-red-600 transition cursor-pointer shadow-sm">
+          💊 Tra cứu thuốc Thành Phẩm
+        </button>
+        <button onclick="switchTab('tab-bc-dang')" id="btn-tab-bc-dang" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-red-400/40 bg-red-900/40 text-red-100 hover:bg-red-600 transition cursor-pointer">
           📋 Tạo BC minh chứng Đảng
         </button>
         <button onclick="switchTab('tab-huong-dan')" id="btn-tab-huong-dan" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold border border-red-400/40 bg-red-900/40 text-red-100 hover:bg-red-600 transition cursor-pointer">
-          📖 Hướng dẫn & Tích hợp thêm
+          📖 Hướng dẫn GitHub
         </button>
       </nav>
     </div>
@@ -49,8 +52,145 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
+    <!-- TAB 0: TRA CỨU THUỐC THÀNH PHẨM YHCT (CS1 & CS2) -->
+    <section id="tab-thuoc-tp" class="space-y-5">
+      
+      <!-- Thanh điều khiển chọn cơ sở + tìm kiếm + nút thêm thuốc -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-red-800 flex items-center gap-2">
+              <span>💊</span> Tra cứu Hướng dẫn kê Thuốc Thành Phẩm YHCT
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Chuyển đổi nhanh danh mục thuốc thực tế tại từng cơ sở khám bệnh của Bệnh viện Đa khoa Bình Dương.</p>
+          </div>
+
+          <!-- Bộ chuyển đổi CS1 / CS2 -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start lg:self-auto">
+            <button onclick="selectFacility('CS1')" id="btn-facility-CS1" class="px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer bg-red-700 text-white shadow-xs">
+              🏥 Cơ sở 1 (Phú Lợi) <span id="count-CS1" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-red-900/40">23</span>
+            </button>
+            <button onclick="selectFacility('CS2')" id="btn-facility-CS2" class="px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer text-slate-700 hover:text-red-700">
+              🏥 Cơ sở 2 (Bắc Tân Uyên) <span id="count-CS2" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">72</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô tìm kiếm & Nút hành động -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400">🔍</span>
+            <input type="text" id="drug-search-input" oninput="renderDrugList()"
+              placeholder="Gõ tên thuốc, hoạt chất, triệu chứng chỉ định (vd: viêm gan, mất ngủ, xương khớp, dạ dày...)..."
+              class="w-full pl-9 pr-9 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none bg-slate-50 focus:bg-white transition" />
+            <button onclick="clearDrugSearch()" id="btn-clear-search" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 text-sm cursor-pointer">✕</button>
+          </div>
+
+          <!-- Lọc nhanh nhóm bệnh thường gặp -->
+          <select id="drug-quick-filter" onchange="applyQuickFilter(this.value)" class="px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white text-slate-700 outline-none focus:border-red-500">
+            <option value="">-- Lọc nhanh theo nhóm bệnh --</option>
+            <option value="gan">Gan mật / Giải độc / Mụn nhọt</option>
+            <option value="ngu">An thần / Mất ngủ / Tim hồi hộp</option>
+            <option value="khop">Cơ xương khớp / Phong thấp / TK tọa</option>
+            <option value="tieu hoa">Tiêu hóa / Dạ dày / Đại tràng</option>
+            <option value="ho">Ho / Viêm họng / Xoang / Hô hấp</option>
+            <option value="tri">Trĩ / Táo bón / Giãn tĩnh mạch</option>
+            <option value="bo">Bổ khí huyết / Thận hư / Suy nhược</option>
+          </select>
+
+          <button onclick="toggleAddDrugModal(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+            <span>➕</span> Thêm / Cập nhật thuốc mới
+          </button>
+        </div>
+
+        <!-- Thanh công cụ quản lý dữ liệu bổ sung -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-500 border-t border-slate-100">
+          <div id="drug-result-summary">Đang hiển thị danh mục thuốc Cơ sở 1 (Phú Lợi)</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="exportDrugsExcel()" class="text-emerald-700 hover:underline font-semibold cursor-pointer">📥 Xuất Excel danh mục hiện tại</button>
+            <button onclick="exportDrugsBackupJson()" class="text-slate-600 hover:underline cursor-pointer">💾 Sao lưu JSON</button>
+            <label class="text-slate-600 hover:underline cursor-pointer">
+              📂 Nạp file JSON
+              <input type="file" accept=".json" class="hidden" onchange="importDrugsBackupJson(this)" />
+            </label>
+            <button onclick="resetCustomDrugs()" class="text-red-600 hover:underline cursor-pointer" title="Khôi phục về danh sách gốc ban đầu">↺ Khôi phục gốc</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách thẻ thuốc (Cards) & Bảng chi tiết -->
+      <div id="drug-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Render tự động bằng JS -->
+      </div>
+
+      <!-- MODAL THÊM / SỬA THUỐC THÀNH PHẨM -->
+      <div id="modal-add-drug" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-2xl w-full overflow-hidden animate-fadeIn">
+          <div class="bg-red-800 text-white px-5 py-3.5 flex items-center justify-between">
+            <h3 id="modal-drug-title" class="font-bold text-base">➕ Thêm thuốc thành phẩm mới</h3>
+            <button onclick="toggleAddDrugModal(false)" class="text-red-200 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+          </div>
+          <form id="form-add-drug" onsubmit="saveDrugForm(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+            <input type="hidden" id="edit-drug-index" value="-1" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Áp dụng cho cơ sở *</label>
+                <select id="f-drug-facility" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                  <option value="CS1">Cơ sở 1 (Phú Lợi)</option>
+                  <option value="CS2">Cơ sở 2 (Bắc Tân Uyên)</option>
+                  <option value="BOTH">Cả 2 cơ sở (CS1 & CS2)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tên thuốc thành phẩm *</label>
+                <input type="text" id="f-drug-name" required placeholder="VD: Hoạt huyết dưỡng não - F" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Thành phần / Hoạt chất</label>
+                <input type="text" id="f-drug-ingredient" placeholder="VD: Cao khô lá bạch quả 40mg; Đinh lăng 75mg" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ĐVT & Quy cách</label>
+                <input type="text" id="f-drug-packaging" placeholder="VD: Viên - Lọ 40V" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Liều dùng & Cách dùng *</label>
+              <textarea id="f-drug-dosage" rows="2" required placeholder="VD: NL: 2 viên x 2-3 lần/ngày sau ăn" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Chỉ định điều trị *</label>
+              <textarea id="f-drug-indication" rows="3" required placeholder="Nhập các chứng bệnh, triệu chứng chỉ định..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-red-700 mb-1">Chống chỉ định / Thận trọng</label>
+                <textarea id="f-drug-contra" rows="2" placeholder="VD: PNMT, trẻ em dưới 12 tuổi..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú kê đơn / Phát thuốc</label>
+                <textarea id="f-drug-note" rows="2" placeholder="VD: Dùng được cho PNCT / Kê 10 ngày dễ phát thuốc" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:border-red-500 outline-none"></textarea>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <button type="button" onclick="toggleAddDrugModal(false)" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Hủy</button>
+              <button type="submit" class="px-5 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-sm font-bold shadow-xs cursor-pointer">💾 Lưu thông tin thuốc</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
     <!-- TAB 1: TẠO BC MINH CHỨNG ĐẢNG -->
-    <section id="tab-bc-dang" class="space-y-6">
+    <section id="tab-bc-dang" class="hidden space-y-6">
       
       <!-- Cấu hình tiêu đề báo cáo -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
@@ -805,6 +945,300 @@
       a.click();
       URL.revokeObjectURL(url);
     }
+
+
+    // =========================================================================
+    // 7. DỮ LIỆU & CHỨC NĂNG TRA CỨU THUỐC THÀNH PHẨM YHCT (CS1 & CS2)
+    // =========================================================================
+    const INITIAL_DRUGS_CS1 = [{"stt": 1, "name": "Ajishi ( cao diệp hạ châu)", "ingredient": "", "dosage": "NL: 1 gói x 2-3", "indication": "Hỗ trợ điều trị viêm gan, mụn nhọt", "contraindication": "PNMT", "unit": "", "packaging": "", "note": ""}, {"stt": 2, "name": "Ampelop (chè dây)", "ingredient": "", "dosage": "2 viên x 3 sau ăn \n(30 ngày)", "indication": "Điều trị viêm loét dạ dày- hành tá tràng do tăng tiết acid dịch vị.\nDự phòng tái phát viêm loét dạ dày - hành tá tràng bao gồm do tăng tiết acid dịch vị và do Helicobacter pylori.\nPhối hợp với kháng sinh theo phác đồ điều trị được dùng trong các trường hợp viêm loét dạ dày - hành tá tràng có liên quan tới Helicobacter pylori.", "contraindication": "", "unit": "", "packaging": "", "note": ""}, {"stt": 3, "name": "Bách khớp thảo", "ingredient": "", "dosage": "NL: 3 viên x 3", "indication": "VKDT thể phong thấp nhiệt tý: sưng, nóng, đỏ, cứng khớp, đau lưng mỏi gối do phong thấp nhiệt", "contraindication": "Hư hàn", "unit": "", "packaging": "", "note": ""}, {"stt": 4, "name": "Bearbidan", "ingredient": "", "dosage": "NL: 2 viên x 2\nTE:  1 - 2 viên", "indication": "Bổ tâm, an thần, tim đập nhanh, hồi hộp, mất ngủ, hay quên, ngủ hay mê", "contraindication": "PNMT\nTrầm cảm", "unit": "", "packaging": "", "note": ""}, {"stt": 5, "name": "Cốm bổ tỳ gói 10gam", "ingredient": "", "dosage": "-NL: 1 gói x 3\n-TE 6 đến 14 tuổi: 3/4 gói x 3\n-TE dưới 6 tuổi:\n½ gói x 3", "indication": "Tăng cường chức năng tiêu hóa, nâng cao thể trạng và bổ khí. \nDùng cho trẻ em gặp các vấn đề như biếng ăn, chậm phát triển thể chất, còi xương, tiêu hóa kém, đi ngoài phân sống, tiêu chảy kéo dài, hoặc rối loạn hệ vi sinh đường ruột.", "contraindication": "Đái tháo đường\nTrẻ nhỏ < 30 tháng tuổi, trẻ từng bị động kinh, co giật vì sốt cao", "unit": "", "packaging": "", "note": ""}, {"stt": 6, "name": "Crila forte", "ingredient": "", "dosage": "-Điều trị TLT:\n 2 viên x 2 \n(8 tuần)\n-Điều trị u xơ tử cung:\nNgày uống 2 lần, lần thứ nhất 3 viên, lần thứ hai 2 viên (9 tuần)", "indication": "Điều trị phì đại lành tính tuyến tiền liệt. Giảm các triệu chứng đi tiểu khó, đi tiểu nhiều lần vào ban đêm\nĐiểu trị u xơ tử cung.", "contraindication": "", "unit": "", "packaging": "", "note": ""}, {"stt": 7, "name": "Đại tràng TP", "ingredient": "", "dosage": "NL và TE > 14t:\n1 gói x 3", "indication": "Đau bụng, đầy hơi, khó tiêu, kiết lỵ, Viêm đại tràng cấp mạn", "contraindication": "PNMT\nTE dưới 30 tháng", "unit": "", "packaging": "", "note": ""}, {"stt": 8, "name": "Garlicap", "ingredient": "", "dosage": "2 viên x 2 trước ăn", "indication": "Hạ cholesterol, triglyceride", "contraindication": "PNMT, RL đông máu", "unit": "", "packaging": "", "note": ""}, {"stt": 9, "name": "Gel tumegas ( bột nghệ vàng)", "ingredient": "", "dosage": "NL: 15 ml x 2-3", "indication": "Điều trị bệnh viêm loét dạ dày, tá tràng, vàng da, phụ nữ kinh nguyệt không đều, bế kinh ứ máu, thiếu máu.", "contraindication": "PNMT\nKhông dùng cho loét dạ dày do Helicobacter pylori.\nKhông dùng cho người thể nhiệt, đang có rối loạn đông máu, xuất huyết", "unit": "", "packaging": "", "note": ""}, {"stt": 10, "name": "Ho bổ phế chai 200ml", "ingredient": "", "dosage": "-NL: 15 ml  x 3\n-TE 3 - 7 tuổi: \n5ml x 3 \n-TE 8 - 12 tuổi: 10ml x 3", "indication": "Long đờm - giảm ho\nChữa các chứng ho do cảm cúm, viêm nhiễm nhẹ đường hô hấp trên", "contraindication": "Tiểu đường hạn chế dùng", "unit": "", "packaging": "", "note": ""}, {"stt": 11, "name": "Hoa stex (chai 90ml)", "ingredient": "", "dosage": "-NL và TE > 6t:\n15 ml x 3\n-TE 30th - 6 tuổi:\n5- 10 ml x 3", "indication": "Trị ho. Giảm ho trong viêm họng, viêm phế quản, viêm khí quản", "contraindication": "Đái tháo đường\nTE dưới 30 tháng", "unit": "", "packaging": "", "note": ""}, {"stt": 12, "name": "Hy đan", "ingredient": "", "dosage": "NL và TE >12t: \n10 hoàn x 3", "indication": "Đau TK tọa, TK liên sườn, xương khớp, tê mỏi tay chân", "contraindication": "PNMT, TE < 4 tuổi\nTiểu đường, âm hư, huyết nhiệt", "unit": "", "packaging": "", "note": ""}, {"stt": 13, "name": "Khang minh tỷ viêm nang", "ingredient": "", "dosage": "NL: 2 viên x 3\nTE: 1 viên x 3", "indication": "Cải thiện tình trạng viêm xoang, viêm mũi dị ứng, ngạt mũi, chảy nước mũi, nhức đầu, đau vùng trán và xương mặt do xoang, thường xuyên hắt hơi.", "contraindication": "", "unit": "", "packaging": "", "note": ""}, {"stt": 14, "name": "Khu phong trừ thấp BV", "ingredient": "", "dosage": "-NL và TE >16t:\n 6-8 viên x 3", "indication": "Phong hàn thấp gây đau nhức khớp cổ gáy, vai, lan 2 tay, chi trên, nặng nề", "contraindication": "", "unit": "", "packaging": "", "note": ""}, {"stt": 15, "name": "Mediphylamin ( bèo hoa dâu)", "ingredient": "", "dosage": "2 viên x 2-3", "indication": "Tăng cường thể lực, hỗ trợ điều trị ung thư, giảm tác dụng phụ khi điều trị xạ trị ung thư, giảm cholesterol", "contraindication": "", "unit": "", "packaging": "", "note": ""}, {"stt": 16, "name": "Mizho ( atiso, rau má)", "ingredient": "", "dosage": "1 viên x 3", "indication": "Điều trị tình trạng bệnh liên quan gan, mật, dị ứng, ngứa, mụn nhọt, ợ hơi\nGiảm nồng độ cholesterol máu cao\nGiảm táo bón", "contraindication": "Viêm tắc mật\nPNMT", "unit": "", "packaging": "", "note": ""}, {"stt": 17, "name": "Sáng mắt", "ingredient": "", "dosage": "NL: 3 viên x 2-3\nTE: 1 viên x 2-3", "indication": "Mờ mắt, nhức mắt, khô mắt, thị lực giảm, Mắt đỏ, nóng, xung huyết", "contraindication": "PNMT\nHàn chứng", "unit": "", "packaging": "", "note": ""}, {"stt": 18, "name": "Tiêu trĩ  Q ( bổ trung ích khí)", "ingredient": "", "dosage": "NL: 3 viên x 3\nTE 10-15 tuổi: 3 viên x 2", "indication": "Trĩ nội, trĩ ngoại và tình trạng táo bón gây chảy máu với các triệu chứng như đau rát vùng hậu môn, chảy máu, sa lồi búi trĩ.", "contraindication": "PNMT", "unit": "", "packaging": "", "note": ""}, {"stt": 19, "name": "Tobloods 250mg (cao khô Bèo hoa dâu)", "ingredient": "", "dosage": "2 viên x 2- 3", "indication": "Trẻ em và người lớn thiếu chất, tăng nhu cầu khoáng chất dinh dưỡng, suy nhược cơ thể, hỗ trợ điều trị ung thư", "contraindication": "", "unit": "", "packaging": "", "note": ""}, {"stt": 20, "name": "Trĩ Tomoko", "ingredient": "", "dosage": "2 viên x 3 \n(trong 1-2 tháng)", "indication": "Trĩ, đi ngoài ra máu, đại tràng táo nhiệt", "contraindication": "PNMT", "unit": "", "packaging": "", "note": ""}, {"stt": 21, "name": "Visahalovid\n(Rau má, diếp cá)", "ingredient": "", "dosage": "2 viên x 3", "indication": "Giãn tĩnh mạch, trĩ, táo bón, lợi tiểu, mát gan, giải độc", "contraindication": "PNMT", "unit": "", "packaging": "", "note": ""}, {"stt": 22, "name": "Xoang Gadoman", "ingredient": "", "dosage": "2 viên x 3", "indication": "Viêm xoang, nhức đầu, đau trước trán do xoang, hắt hơi liên tục, sổ mũi, nghẹt mũi, viêm mũi, viêm mũi dị ứng.", "contraindication": "PNMT\nTrẻ < 5 tuổi. \nNgười dương hư.\nNgười thể hàn, tỳ vị hư hàn.\nTrẻ tiền sử sốt co giật hoặc động kinh.", "unit": "", "packaging": "", "note": ""}, {"stt": 23, "name": "Xương khớp ĐDV", "ingredient": "", "dosage": "-NL và TE > 12t:\n2 viên x 3", "indication": "Phong thấp, đau lưng, đau TK tọa, đau các khớp, đau cột sống", "contraindication": "PNMT", "unit": "", "packaging": "", "note": ""}];
+    const INITIAL_DRUGS_CS2 = [{"stt": 1, "name": "Actiso - F", "ingredient": "Actiso (lá) 1975mg; Bột mịn dược liệu Actiso (lá) 25mg", "dosage": "2v x 2-3 lần", "indication": "Tiêu hóa kém, viêm gan, viêm túi mật, sỏi mật, hay bị dị ứng, mẫn ngứa, mỡ trong máu cao", "contraindication": "", "unit": "Viên", "packaging": "Lọ 40V", "note": "Dùng dc \ncho PNCT"}, {"stt": 2, "name": "An thần bổ tâm -F", "ingredient": "Sinh địa 400mg; Mạch môn 133,3mg; Thiên môn đông 133,3mg; Táo nhân 133,3mg; Bá tử nhân 133,3mg; Huyền sâm 66,7mg; Viễn chí 66,7mg; Ngũ vị tử 66,7mg; Đảng sâm 53,3mg; Đương quy 53,3mg; Đan sâm 46,7mg; Phục thần 46,7mg; Cát cánh 26,7mg; Bột mịn dược liệu gồm Đương quy 80mg; Đảng sâm 80mg; Cát cánh 40mg; Đan sâm 20mg; Phục thần 20mg", "dosage": "2 x 3 lần", "indication": "Stress (căng thẳng tâm lý), mất ngủ hoặc ngủ không sâu.\nChứng suy nhược thần kinh, nhức đầu, giảm trí nhớ.\nHay bị hồi hộp; nhịp tim không ổn định và hỗ trợ điều trị thiểu năng mạch vành", "contraindication": "CCĐ: PNCT, thể trạng dương hư hoặc đang cảm hàn\nTT: PNCT và CCB. Khi đang tiêu chảy", "unit": "Viên", "packaging": "Lọ 40V", "note": ""}, {"stt": 3, "name": "An thần", "ingredient": "táo nhân + tâm sen+ thảo quyết minh\nđăng tâm thảo + calci carbonat+ \nbột talc+ mg", "dosage": "2-3v x 3 lần\nđợt dùng 2-4 tuần\nuống với nước đun sôi để nguôi", "indication": "trị khó ngủ, mất ngủ ở dười đặc biệt cao tuỏi,\n suy nhược thần kinh, lao động trí óc nhiều. Giảm stress,\n lo lắng, căng thẳng, tim đập hồi hộp", "contraindication": "", "unit": "viên", "packaging": "hộp 2 vỉ\nhộp 5 vỉ 10v", "note": ""}, {"stt": 4, "name": "Atiliver \nDiệp hạ \nchâu", "ingredient": "Diệp hạ châu đắng, Bồ Công Anh, Xuyên tâm liên, Cỏ mực", "dosage": "6-12t: 1-2v x 3 lần   \n12-15t: 2-4v x 2 lần\n>15t: 2-4v x 3 lần", "indication": "Hạ men gan trong bệnh gan, tụy tạng                                       \nHỗ trợ điều trị viêm gan", "contraindication": "TT: PNCT", "unit": "Viên", "packaging": "Hộp/10 vỉ\n x 10 viên", "note": ""}, {"stt": 5, "name": "Bearbidan\n Thiên vương \nbổ tâm", "ingredient": "Đan sâm + Huyền sâm +Viễn chí\nToan táo nhân + Đảng sâm\nBá tử nhân + Bạch linh + Cát cánh\nNgũ vị tử + Mạch môn đông\nThiên môn đông + Sinh địa\nĐương quy + Chu sa + Tá dược vừa đủ.", "dosage": "TE: 1-2v/n trước ngủ\nNL: 2-4v x 2l\n1 đợt không quá 28 ngày", "indication": "Dưỡng tâm an thần, chữa suy nhược\nthần kinh, ngủ mê, ngủ kém, ngủ không \nyên giấc, tim hồi hộp, tim đập nhanh,\ntáo bón", "contraindication": "PNCT\ntrầm cảm\nđang vận hành máy móc", "unit": "Viên", "packaging": "hộp 5vỉ \n10 viên", "note": ""}, {"stt": 6, "name": "Bài Thạch \nDANAPHA", "ingredient": "Kim tiền thảo 90mg - Nhân Trần - Hoàng Cầm - Nghệ - Binh Lang - Chỉ Thực - Hậu Phác - Bạch mao căn - Mộc hương - Đại hoàng", "dosage": "Tống sỏi: 3v x 3 lần/ngày\nViêm, ngừa tái: 3v x 2 lần/ngày\n(Uống nhiều nước, TA)", "indication": "Điều trị sỏi thận - tiết niệu, sỏi mật, viêm túi mật\nPhòng ngừa tái phát, đặc biệt là sau tán sỏi hoặc mổ lấy sỏi", "contraindication": "PNCT\nTT: SNCT, suy gan, RLTH, tiêu chảy, ko dung nạp Galactose, thiếu hụt Lactase", "unit": "Viên", "packaging": "Hộp/5 vỉ\n x 10 viên nén bao phim", "note": ""}, {"stt": 7, "name": "Bát vị - F", "ingredient": "Thục địa 800mg; Hoài sơn 344mg; Sơn thù 344mg; Trạch tả 300mg; Phục linh 300mg; Mẫu đơn bì 244mg; Quế 36,67mg; Phụ tử chế 16,67mg; Bột mịn dược liệu gồm: Hoài sơn 56mg; Sơn thù 56mg; Mẫu đơn bì 56mg; Phụ tử chế 33,33mg; Quế 13,33mg", "dosage": "2v x 2 lần (TA)", "indication": "Mệnh môn hỏa suy, tỳ vị hư hàn, thận dương hư kém, đau lưng mỏi gối, phù thũng, nửa người dưới thường lạnh, đêm đi tiểu nhiều, hoặc mạch hư nhược, hoặc hỏa hư", "contraindication": "PNCT và TE dưới 15 tuổi", "unit": "Viên", "packaging": "Lọ 40V", "note": ""}, {"stt": 8, "name": "Bổ gan tiêu độc Livsin-94", "ingredient": "Diệp hạ châu 1500 mg; Chua ngút 250 mg; Cỏ nhọ nồi 250 mg", "dosage": "NL:3 viên x 3 lần(SA) x 30 ngày/đợt", "indication": "- Viêm gan cấp và mãn tính, Viêm gan B, suy giảm chức năng gan với các biểu hiện: mệt mỏi, chán ăn, khó tiêu, dị ứng, lở ngứa, vàng da, bí đại tiểu tiện, táo bón.\n- Bảo vệ và phục hồi chức năng gan cho những người uống nhiều rượu, bia hoặc sử dụng thuốc chống lao dài ngày.\n- Phòng và hỗ trợ điều trị xơ gan.", "contraindication": "Viêm tắc mật, PNCT\nTT: Nam giới có ý định sinh con.", "unit": "Viên", "packaging": "Hộp 5 vỉ \nx 20 viên", "note": ""}, {"stt": 9, "name": "Bổ trung \ních khí \n(Khải hà)", "ingredient": "Hoàng kỳ 733mg; Cam thảo 327mg; Bạch truật 250mg; Trần bì 250mg; Thăng ma 250mg; Sài hồ 250mg; Đương quy 195mg; Nhân sâm 195mg; Đại táo 167mg; Gừng tươi 83mg); Bột mịn Hoàng kỳ 100mg; Bột mịn Cam thảo 90mg; Bột mịn Đương quy 55mg; Bột mịn nhân sâm 55mg", "dosage": "2v x 3 lần (TA 2h)", "indication": "Tỳ vị suy nhược, trung khí hạ hãm, thân thể mệt mỏi, yếu sức, kém ăn, bụng trướng tiêu chảy lâu ngày, sa trực tràng, sa dạ con", "contraindication": "Người khí nghịch lên, nhiệt lỵ mới phát, ra mồ hôi trộm, suyễn cấp, đau đầu mất ngủ do HA cao, nôn ra máu\nPNCT và CCB", "unit": "Viên", "packaging": "Hộp 1 túi\n x 5 vỉ x \n10 viên", "note": ""}, {"stt": 10, "name": "Cảm ho Ngân kiều", "ingredient": "Kim ngân hoa......................0.5g - Liên kiều..............................0.5g - Cát cánh..............................0.3g - Bạc hà.................................0.3g - Ngưu bàng tử......................0.3g - Cam thảo...........................0.25g - Đạm đậu xị........................0.25g - Kinh giới............................0.20g - Đạm trúc diệp....................0.20g", "dosage": "- NL và TE>=12t: 16 ml/lần x 2 lần/ng\n- 6-12t: 8ml/lầnx3lần/ng hoặc 12mlx2lần/ng\n- 30th - <=6 tuổi: 8 ml/lần x 2 lần/ngày\n- <30 tháng:  4ml/lần x 2 lần/ngày.", "indication": "Chữa sốt hoặc cảm mạo phong nhiệt kèm phát sốt, nhức đầu, ho, khô miệng, khát nước, viêm họng.", "contraindication": "", "unit": "Ống", "packaging": "Ống 8ml", "note": "Dùng dc \ncho PNCT"}, {"stt": 11, "name": "Crinaphusa- Trinh \nnữ hoàng cung", "ingredient": "Trinh nữ hoàng cung 2000mg +\ntá dược", "dosage": "TE 10-15t: 2v x 2l\nTE>15: 3v x 2l\nNL: 3v x 2l", "indication": "Tiểu tiện bí dắt, u xơ tuyến tiền liệt,\n u vú, u tử cung, dạ dày", "contraindication": "TE < 10t\nPNCT CCB", "unit": "viên", "packaging": "1 lọ 30v\n3vỉ 10v", "note": ""}, {"stt": 12, "name": "Cao ích mẫu \n- F", "ingredient": "Mỗi 80ml chứa: Ích mẫu 51,2g; Hương phụ 16g; Ngải cứu 12,8g", "dosage": "15ml x 3 lần", "indication": "- Kinh nguyệt ko đều, khí hư bạch đới, hành Kinh đau bụng, nhanh chóng hồi phục tử cung sau đẻ", "contraindication": "PNCT, RL đông máu, đang có chảy máu, đang dùng thuốc chỉ huyết, ĐTĐ", "unit": "Chai", "packaging": "Chai \n200ml", "note": "1 chai = 4.5 ngày\n9-10 ngày = 2 chai"}, {"stt": 13, "name": "Cholapan \nViên mật nghệ", "ingredient": "Cao cồn nghệ 75mg tương đương với 540,35mg nghệ; Trần bì 139mg; cao mật heo 60mg", "dosage": "3v/ lần x 3 lần", "indication": "Viêm gan cấp và mạn tính, viêm gan B. Chứng vàng da mắt, tiểu vàng, mệt mỏi, chán ăn, đầy bụng khó tiêu, tiểu buốt dắt, đại tiện táo, dị ứng nổi mề đay, mụn nhọt,….do thấp nhiệt ở can, đởm , uống bia rượu hoặc thuốc chống lao lâu ngày", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 5 vỉ\n x 10 viên", "note": ""}, {"stt": 14, "name": "Chorlatcyn", "ingredient": "Cao mật lợn khô 50mg; Tỏi khô 50mg; Cao đặc Actisô (tương đương 1000mg Actisô) 125mg; Than hoạt tính 25mg - 50mg, 50mg, 125mg, 25mg", "dosage": "1v/ lần x 3 lần (SA)", "indication": "Phòng và điều trị hỗ trợ viêm gan mạn, viêm ống mật hoặc túi mật, táo bón mạn (do giảm trương lực ruột), vàng da, nổi mày đay, dư cholesterol máu", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 04 vỉ\n x 10 viên", "note": ""}, {"stt": 15, "name": "Chè dây - F", "ingredient": "Chè dây 1200mg; Bột mịn chè dây 300mg", "dosage": "2-3v x 3 lần", "indication": "VLDD-TT, viêm đại tràng, chậm liền sẹo", "contraindication": "", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên nang", "note": "Dùng dc \ncho PNCT"}, {"stt": 16, "name": "Crila Forte", "ingredient": "Cao khô trinh nữ hoàng cung (tương đương 2,5mg alcaloid toàn phần) 500mg", "dosage": "Phì đại TLT: 2v x 2 lần (SA) x 8w/đợt\n\nUXTC: Sáng 3v - Tối 2v (SA)x9w/đợt", "indication": "Phì đại lành tính tiền liệt tuyến (tiểu khó, tiểu đêm nhiều) (U63.271 - N40)\n\n\nU xơ tử cung (U51.721 - D25)", "contraindication": "TT: PNCT và CCB", "unit": "Viên", "packaging": "Hộp 5\n túi nhôm x2 vỉ x10 viên", "note": "Kê 10n\n dễ phát\n thuốc"}, {"stt": 17, "name": "Cốm bổ tỳ", "ingredient": "50g cốm chứa: Hoài sơn 6,4g; Đậu ván trắng 6,4g; Ý dĩ 6,4g; Sa nhân 0,64g; Mạch nha 3g; Trần bì 0,64g; Nhục đậu khấu 0,97g; Đảng sâm 6,4g; Liên nhục 3g", "dosage": ">30 tháng: 1 gói/ngày chia 3 lần \nN NL: 2-3 gói/ngày chia 3 lần", "indication": "Kích thích tiêu hóa cho người kém ăn. \nTE suy dinh dưỡng còi xương rlth, phân sống ỉa chảy kéo dài", "contraindication": "Trẻ <30 tháng. Trẻ tiền sử động kinh hoặc co giật sốt cao", "unit": "Gói", "packaging": "Hộp 10\n gói x 10g", "note": "Dùng dc \ncho PNCT"}, {"stt": 18, "name": "Diệp hạ châu\n Vạn Xuân", "ingredient": "Mỗi 2,4g Cao khô hỗn hợp dược liệu tương ứng: Diệp hạ châu 10g; Tam thất 5g; Kim ngân hoa 2g; Cam thảo 2g; Thảo quyết minh 5g; Cúc hoa 1g", "dosage": ">=2t: 0.5-1g\n/kg/ngày chia 2-3 lần\nNL: 1-2 gói/lần x 2-3 lần", "indication": "Thấp nhiệt: nóng nực, chán ăn, đầy tức HSP, táo bón, tiểu ít vàng, mụn nhọt", "contraindication": "TE < 2 tuổi, PNCT v CCB, người thể hàn, dương hư, tiêu chảy do hàn", "unit": "Gói", "packaging": "Hộp 20 gói\n x 10 gam", "note": ""}, {"stt": 19, "name": "Dũ Thương \nLinh", "ingredient": "thổ miết trùng+ hồng hoa+ \ntự nhiên đồng+ long não thiên \nnhiên+ hạt dưa chuột+ tục đoạn\n+ tam thất+ đương quy+ cao lạc tân phụ", "dosage": "4-5v x 3l, sau ăn, sau \nchấn thương càng sớm càng tốt\nCT phần mềm: 7-10 ngày\nCT có gãy xương: 2-4 tuần", "indication": "Hoạt huyết hoá ứ tiêu viêm giảm đau\nchấn thương, các vết bầm tím, sưng đau cơ xương\nhỗ trợ điều trị gãy xương", "contraindication": "PNCT-CCB", "unit": "", "packaging": "60v/hộp \nvỉ 10 viên", "note": ""}, {"stt": 20, "name": "Dưỡng cốt \nKhải Hà", "ingredient": "Cao Xương động vật 0,75 g; Hoàng bá 2,4g; Tri mẫu 0,3g; Trần bì 0,6g; Bạch thược 0,6g; Can khương 0,15g; Thục địa 0,6g", "dosage": "1 gói x 2-3 lần", "indication": "Nhức mỏi trong ống xương, đau lưng, mỏi gối, đau nhức xương khớp, cơ gân mềm yếu, đi lại khó khăn\nPhòng và trị loãng xương ở NCT, PN mãn kinh\nHỗ trợ điều trị gãy xương sau bó bột\nTE còi xương, chậm lớn", "contraindication": "PNCT v CCB \nRối loạn tiêu hóa\nTE < 30th\nTE có tiền sử động kinh hoặc sốt cao co giật", "unit": "Gói", "packaging": "Hộp 20 gói\n x 10 gam", "note": ""}, {"stt": 21, "name": "Dưỡng tâm\n an thần ĐDV", "ingredient": "Cao đặc hỗn hợp dược liệu (tương đương với 3150 mg dược liệu, bao gồm: Bình vôi 1200mg, Lá sen 650mg, Lá vông 500mg, Lạc tiên 650mg, Tâm sen 150mg) 315mg", "dosage": "TE: 1-2v / lần x 2 lần\nNL: 2-3v/ lần x 2 lần", "indication": "Chứng lo âu, hồi hộp, suy nhược thần kinh                     \nCải thiện chứng mất ngủ về đêm, hay gặp ác mộng, trằn trọc khó ngủ", "contraindication": "Trầm cảm", "unit": "Viên", "packaging": "Hộp 3 vỉ \nx 10 viên", "note": "Dùng dc \ncho PNCT"}, {"stt": 22, "name": "Dưỡng tâm\n An thần \nTW3", "ingredient": "Hoài sơn 183mg; Cao đặc hỗn hợp dược liệu 180mg (tương đương: Liên nhục 175mg; Bá tử nhân 91 mg; Lá vông nem 91 mg; Long nhãn 91 mg; Tang diệp 91mg; Toan táo nhân 91 mg; Liên tâm 15mg)", "dosage": "Uống hoặc nhai\n– NL: 5v x2-3lần. \n< 3 tuổi: 1v x2-3lần 3–7 tuổi: 2v x2-3lần\n7–12 tuổi:3v x2-3lần", "indication": "Trị chứng mất ngủ, giảm trí nhớ, tim đập hồi hộp, suy nhược thần kinh do lo âu, căng thẳng, stress, làm việc quá sức.\nTrị suy nhược cơ thể, giúp ăn ngon.\nTrị chứng mất ngủ ở người cao tuổi.", "contraindication": "Người trầm cảm.\nĐTĐ\nNgười làm việc với máy móc, lái xe, làm việc trên cao.", "unit": "Viên", "packaging": "lọ 100 \nviên chẵn", "note": "Dùng dc \ncho PNCT"}, {"stt": 23, "name": "Đan sâm - \nTam thất", "ingredient": "Cao khô hỗn hợp dược liệu (tương đương với: Đan sâm 1000mg; Tam thất 70mg) 200mg;", "dosage": "2v/ lần x 3 lần", "indication": "Phòng và trị chứng đau thắt ngực, đau nhói vùng tim do huyết ứ, thiểu năng mạch vành, cảm giác ngột ngạt trong ngực.\nĐau đầu do huyết ứ (đau nhói từng cơn), \nthiểu năng tuần hoàn não, sa sút trí nhớ do lưu thông máu não kém", "contraindication": "PNCT              Hành kinh     \nSốt cao    \nChảy máu, sốt xuất huyết         \nTrẻ < 15t", "unit": "Viên", "packaging": "Hộp 1 chai\n x 40 viên", "note": ""}, {"stt": 24, "name": "Đại tràng - HD", "ingredient": "Cao khô hỗn hợp 7:1 35g (tương đương 245 mg dược liệu) gồm:\n– Kha tử (Fructus Terminaliae chebulae) 200 mg\n– Cam thảo (Radix Glycyrrhizae) 25 mg\n– Bạch truật (Rhizoma Atractylodis macrocephalae) 10 mg\n– Bạch thược (Radix Paeoniae lactiflorae) 10 mg\n– Mộc hương (Radix Saussureae lappae) 100 mg\n– Hoàng liên (Rhizoma Coptidis) 50 mg", "dosage": "– NL: 2-3 v x 3 lần\n– TE >= 8t: 1v x 3 lần\n– Viêm đại tràng mạn tính: đợt điều trị từ 2-3w, điều trị 2-3 đợt tùy theo mức độ bệnh.\n– Viêm đại tràng cấp tính: đợt điều trị 5 – 10 ngày.\n– Rối loạn chức năng đại tràng: đợt điều trị 7-10 ngày.", "indication": "- Viêm đại tràng cấp và mạn tính với các triệu chứng: Đau bụng, mót rặn, sống phân, kiết lỵ, rối loạn tiêu hóa kéo dài, ăn khó tiêu, đầy bụng, sôi bụng.              \n– rối loạn chức năng đại tràng.", "contraindication": "TE< 8t\nPNCT & CCB", "unit": "Viên", "packaging": "5 vỉ x 12 viên", "note": "Kê 3v x 3\n dễ phát\n thuốc"}, {"stt": 25, "name": "Đại tràng hoàn", "ingredient": "Bạch truật 0,7 g; Mộc hương 0,23 g; Hoàng liên 0,12 g; Đảng sâm 0,23 g; Thần khúc 0,23 g; Bạch linh 0,47 g; Trần bì 0,47 g; Sa nhân 0,23 g; Mạch nha 0,23 g; Cam thảo 0,14 g; Sơn tra 0,23 g; Sơn dược 0,23 g; Nhục đậu khấu 0,47 g", "dosage": "2 gói/ lần x 3 lần", "indication": "Viêm đại tràng mãn, tiêu chảy mãn tính, đau bụng, đầy hơi, ăn uống khó tiêu", "contraindication": "PNCT và đang cho bú. Trẻ <30 tháng tuổi. Tsu động kinh hoặc co giật sốt cao. ĐTĐ", "unit": "Gói", "packaging": "Hộp 10 gói\n × 4g", "note": ""}, {"stt": 26, "name": "Độc Hoạt \nKý Sinh", "ingredient": "Sinh địa 53,8mg; Độc hoạt 214,3mg; Bạch thược 107,6mg; Cam thảo 26,9mg; Tang ký sinh 214,3mg; Ngưu tất 53,8mg; Tần giao 53,8mg; Đỗ trọng 107,6mg) 104,1mg; Bột hỗn hợp dược liệu (tương ứng: Phòng phong 53,8mg; Đương quy 53,8mg; Xuyên khung 53,8mg; Đảng sâm 53,8mg; Quế 26,9mg; Phục linh 53,8mg; Tế tân 53,8mg) 349,7mg", "dosage": "10- 15t: 2v/lần x 2lần\n>15t: 3v/lần x 2 lần", "indication": "Can thận đều hư, phong hàn thấp tý. Thắt lưng đầu gối đau nhức, khớp co duỗi khó khăn, đau thần kinh tọa, thoái hóa cột sồng", "contraindication": "PNCT. Trẻ <10t", "unit": "Viên", "packaging": "lọ 60 \nviên chẵn", "note": "Kê 10n\n dễ phát\n thuốc"}, {"stt": 27, "name": "Đại bổ\nkhí huyết\n(= bát trân)", "ingredient": "Đương quy 500mg; Xuyên khung 500mg; Thục địa 500mg; Bạch thược 500mg; Đảng sâm 500mg; Bạch linh 500mg; Bạch truật 500mg; Cam thảo 250mg", "dosage": "1v x 2 lần", "indication": "Người mệt mỏi, ăn ngủ kém, hơi thở yếu, sắc mặt trắng xanh\nThiếu máu, chóng mặt hoa mắt, tim đập hồi hộp", "contraindication": "PNCT\nTỳ vị hư hàn, âm hư nội nhiệt\nTT: CCB", "unit": "Viên", "packaging": "Hộp 5 vỉ,\n 10 vỉ x 10 viên", "note": ""}, {"stt": 28, "name": "Đương quy bổ huyết Vinaplant", "ingredient": "hoàng kỳ+ đương quy+ câu kỷ tử", "dosage": "4-5v x 3l, sau ăn", "indication": "Huyết hư. Cơ thể gầy yếu, xanh xao, \nhoa mắt chóng mặt, hồi hộp \nmất ngủ do huyết hư gây ra, ăn uống kém", "contraindication": "PNCT", "unit": "viên", "packaging": "hộp vỉ", "note": ""}, {"stt": 29, "name": "Flavital 500", "ingredient": "Thỏ ty tử 25+ Hà Thủ ô 25+ \nDây đau xương 25+ Cốt toái bổ 25\n+ Đỗ trọng 25+ Cúc bất tử 50+\nNấm sò khô 500", "dosage": "2v x 2l ( đói)", "indication": "Bổ gan thận, mạnh gan cốt, tráng \ndương, ích tinh. Nuôi dưỡng khí \nhuyết ở người cao tuổi. Phòng và \nđiều trị chứng thận yếu ( đau mỏi\nlưng, tiểu đêm, giảm hoạt động sinh \nlý), rối loạn tuần hoàn não do thận hư \nsuy( thính lực giảm, ù tai, hoa mắt,\nmất thăng bằng, suy giảm trí nhớ,\nđau đầu, mất ngủ), các triệu chứng lão\nsuy ở người cao tuổi do chức năng thận\nsuy giảm (run rẩy, tê bì, suy kiệt)", "contraindication": "PNCT CCB", "unit": "Viên", "packaging": "hộp 5vỉ \n10 viên", "note": ""}, {"stt": 30, "name": "Garlicap \nviên tỏi nghệ", "ingredient": "Bột tỏi (tương ứng với củ tỏi 1500mg) 462mg; Cao nghệ (tương ứng với củ nghệ 100mg) 12mg", "dosage": "2v/ lần x 2 lần", "indication": "Hạ chol và tri máu. Bảo vệ tim mạch phòng ngừa các biến chứng xơ vữa động mạch, đột quỵ, NMCT, tăng cường miễn dịch \n(U58.081; U53.151.0; U53.151.1)", "contraindication": "PNCT, đang chảy máu/ RL đông máu", "unit": "Viên", "packaging": "Hộp 5 vỉ\n x 10 viên", "note": ""}, {"stt": 31, "name": "Hamov", "ingredient": "Cao khô hỗn hợp dược liệu 90mg (tương ứng với: Ngưu tất 150mg; Nghệ 150mg; Hòe hoa 150mg; Bạch truật 300mg)", "dosage": "2-3v / lần x 2-3 lần", "indication": "Gan nhiễm mỡ\nHỗ trợ điều trị chứng tăng mỡ máu (chol, tri), xơ vữa động mạch, THA, tiểu đường, béo phì", "contraindication": "PNCT và cho con bú", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 32, "name": "HoAstex", "ingredient": "húng chanh+ núc nác+ cineol", "dosage": "30 tháng đến dưới 6t: 5-10ml x 3l\nNL: 15mlx 3l", "indication": "Tri ho. Giảm ho trong viêm họng,\n viêm phế quản, viêm khí quản", "contraindication": "ĐTĐ. \nTrẻ <30 tháng,\n ts động kinh,\n co giật sốt cao", "unit": "", "packaging": "chai 90ml", "note": "Dùng dc \ncho PNCT"}, {"stt": 33, "name": "Hoạt huyết \ndưỡng não - F", "ingredient": "Cao khô lá bạch quả 40mg; Cao khô rễ đinh lăng 75mg", "dosage": "2v x 2-3 lần", "indication": "Giảm trí nhớ, kém tập trung, với NL tuổi để chống stress, phòng ngừa và điều trị tai biến mạch máu não.\nThiểu năng tuần hoàn não, ù tai, chóng mặt, giảm thính lực và vài loại suy võng mạc mắt do thiếu máu cục bộ.\nChứng đau cách hồi do tắc động mạch chi dưới mãn tính, hội chứng Raynaud và chứng nhược dương.", "contraindication": "PNCT v CCB, Đang chảy máu", "unit": "Viên", "packaging": "Lọ 40V", "note": ""}, {"stt": 34, "name": "Hương liên \nYBA", "ingredient": "Hoàng liên: 0,6 g; 130 mg cao khô tương đương dược liệu Vân mộc hương 0,6 g; Bột Đại hồi 0,015 g; Bột Sa nhân 0,015 g; Bột Quế nhục 0,0075 g; Bột Đinh hương 0,0075 g", "dosage": "1-5t: 1v/ lần x 3 lần  \n5-12t: 2v/ lần x 3 lần  \nNL: 3v/ lần x 3 lần", "indication": "Điều trị tiêu chảy, viêm tiểu tràng, đại tràng, lỵ trực trùng, rối loạn tiêu hóa", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 2 vỉ\n x 10 viên", "note": ""}, {"stt": 35, "name": "Hy đan 500", "ingredient": "hy thiêm+ ngũ gia bì chân chim", "dosage": "1 đợt 10-30 ngày\nNL: 12 hoàn x 2-3l tối đa 18 hoàn/l, 48 hoàn/24h\nTE >4t: ngày 1 hoàn cho mỗi tuổi chia làm 2 lần", "indication": "Đau do viêm đa khớp dạng thấp, \nđau nhức xương khớp, \nđau thần kinh liên sườn, đau lưng, đau vai gáy", "contraindication": "PNCT CCB", "unit": "", "packaging": "Hộp 15 túi \nx 12 hoàn", "note": ""}, {"stt": 36, "name": "Khang minh \nphong thấp nang", "ingredient": "Cao khô dược liệu 250mg tương đương: Hy thiêm 600 mg; Lá lốt 400 mg; Ngưu tất 600 mg; Thổ phục linh 600 mg", "dosage": "2-4v/ lần x 3 lần", "indication": "Trị phong thấp, viêm khớp, giảm đau nhức, cải thiện tình trạng vận động ở người bị thấp khớp", "contraindication": "Thận trọng: PNCT, Viêm loét dạ dày tá tràng", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 37, "name": "Khang minh \nthanh huyết", "ingredient": "Cao khô dược liệu 145mg tương đương: Kim ngân hoa 300 mg; Bồ công anh 300 mg; Nhân trần tía 300 mg; Nghệ 200 mg; Thương nhĩ tử 150 mg; Sinh địa 150 mg; Cam thảo 50 mg", "dosage": "TE: 1v/lần x 3 lần NNL: 2v/lần x 3 lần (SA)", "indication": "Mụn nhọt, mẩn ngứa, khó tiêu, táo bón do thiểu năng gan               \nSuy giảm chức năng gan", "contraindication": "TT: PNCT v CCB", "unit": "Viên", "packaging": "Hộp10 vỉ\n x 10 viên", "note": ""}, {"stt": 38, "name": "Khang minh \ntỷ viêm nang", "ingredient": "Tân di hoa, Thăng ma, Xuyên khung, Bạch chỉ, Cam thảo.", "dosage": "TE: 1-2v x 3 lần          NL: 2-4v/ lần x 3 lần", "indication": "Viêm xoang, Viêm mũi dị ứng, Sổ mũi, Nghẹt mũi, Hắt hơi liên tục, Nhức đầu, Đau vùng xương mặt vùng trán", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 39, "name": "Kim tiền thảo", "ingredient": "Cao khô Kim tiền thảo (tương đương 4g Kim tiền thảo) 0,28g", "dosage": "TE: 1v/ lần x 1 lần\nNL: 2-3v/ lần x 3 lần", "indication": "Sỏi đường tiết niệu, sỏi túi mật\nTiểu dắt, nóng, buốt, đỏ      \nTiểu ít ở những người mắc chứng phù thũng                   \nHỗ trợ điều trị hoàng đản", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 40, "name": "Lục vị- F", "ingredient": "Thục địa 800mg; Hoài sơn 300mg; Sơn thù 300mg; Trạch tả 300mg; Phục linh 300mg; Mẫu đơn bì 248mg; Bột mịn dược liệu gồm: Hoài sơn 100mg; Sơn thù 100mg; Mẫu đơn bì 52mg", "dosage": "3-4v x 2 lần", "indication": "Thận âm suy tổn, chóng mặt, ù tai, thắt lưng đầu gối mỏi yếu, cốt chưng triều nhiệt (nóng trong xương), mồ hôi trộm, di tinh, tiêu khát", "contraindication": "TT: đang tiêu chảy, đầy bụng, chán ăn", "unit": "Viên", "packaging": "Lọ 40V", "note": "Dùng dc \ncho PNCT"}, {"stt": 41, "name": "Mẫu Sinh\n Đường", "ingredient": "Sinh địa - Huyền Sâm - Mạch Môn - Bối Mẫu - Bạch Thược - Mẫu Đơn Bì - Cam Thảo", "dosage": "TE 4-8t: 10ml/lần x 3 lần/ngày\nTE 9-14t: 15ml/lần x 3 lần/ngày\nNL >15t: 20ml/lần x 3 lần/ngày", "indication": "(Bổ ẩm - dưỡng phế - trừ đàm)\nChứng ho lâu ngày, ho khan, ho có đàm, rát cổ, viêm họng mạn, viêm PQ mạn, viêm thanh quản do nhiệt", "contraindication": "PNCT v CCB\nTE<3t\n Tsu động kinh/co giật sốt cao\nTỳ vị hư hàn, tiêu chảy\nĐTĐ", "unit": "Chai", "packaging": "Chai \n125ml", "note": ""}, {"stt": 42, "name": "Mediphylamin", "ingredient": "Bột chiết bèo hoa dâu (tương đương với 43,2g dược liệu) 3g", "dosage": "TE>3t: 1v x 1 lần\nNL: 2-4v x 2 lần", "indication": "NL: người mới ốm dậy, người bệnh, bệnh nhân sau phẫu thuật, các trường hợp mệt mỏi, chán ăn, suy nhược cơ thể do tuổi tác, lao động, học tập, thể thao gắng sức, phụ nữ CCB, NCT.\nTE: biếng ăn, chậm lớn, trẻ bị suy dinh dưỡng, suy nhược cơ thể, trẻ sau khi ốm dậy, trẻ bị rối loạn sự hấp thu hoặc tăng nhu cầu về các acid amin, khoáng chất.\nDùng cho BN đang điều trị ung thư giúp làm giảm thiểu tác hại của tia xạ và hóa trị liệu, làm chậm sự phát triển khối u, kéo dài thời gian sống ở bệnh nhân ung thư.", "contraindication": "", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": "Dùng dc \ncho PNCT"}, {"stt": 43, "name": "Mediphylamin", "ingredient": "Bột chiết bèo hoa dâu (tương đương với 43,2g dược liệu) 3g", "dosage": "TE: 5-10ml/ lần x 2 lần (SAU ĂN)        \nNL: 10-20ml/ lần x 2 lần (SAU ĂN)", "indication": "Trẻ và NL bị thiếu hụt hoặc tăng nhu cầu về acid amin khoáng chất do suy dinh dưỡng, suy nhược cơ thể và sau khi ốm dậy", "contraindication": "TT: PNCT v CCB, ĐTĐ, tắng ĐH", "unit": "Chai", "packaging": "Chai \n100ml", "note": "Dùng dc \ncho PNCT"}, {"stt": 44, "name": "Mát gan \ngiải độc - HT", "ingredient": "10ml siro chứa: Diệp hạ châu 600mg ; Nhân trần 500mg; Nhọ nồi 600mg; Râu ngô 1g; Kim ngân hoa 600mg; Nghệ 240mg", "dosage": "TE: 1-2 ống 10ml/lần x 3 lần\nNL: 2-3 ống 10ml/lần x 3 lần", "indication": "Điều trị bệnh về gan, viêm gan siêu vi B, dị ứng do gan, táo bón, biếng ăn, mệt mỏi       \nViêm gan cấp và mãn tính\nPHCN gan do uống nhiều rượu, bia, thuốc lao, kháng nấm và kháng sinh                        \nPhòng và hỗ trợ điều trị xơ gan, K gan. \nThấp nhiệt can đởm, hạ tiêu", "contraindication": "PNCT. Dương hư. Tỳ vị hư hàn. \nĐTĐ", "unit": "Ống", "packaging": "Hộp 20\n ống x 10ml", "note": ""}, {"stt": 45, "name": "Mimosa \nan thần", "ingredient": "cao bình vôi+ lá sen+ lạc tiên+\nlá vông nem+ trinh nữ", "dosage": "1-2v x 1l trước ngủ\nTE 5-15t: nửa liều NL", "indication": "Mất ngủ hoặc giấc ngủ đến chậm\nsuy nhược thần kinh", "contraindication": "PNCT CCB \nvận hành máy móc", "unit": "", "packaging": "5 vỉ x 10v\n2vỉ x10v", "note": ""}, {"stt": 46, "name": "Ngân kiều \ngiải độc - F", "ingredient": "Kim ngân 284mg; Liên kiều 284mg; Cát cánh 240mg; Đạm đậu xị 200mg; Ngưu bàng tử 180mg; Kinh giới 160mg; Đạm trúc diệp 160mg; Cam thảo 140mg; Bạc hà 24mg; Bột mịn dược liệu gồm Kim ngân 116mg; Liên kiều 116mg; Ngưu bàng tử 60mg; Cam thảo 60mg", "dosage": "2v x 2-3 lần (SA)", "indication": "cảm mạo phong nhiệt, phát sốt, nhức đầu, ho, miệng khô, họng đau", "contraindication": "Trường hợp mụn nhọt đã vỡ lở loét. TE dưới 30 tháng tuổi, TE có tiền sử động kinh hoặc co giật do sốt cao. Người thể trạng dương hư, cảm hàn\nTT: PNCT", "unit": "Viên", "packaging": "Lọ 40V", "note": ""}, {"stt": 47, "name": "Op.Zen \nViên tiêu sưng\n giảm đau", "ingredient": "Cao khô tô mộc 160mg", "dosage": "2v/ lần x 2-3 lần ( SAU ĂN)", "indication": "Tụ máu, sưng đau do CT\n(CĐ: Sang thương, trật đả)", "contraindication": "PNCT. Đang xuất huyết", "unit": "Viên", "packaging": "Hộp 5 vỉ\n x 10 viên", "note": ""}, {"stt": 48, "name": "Phong tê thấp\n HD New", "ingredient": "Mã tiền chế 70mg; Quế chi 40mg; Cao khô hỗn hợp dược liệu (tương đương với 460mg dược liệu bao gồm: Đương quy 70mg, đỗ trọng 70mg, ngưu tất 60mg, độc hoạt 80mg, thương truật 80mg, thổ phục linh 100mg) 92mg", "dosage": ">12t: 1v/ lần x 2 lần (SA)   \nNL: 1-2v/ lần x 2-3 lần (SA)", "indication": "Điều trị viêm khớp, đau nhức xương khớp, thoái hóa đốt sống cổ, cột sống lưng, đau thần kinh tọa, đau thần kinh liên sườn, mỏi, tê buồn chân tay..", "contraindication": "PNCT và đang cho bú. \nTrẻ <5t", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 49, "name": "Phong tê thấp\n TW3", "ingredient": "Hy thiêm:… 1000 mg;\nThổ phục linh:.. 670 mg;\nThiên niên kiện:.. 670 mg;\nHuyết giác:.. 400 mg;\nThương nhĩ tử:... 400 mg;\nHà thủ ô đỏ:.. 440 mg;\nPhấn phòng kỷ:.. 200 mg.", "dosage": "NL: 2-3 v/Iần x 3 lần\nTE>= 10 tuổi: 1-2 v/lần x 3 lần", "indication": "người ê ẩm, chân tay bải hoải, đau lưng, mỏi gối, nhức xương.", "contraindication": "PNCT\nTE < 10 tuổi.", "unit": "", "packaging": "Hộp 5 vỉ\n x 10 viên", "note": ""}, {"stt": 50, "name": "Phong tê thấp\nHydan", "ingredient": "mã tiền chế+ hy thiêm+ độc hoạt + đỗ trọng+ xuyên khung+ đương quy + tê tân+ tần giao+ ngưu tất+ phòng phong+ quế chi", "dosage": "TE 4-12t: 1v x 1l cho mỗi tuổi, chia 2 lần\nNL: 10 hoàn/l x 3l. Không quá 20hoàn/l và 50 hoàn/ ngày\nmột đợt 20-30 ngày", "indication": "đau thần kinh toạ, thần kinh liên sườn\nđau nhức xương mỏi tê buốt tay chân", "contraindication": "PNCT CCB", "unit": "", "packaging": "1lọ 250 hoàn\nhộp 12 túi x 10hoàn\nhộp 30 túi x10 hoàn", "note": ""}, {"stt": 51, "name": "Phyllantol", "ingredient": "Diệp hạ châu 1,8g; hoàng bá 0,5g; mộc hương 0,05g; quế nhục 0,05g; tam thất 1,5g.", "dosage": "TE: 40mg/kg/ ngày NL: 2-3v/ lần x 1-3 lần", "indication": "Can uất tỳ hư khí trệ/ hội chứng hàn thấp (mệt mỏi, ngực sườn đầy tức, đau bụng, no hơi, tiêu chảy, biếng ăn, lưỡi nhạt, rêu trắng mỏng, mạch huyền):                     \n- Viêm gan siêu vi, viêm gan do thuốc, viêm gan do rượu bia            \n- viêm, nhiễm trùng, dị ứng theo mùa, dị ứng thức ăn       \n- Đau bụng tiêu chảy do hàn độc xâm nhập vào tỳ vị", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 52, "name": "Quy tỳ \ndưỡng tâm\n OPC", "ingredient": "Mỗi viên hoàn cứng chứa: cao đặc dược liệu 102mg (tương ứng với Bạch truật 64mg; Bạch linh 64mg; Viễn chí chế 6,4mg; Toan táo nhân 64mg; Long nhãn 64mg; Đương quy 6,4mg; Đại táo 16mg); Bột dược liệu 112mg (tương ứng với Đảng sâm 32mg; Hoàng kỳ 64mg; Cam thảo 16mg); Mộc hương 32mg)", "dosage": "7- <18t: 5v/ lần x 3 lần    \nN NL: 1 gói/lần x 3 lần", "indication": "hoạt động tinh thần quá mức, nghĩ ngợi hay âu sầu quá độ, ăn uống không điều độ gây giảm chức năng tiêu hóa, suy nhược cơ thểm rl tk thực vật:                           \n- Hồi hộp, trống nực, tâm thần bất an, lo sợ, chóng mặt xây xẩm, hay quên    \n- ăn ít, ăn kém ngon \n- khó ngủ, ngủ hay mê, giấc ngủ không yên \n- phát nóng, ra mồ hôi trộm, thân thể mệt mỏi, hơi thỏe ngắn, sắc mặt nhợt nhạt           \n- KN không đều, rong kinh, khí hư", "contraindication": "Trẻ < 7t", "unit": "Gói", "packaging": "Hộp 48 \ngói x 10 viên", "note": "Dùng dc \ncho PNCT"}, {"stt": 53, "name": "Rhinips", "ingredient": "Bạch chỉ 450mg; Tân di hoa 240mg; Thương nhĩ tử 120mg); Tinh dầu bạc hà 0,3mg", "dosage": "5- 15t: 1-2v/ lần x 2 lần\nNL: 3v/ lần x 2 lần", "indication": "Viêm xoang, viêm mũi dị ứng, nghẹt mũi, sổ mũi", "contraindication": "<5t. PNCT           Thận trọng: âm hư, huyết nhiệt", "unit": "Viên", "packaging": "Hộp 3 vỉ\n x 10 viên", "note": ""}, {"stt": 54, "name": "Superyin", "ingredient": "Mỗi 430mg cao khô hỗn hợp dược liệu tương ứng: Qui bản 1,5g; Thục địa 1,5g; Hoàng bá 0,5g; Tri mẫu 0,5g", "dosage": "6-12t: 1-2v/ lần x 2 lần\n12t trở lên: 2-3v/ lần x 2-3 lần", "indication": "Thận âm hư, hư hỏa bốc lên gây nhức trong xương, triều nhiệt; ho khan phiền nhiệt; dễ đói, chân gối đau nhức; lưỡi đỏ ít rêu, mạch sác hữu lực", "contraindication": "Dương hư, Tỳ vị hư hàn; PNCT", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 55, "name": "Sáng mắt-F", "ingredient": "Thục địa 400mg; Sơn thù 200mg; Trạch tả 150mg; Mẫu đơn bì 150mg; Câu kỷ tử 100mg; Hoài sơn 80mg; Phục linh 70mg; Cúc hoa 43,3mg); Bột mịn dược liệu gồm Hoài sơn 120mg; Phục linh 80mg; Cúc hoa 56,7mg", "dosage": "1-2v/ lần x 2 lần (TA 30p)", "indication": "bệnh về mắt như mờ mắt, đau mắt đỏ, chảy nước mắt, sợ ánh sáng, hoa mắt, chóng mặt, nhức đầu, chứng mỏi mắt do phải điều tiết nhiều, ngăn ngừa và làm chậm sự lão hóa ở người cao tuổi\nđiều trị các chứng thận âm suy với các biểu hiện như ù tai, sốt nhẹ âm ỉ, đau lưng, mỏi gối, nóng trong xương, di tinh", "contraindication": "TT: Khi đang tiêu chảy, đầy bụng, chán ăn", "unit": "Viên", "packaging": "Lọ 40V", "note": "Dùng dc \ncho PNCT"}, {"stt": 56, "name": "Sâm Quy\n Đại Bổ", "ingredient": "đảng sâm+ thục địa+ quế chi+ \nngũ gia bì+ xuyên khung+\n đương quy+ long nhãn+ trần bì", "dosage": "30ml x 2 lần", "indication": "Bổ tinh huyết khí. Gia tăng hoạt động\n sinh dục, phát triển thể chất tăng cường \nnăng lực hoạt động và ổn định tinh thần.\n Qua đó trị được nhiều chứng bệnh\n kèm theo như ăn không ngon, \nngủ không yên, táo bón, tiêu chảy, \ntiểu đêm nhiều lần, đau lưng,\n lạnh chân, chóng mặt, hồi hộp, mệt mỏi", "contraindication": "PNCT\nsuy gan, tiểu đường\ntrẻ dưới 15t\nsuy nhược cơ thể có các triệu chứng nóng khát, sắc diện bừng đỏ, tiểu ít và vàng đậm, hiếu động nóng nảy\ntiền sử động kinh\nco giật sốt cao", "unit": "cao", "packaging": "chai 200ml", "note": ""}, {"stt": 57, "name": "Thuốc ho \nthảo dược", "ingredient": "Mỗi chai 100 ml chứa: Cát cánh 6 g; Kinh giới 10 g; Tử uyển 10 g; Bách bộ 10 g; Hạnh nhân 10 g; Cam thảo 8 g; Trần bì 8 g; Mạch môn 10 g", "dosage": "5-12t: 10ml/ lần x 2-3 lần\nN NL: 15ml/ lần x 2-3 lần", "indication": "Ho do lạnh, ho lâu ngày không dứt, ho đờm nhiều, khạc đờm khó, viêm phế quản cấp và mạn", "contraindication": "ĐTĐ. Trẻ < 5t. Tiền sử động kinh hoặc co giật do sốt cao", "unit": "Chai", "packaging": "chai \n100ml", "note": "Dùng dc \ncho PNCT"}, {"stt": 58, "name": "Thuốc ho cho \nngười lớn", "ingredient": "tỳ bà diệp+ cát cánh+ bách bộ\n+ tiền hồ+ tang bạch bì+ thiên môn+ phục linh+ cam thảo+ hoàng cầm +methol+ cineol", "dosage": "15ml x 3 lần", "indication": "Viêm nhiễm đường hô hấp, chứng ho gió, ho cảm, ho có đàm, đau họng", "contraindication": "TE <15t. Ts động kinh\nco giật sốt cao\nho do phong hàn\nĐTĐ\ntỳ vị hư hàn: đau bụng, đầy bụng, kém ăn, nôn mửa, tiêu chảy, lỵ kéo dài", "unit": "", "packaging": "chai 90ml", "note": ""}, {"stt": 59, "name": "Thanh nhiệt \ntiêu độc-F", "ingredient": "Sài đất 500mg, Kinh giới 500mg, Thương nhĩ tử 480mg, Phòng phong 375mg, Đại hoàng 375mg, Thổ phục linh 290mg, Liên kiều 125mg, Hoàng liên 125mg, Kim ngân hoa 120mg, Bạch chỉ 75mg, Cam thảo 25mg. Bột mịn dược liệu gồm: Thổ phục linh 85mg, Kim ngân hoa 30mg, Bạch chỉ 25mg, Thương nhĩ tử 20mg", "dosage": "NL: 3v x 3 lần (SA)\nTE từ 10-15t: 1-2v x 3 lần (SA)", "indication": "Mẩn ngứa, nổi mề đay, nám da, mụn nhọt, đinh râu, hay bị sưng viêm nướu, lở mồm mép, thanh nhiệt tiêu độc, trị chứng cơ thể nóng bứt rứt, tiểu ít và gắt, nước tiểu sậm màu, hỗ trợ các bệnh viêm da, và các bệnh lý da liễu khác như nám, chàm…", "contraindication": "PNCT. Bệnh nhân thể trạng dương hư hoặc đang cảm hàn. \nTE dưới 10 tuổi, TE có tiền sử động kinh hoặc co giật sốt cao.\nTT: Người viêm dạ dày", "unit": "Viên", "packaging": "Lọ 40V", "note": ""}, {"stt": 60, "name": "Thuốc trĩ \nTomoko", "ingredient": "Cao khô hỗn hợp dược liệu (tương ứng với: Hòe giác 1000mg; Phòng phong 500mg; Đương quy 500mg; Chỉ xác 500mg; Hoàng cầm 500mg; Địa du 500mg) 350mg", "dosage": "2v/ lần x 3 lần. \nUóng nhiều nước không ăn đồ cay nóng không rượu bia café", "indication": "Trĩ, đi ngoài ra máu, đại tràng táo nhiệt", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 03 vỉ\n x 10 viên", "note": ""}, {"stt": 61, "name": "Tieukhatling \nCAPS", "ingredient": "Sinh địa 400mg; Mạch môn 200mg; Hoàng kỳ 200mg; Kỷ tử 200mg; Ngũ vị tử 30mg; Hoàng liên 20mg; Nhân sâm 20mg) 130mg; Bột hỗn hợp dược liệu (tương đương với: Thiên hoa phấn 200mg; Thạch cao 100mg; Bạch linh 34mg; Mẫu đơn bì 30mg) 364mg", "dosage": "2-4v/ lần x 3 lần", "indication": "Tiêu khát do khí và âm hư, biểu hiện qua các triệu chứng ăn nhiều uống nhiều, sụt cân, tiểu nhiều, hơi thở ngắn, mệt.", "contraindication": "THA. RLTH\nPNCT v CCB", "unit": "Viên", "packaging": "Hộp 2 túi\n x 5 vỉ x 10 viên", "note": ""}, {"stt": 62, "name": "Tobloods siro", "ingredient": "bèo hoa dâu", "dosage": "500mg: 1v x 2-3l\n250mg: 2v/l x 2-3l\nsiro: 20ml/l x 2l\nTE siro: 5-10mlx2l", "indication": "Dùng cho trẻ em và người lớn bị thiếu\nhụt hoặc tăng nhu cầu về aa, khoáng chất\ndo suy dinh dưỡng, suy nhược cơ thể\nvà sau khi ốm dậy\nhỗ trợ điều trị trong ung thư ở ng lớn\nnhờ tác dụng kích thích miễn dịch, giảm thiểu td có hại của tia phóng xạ\nGiảm cholesterol ở NL", "contraindication": "", "unit": "", "packaging": "chai 60ml\n4vỉ x 5 ống x 10ml\nvỉ 10 viên", "note": "Dùng dc \ncho PNCT"}, {"stt": 63, "name": "Trà gừng \n(Hdpharma)", "ingredient": "Gừng (tương đương 1,2g bột gừng) 1,6g", "dosage": "1 gói x 3 lần (pha 200ml nước nóng, để nguội uống)", "indication": "Cảm mạo phong hàn: nôn, đầy chướng bụng, lạnh bụng, khó tiêu, nhức đầu, ngạt mũi, ho đờm", "contraindication": "Ra nhiều mồ hôi, mất máu\nĐTĐ, người thể nhiệt, cảm nhiệt", "unit": "Gói", "packaging": "Hộp 10 gói\n x 3g", "note": "Dùng dc \ncho PNCT"}, {"stt": 64, "name": "Tuzamin", "ingredient": "Tục đoạn 250mg; Phòng phong 250mg; Hy thiêm 250mg; Độc hoạt 200mg; Tần giao 200mg; Đương quy 150mg; Ngưu tất 150mg; Thiên niên kiện 150mg;Hoàng kỳ 150mg; Đỗ trọng 100mg) 240mg; Bột bạch thược 150mg; Bột xuyên khung 150mg", "dosage": "> 12t: 2v/lần x 3 lần", "indication": "Đau lưng, đau các khớp, đau dây thần kinh tọa do phong thấp gây ra", "contraindication": "PNCT. Trẻ <12t", "unit": "Viên", "packaging": "Hộp 03 vỉ\n x 10 viên", "note": "Gây\n kích \nthích DD\nTT"}, {"stt": 65, "name": "Viên nang \nsâm nhung HT", "ingredient": "Nhân sâm 20mg; Nhung hươu 25mg; Cao ban long 50mg", "dosage": "1-2v/ lần x 2 lần", "indication": "Bổ khí huyết trong TH khí huyết hư suy nhược cơ thể, kém ăn, mệt mỏi, làm việc quá sức, huyết áp thấp, nam giới yếu sinh lý, pn sau sinh hoặc sau mãn kinh", "contraindication": "THA. Đang tiêu chảy, đang sốt. TE. PNCT", "unit": "Viên", "packaging": "Hộp 2 vỉ\n x 10 viên", "note": ""}, {"stt": 66, "name": "Viên nghệ \nmật ong\n (Khải Hà)", "ingredient": "Mỗi 100 g viên hoàn cứng chứa: Nghệ 85 g", "dosage": "1 gói x 2-3 lần (SA)", "indication": "VLDD-TT, vết thương lâu liền miệng\nPN đau bụng sau đẻ do máu xấu ko sạch, kết hòn cục hoặc ứ huyết do sang chấn\nKN ko đều, bế kinh, đau tức sườn ngực, khó thở", "contraindication": "Cơ thể suy nhược, ko có ứ trệ\nTT: PNCT", "unit": "Gói", "packaging": "Hộp 15 túi\n 5 g viên \nhoàn cứng", "note": ""}, {"stt": 67, "name": "Viên nhuận tràng \nOP.Liz", "ingredient": "Cao đặc 150mg (tương ứng với thân rễ Đại hoàng 255mg, Phan tả diệp 127,5mg, Bìm bìm biếc 127,5mg, Chỉ xác 30,75mg) ; Bột mịn cao mật heo 127,5mg; Bột mịn quả chỉ xác 33mg", "dosage": "5- <11t: 1v tối trước ngủ \n11-15t: 1v/ lần x 2 lần NL: 2v/ lần x 2 lần", "indication": "Nhuận tràng, trị táo bón", "contraindication": "PNCT và cho bú. Loét dạ dày tá tràng, tắc ruột, các bệnh gây viêm và mất trương lực đại tràng, viêm ruột thừa, đau bụng CRNN, mất nước điện giải nghiêm trọng. \nTrẻ <5t", "unit": "Viên", "packaging": "Hộp 5 vỉ\n x 10 viên", "note": ""}, {"stt": 68, "name": "Vphonstar", "ingredient": "Độc hoạt 330mg; Phòng phong 330mg; Tang ký sinh 330mg; Tần giao 330mg; Bạch thược 330mg; Bạch thược 330mg; Ngưu tất 330mg; Sinh địa 330mg; Cam thảo 330mg; Đỗ trọng 330mg; Tế tân 60mg; Quế nhục 60mg; Nhân sâm 100mg; Đương quy 100mg; Xuyên khung 50mg.", "dosage": "2-5t: 1v/ lần x 2-3 lần \n6-12t: 2v/ lần x 2-3 lần    NL: 3-4v/ lần x 2-3 lần", "indication": "Giảm đau, chống viêm trong 1 số bệnh lý về cơ xương khớp bàn chân, viêm cột sống, viêm khớp dạng thấp, thoái hóa khớp, loãng xương, đau thần kinh tọa", "contraindication": "PNCT", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 69, "name": "Vạn Xuân \nHộ não tâm", "ingredient": "Hoàng kỳ: 760mg; Đào nhân 70mg; Hồng hoa 70mg; Địa long 160mg; Nhân sâm 80mg; Xuyên khung 60mg; Đương quy 140mg; Xích thược 140mg; Bạch thược 140mg)", "dosage": "2-3v x 2 lần (SA, uống nước ấm), có thể dùng lâu dài", "indication": "Đau thắt ngực, hồi hộp, mệt do thiếu máu cơ tim, khó thở khi gắng sức\nChứng tê mỏi tay chân\nCải thiện thể lực sau TBMMN", "contraindication": "PNCT và CCB\nPN rong kinh\nChấn thương chảy máu kín hoặc hở", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 70, "name": "Viên xương khớp \nFénsghi-opc", "ingredient": "mã tiền chế+ hy thiêm+ \nngũ gia bì chân chim+ tam thất", "dosage": "2v x 2l sau ăn", "indication": "ôn thông kinh lạc, hành khí hoạt huyết,\ntán ứ tiêu sưng. Giúp giảm đau, kháng \nviêm, trừ phong thấp, mạnh gân cốt, \nlập lại sự lưu thông khí huyết trong\ncơ thể, giảm các triệu chứng sưng,\nđau tê, giảm giới hạn vận động,\ntrên bệnh nhân thấp ngoài khớp,\nđau thấp nhiều cơ. ở liều điều trị\nkhông làm thay đổi huyết áp, cn gan thận", "contraindication": "TE, PNCT CCB\nsuy gan suy thận", "unit": "", "packaging": "2 vỉ 10v\n5vỉ 10 v", "note": ""}, {"stt": 71, "name": "Xoang Vạn \nXuân", "ingredient": "Thương nhĩ tử 200 mg, Phòng phong 200 mg, Bạch truật 200 mg, Hoàng kỳ 200 mg,Tân di hoa 150 mg, Bạch chỉ 200 mg, Bạc hà 100 mg", "dosage": "3-5t: 1v/ lần x 2-3 lần  \n6-12t: 2v/ lần x 2-3 lần    NL: 4v/lần x 2-3 lần/ngày", "indication": "Viêm mũi dị ứng. Viêm xoang cấp mãn. Viêm họng", "contraindication": "PNCT. Trẻ <30m.TE có tiền sử động kinh hoặc co giật do sốt cao", "unit": "Viên", "packaging": "Hộp 10 vỉ\n x 10 viên", "note": ""}, {"stt": 72, "name": "Xương Khớp \nNhất Nhất", "ingredient": "Đương quy 750mg; Đỗ trọng 600mg; Cẩu tích 600mg; Đan sâm 450mg; Liên nhục 450mg; Tục đoạn 300mg; Thiên ma 300mg; Cốt toái bổ 300mg; Độc hoạt 600mg; Sinh địa 600mg; Uy linh tiên 450mg; Thông thảo 450mg; Khương hoạt 300mg; Hà thủ ô đỏ 300mg", "dosage": "NL: 2v x 2 lần (SA)\nTE 8-15t: 1v x 2 lần (SA)", "indication": "Đau lưng, đau cột sống, thần kinh tọa\nCác chứng phong tê thấp: TH khớp, VKDT, nhức mỏi, cứng khớp, tay chân tê bại\nHỗ trợ thoái hóa, vôi hóa, gai cột sống", "contraindication": "PNCT", "unit": "Viên", "packaging": "Lọ 30v", "note": "Kê 7n/\n14n\n dễ phát\n thuốc"}];
+
+    let currentFacility = 'CS1';
+    let drugsDB = {
+      CS1: JSON.parse(localStorage.getItem('yhct_drugs_CS1')) || JSON.parse(JSON.stringify(INITIAL_DRUGS_CS1)),
+      CS2: JSON.parse(localStorage.getItem('yhct_drugs_CS2')) || JSON.parse(JSON.stringify(INITIAL_DRUGS_CS2))
+    };
+
+    function saveDrugsToLocal() {
+      localStorage.setItem('yhct_drugs_CS1', JSON.stringify(drugsDB.CS1));
+      localStorage.setItem('yhct_drugs_CS2', JSON.stringify(drugsDB.CS2));
+      updateFacilityCounts();
+    }
+
+    function updateFacilityCounts() {
+      document.getElementById('count-CS1').textContent = drugsDB.CS1.length;
+      document.getElementById('count-CS2').textContent = drugsDB.CS2.length;
+    }
+
+    function selectFacility(fac) {
+      currentFacility = fac;
+      const btn1 = document.getElementById('btn-facility-CS1');
+      const btn2 = document.getElementById('btn-facility-CS2');
+      if (fac === 'CS1') {
+        btn1.className = "px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer bg-red-700 text-white shadow-xs";
+        btn2.className = "px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer text-slate-700 hover:text-red-700";
+        document.getElementById('count-CS1').className = "ml-1 text-xs px-1.5 py-0.5 rounded-full bg-red-900/40";
+        document.getElementById('count-CS2').className = "ml-1 text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700";
+      } else {
+        btn2.className = "px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer bg-red-700 text-white shadow-xs";
+        btn1.className = "px-4 py-2 rounded-lg text-sm font-bold transition cursor-pointer text-slate-700 hover:text-red-700";
+        document.getElementById('count-CS2').className = "ml-1 text-xs px-1.5 py-0.5 rounded-full bg-red-900/40";
+        document.getElementById('count-CS1').className = "ml-1 text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700";
+      }
+      renderDrugList();
+    }
+
+    function applyQuickFilter(val) {
+      document.getElementById('drug-search-input').value = val;
+      renderDrugList();
+    }
+
+    function clearDrugSearch() {
+      document.getElementById('drug-search-input').value = "";
+      document.getElementById('drug-quick-filter').value = "";
+      renderDrugList();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return "";
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\n/g, "<br>");
+    }
+
+    function copyDosage(btn, text) {
+      navigator.clipboard.writeText(text);
+      const old = btn.innerHTML;
+      btn.innerHTML = "✅ Đã chép liều";
+      setTimeout(() => btn.innerHTML = old, 1400);
+    }
+
+    function renderDrugList() {
+      const query = normalizeVN(document.getElementById('drug-search-input').value);
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (query) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      const list = drugsDB[currentFacility] || [];
+      const filtered = list.map((item, idx) => ({ ...item, _origIdx: idx })).filter(item => {
+        if (!query) return true;
+        const haystack = normalizeVN(`${item.name} ${item.ingredient} ${item.indication} ${item.dosage} ${item.note}`);
+        return query.split(' ').every(tok => haystack.includes(tok));
+      });
+
+      const facLabel = currentFacility === 'CS1' ? 'Cơ sở 1 (Phú Lợi)' : 'Cơ sở 2 (Bắc Tân Uyên)';
+      document.getElementById('drug-result-summary').innerHTML =
+        `Đang hiển thị <strong>${filtered.length}</strong> / ${list.length} thuốc tại <strong>${facLabel}</strong>`;
+
+      const container = document.getElementById('drug-cards-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-3xl">🔎</div>
+            <div class="font-bold text-slate-700">Không tìm thấy thuốc phù hợp với từ khóa</div>
+            <p class="text-xs text-slate-500">Thử tìm bằng từ khóa ngắn hơn hoặc bấm nút <strong>"➕ Thêm / Cập nhật thuốc mới"</strong> nếu cơ sở vừa nhập thuốc mới.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(drug => {
+        const packBadge = [drug.unit, drug.packaging].filter(Boolean).join(' • ');
+        return `
+          <div class="bg-white rounded-xl shadow-xs border border-slate-200 hover:border-red-300 transition p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <!-- Header card -->
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-red-100 text-red-800">#${drug.stt}</span>
+                    <h3 class="text-base font-bold text-slate-900">${escapeHtml(drug.name)}</h3>
+                    ${drug.isCustom ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Mới bổ sung</span>' : ''}
+                  </div>
+                  ${packBadge ? `<div class="text-xs text-slate-500 mt-1">📦 Quy cách: <span class="font-medium text-slate-700">${escapeHtml(packBadge)}</span></div>` : ''}
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openEditDrug(${drug._origIdx})" title="Chỉnh sửa thông tin thuốc" class="text-xs px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer">✏️</button>
+                </div>
+              </div>
+
+              <!-- Thành phần -->
+              ${drug.ingredient ? `
+                <div class="text-xs bg-slate-50 rounded-lg p-2.5 border border-slate-100 text-slate-600">
+                  <span class="font-bold text-slate-700">🌿 Thành phần:</span> ${escapeHtml(drug.ingredient)}
+                </div>` : ''}
+
+              <!-- Liều dùng nổi bật -->
+              <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-2.5 flex items-start justify-between gap-2">
+                <div class="text-xs text-emerald-950">
+                  <span class="font-bold text-emerald-800 uppercase">💊 Liều dùng:</span>
+                  <div class="mt-0.5 font-semibold text-sm text-emerald-900">${escapeHtml(drug.dosage)}</div>
+                </div>
+                <button onclick="copyDosage(this, ${JSON.stringify(drug.dosage)})" class="text-[11px] px-2 py-1 rounded bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 shrink-0 cursor-pointer">
+                  📋 Chép liều
+                </button>
+              </div>
+
+              <!-- Chỉ định -->
+              <div class="text-xs text-slate-700 leading-relaxed">
+                <span class="font-bold text-slate-800">✅ Chỉ định:</span> ${escapeHtml(drug.indication)}
+              </div>
+            </div>
+
+            <!-- Chống chỉ định & Ghi chú -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-100">
+              ${drug.contraindication ? `
+                <div class="text-xs bg-red-50 border border-red-200/80 text-red-800 rounded-lg px-2.5 py-1.5">
+                  <span class="font-bold">⚠️ Chống chỉ định / TT:</span> ${escapeHtml(drug.contraindication)}
+                </div>` : ''}
+              ${drug.note ? `
+                <div class="text-xs bg-amber-50 border border-amber-200/80 text-amber-900 rounded-lg px-2.5 py-1.5">
+                  <span class="font-bold">📌 Ghi chú kê đơn:</span> ${escapeHtml(drug.note)}
+                </div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAddDrugModal(show) {
+      const modal = document.getElementById('modal-add-drug');
+      if (show) {
+        document.getElementById('modal-drug-title').textContent = "➕ Thêm thuốc thành phẩm mới";
+        document.getElementById('edit-drug-index').value = "-1";
+        document.getElementById('form-add-drug').reset();
+        document.getElementById('f-drug-facility').value = currentFacility;
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function openEditDrug(origIdx) {
+      const drug = drugsDB[currentFacility][origIdx];
+      if (!drug) return;
+      document.getElementById('modal-drug-title').textContent = "✏️ Cập nhật thông tin thuốc";
+      document.getElementById('edit-drug-index').value = origIdx;
+      document.getElementById('f-drug-facility').value = currentFacility;
+      document.getElementById('f-drug-name').value = drug.name || "";
+      document.getElementById('f-drug-ingredient').value = drug.ingredient || "";
+      document.getElementById('f-drug-packaging').value = [drug.unit, drug.packaging].filter(Boolean).join(' - ');
+      document.getElementById('f-drug-dosage').value = drug.dosage || "";
+      document.getElementById('f-drug-indication').value = drug.indication || "";
+      document.getElementById('f-drug-contra').value = drug.contraindication || "";
+      document.getElementById('f-drug-note').value = drug.note || "";
+      document.getElementById('modal-add-drug').classList.remove('hidden');
+    }
+
+    function saveDrugForm(e) {
+      e.preventDefault();
+      const editIdx = parseInt(document.getElementById('edit-drug-index').value, 10);
+      const targetFac = document.getElementById('f-drug-facility').value;
+      const newObj = {
+        stt: 0,
+        name: document.getElementById('f-drug-name').value.trim(),
+        ingredient: document.getElementById('f-drug-ingredient').value.trim(),
+        dosage: document.getElementById('f-drug-dosage').value.trim(),
+        indication: document.getElementById('f-drug-indication').value.trim(),
+        contraindication: document.getElementById('f-drug-contra').value.trim(),
+        unit: "",
+        packaging: document.getElementById('f-drug-packaging').value.trim(),
+        note: document.getElementById('f-drug-note').value.trim(),
+        isCustom: true
+      };
+
+      if (editIdx >= 0) {
+        newObj.stt = drugsDB[currentFacility][editIdx].stt;
+        drugsDB[currentFacility][editIdx] = newObj;
+      } else {
+        const targets = targetFac === 'BOTH' ? ['CS1', 'CS2'] : [targetFac];
+        targets.forEach(fac => {
+          const copyItem = { ...newObj, stt: drugsDB[fac].length + 1 };
+          drugsDB[fac].push(copyItem);
+        });
+      }
+
+      saveDrugsToLocal();
+      toggleAddDrugModal(false);
+      renderDrugList();
+    }
+
+    function resetCustomDrugs() {
+      if (!confirm("Khôi phục danh mục thuốc về dữ liệu gốc ban đầu? (Các thuốc tự thêm trên trình duyệt này sẽ bị xóa)")) return;
+      localStorage.removeItem('yhct_drugs_CS1');
+      localStorage.removeItem('yhct_drugs_CS2');
+      drugsDB = {
+        CS1: JSON.parse(JSON.stringify(INITIAL_DRUGS_CS1)),
+        CS2: JSON.parse(JSON.stringify(INITIAL_DRUGS_CS2))
+      };
+      updateFacilityCounts();
+      renderDrugList();
+    }
+
+    function exportDrugsBackupJson() {
+      const blob = new Blob([JSON.stringify(drugsDB, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'danh_muc_thuoc_thanh_pham_YHCT_2026.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importDrugsBackupJson(input) {
+      if (!input.files || !input.files[0]) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.CS1 && parsed.CS2) {
+            drugsDB = parsed;
+            saveDrugsToLocal();
+            renderDrugList();
+            alert("✅ Đã nạp dữ liệu danh mục thuốc thành công!");
+          }
+        } catch (err) {
+          alert("File JSON không hợp lệ.");
+        }
+      };
+      r.readAsText(input.files[0]);
+    }
+
+    async function exportDrugsExcel() {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet(currentFacility);
+      ws.columns = [
+        { header: 'STT', key: 'stt', width: 6 },
+        { header: 'Tên thuốc', key: 'name', width: 28 },
+        { header: 'Thành phần / Hoạt chất', key: 'ingredient', width: 35 },
+        { header: 'Cách dùng / Liều', key: 'dosage', width: 26 },
+        { header: 'Chỉ định', key: 'indication', width: 42 },
+        { header: 'Chống chỉ định', key: 'contraindication', width: 28 },
+        { header: 'Quy cách', key: 'packaging', width: 18 },
+        { header: 'Ghi chú', key: 'note', width: 18 }
+      ];
+      ws.getRow(1).font = { name: 'Times New Roman', size: 12, bold: true };
+      drugsDB[currentFacility].forEach((d, i) => {
+        const r = ws.addRow({
+          stt: i + 1,
+          name: d.name,
+          ingredient: d.ingredient,
+          dosage: d.dosage,
+          indication: d.indication,
+          contraindication: d.contraindication,
+          packaging: [d.unit, d.packaging].filter(Boolean).join(' - '),
+          note: d.note
+        });
+        r.font = { name: 'Times New Roman', size: 12 };
+        r.alignment = { vertical: 'middle', wrapText: true };
+      });
+      const buf = await wb.xlsx.writeBuffer();
+      triggerDownload(buf, `THUOC_THANH_PHAM_YHCT_${currentFacility}_2026.xlsx`);
+    }
+
+    updateFacilityCounts();
+    renderDrugList();
 
     // Khởi tạo bảng ban đầu
     renderTable();
