@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khoa YHCT - Bộ Công Cụ & Tra Cứu Thuốc Thành Phẩm (v26.1.2)</title>
+  <title>Khoa YHCT - Bộ Công Cụ & Tra Cứu Thuốc Thành Phẩm (v26.1.3)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- ExcelJS -->
@@ -124,7 +124,7 @@
         </div>
         <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
           <span class="inline-flex items-center gap-1 font-medium text-teal-800">🌿 Y học Cổ truyền số</span>
-          <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">v26.1.2</span>
+          <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">v26.1.3</span>
         </div>
       </div>
 
@@ -145,7 +145,7 @@
       <button onclick="toggleMobileSidebar(true)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-bold cursor-pointer">
         ☰ Menu
       </button>
-      <span class="font-bold text-sm text-teal-800">Khoa YHCT • v26.1.2</span>
+      <span class="font-bold text-sm text-teal-800">Khoa YHCT • v26.1.3</span>
       <button onclick="syncFromGoogleSheets(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 font-semibold cursor-pointer">🔄 Sync</button>
     </header>
 
@@ -595,7 +595,7 @@
         <div class="text-xs bg-teal-50 border border-teal-200 rounded-xl p-3.5 space-y-1 text-teal-950">
           <div class="font-bold">🔗 Đường dẫn Google Apps Script đang kết nối trực tiếp:</div>
           <div class="font-mono break-all text-[11px] bg-white px-2.5 py-1.5 rounded border border-teal-200 select-all">https://script.google.com/macros/s/AKfycbwLAp0S-9REobGLlIIO2lUzx907Ri8SNvtUiMWYwHZY04sXHILazWJyYtaBQVg7pxdbVQ/exec</div>
-          <p class="text-slate-600 pt-1">Bản <strong>v26.1.2</strong> đồng bộ chéo mọi thay đổi <strong>thông tin thuốc</strong> (tên, thành phần, quy cách, liều, chỉ định, CCĐ, ghi chú) cho cả 2 cơ sở <code>CS1</code> &amp; <code>CS2</code>, trong khi trạng thái <strong>Tạm hết / Có hàng lại</strong> được lưu riêng biệt cho từng cơ sở.</p>
+          <p class="text-slate-600 pt-1">Bản <strong>v26.1.3</strong> đồng bộ chéo mọi thay đổi <strong>thông tin thuốc</strong> (tên, thành phần, quy cách, liều, chỉ định, CCĐ, ghi chú) cho cả 2 cơ sở <code>CS1</code> &amp; <code>CS2</code>, trong khi trạng thái <strong>Tạm hết / Có hàng lại</strong> được lưu riêng biệt cho từng cơ sở.</p>
         </div>
         <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <li><strong>Cập nhật lên GitHub Pages:</strong> Đổi tên tệp tải về thành <code>index.html</code>, vào kho lưu trữ GitHub của bạn &rarr; <strong>Add file &rarr; Upload files</strong> &rarr; kéo thả tệp <code>index.html</code> đè lên tệp cũ &rarr; nhấn <strong>Commit changes</strong>.</li>
@@ -670,13 +670,26 @@
     </div>
   </div>
 
+  
+  <!-- TOAST HOÀN TÁC (5 GIÂY) -->
+  <div id="undo-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm max-w-[92vw]">
+    <span id="undo-toast-msg" class="truncate">Đã cập nhật trạng thái thuốc.</span>
+    <button type="button" onclick="undoLastOosAction()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shrink-0 cursor-pointer transition">
+      ↩ Hoàn tác (<span id="undo-countdown">5</span>s)
+    </button>
+    <button type="button" onclick="hideUndoToast()" class="text-slate-400 hover:text-white text-xs font-bold cursor-pointer">✕</button>
+  </div>
+
   <canvas id="crop-canvas" class="hidden"></canvas>
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLAp0S-9REobGLlIIO2lUzx907Ri8SNvtUiMWYwHZY04sXHILazWJyYtaBQVg7pxdbVQ/exec";
-    const STORAGE_KEY_DRUGS = "yhct_drugs_db_v26_1_2";
+    const STORAGE_KEY_DRUGS = "yhct_drugs_db_v26_1_3";
+    const STORAGE_KEY_FACILITY = "yhct_last_facility";
 
-    let currentFacility = 'CS1';
+    let currentFacility = (localStorage.getItem(STORAGE_KEY_FACILITY) === 'CS2') ? 'CS2' : 'CS1';
+    let lastOosUndo = null;
+    let undoTimerInterval = null;
     let drugsDB = { CS1: [], CS2: [] };
 
     function escapeHtml(str) {
@@ -746,7 +759,7 @@
     }
 
     // =========================================================================
-    // v26.1.2: BỘ LỌC NHÓM BỆNH CHÍNH XÁC (KHỚP KHÔNG DẤU normalizeVN)
+    // v26.1.3: BỘ LỌC NHÓM BỆNH CHÍNH XÁC (KHỚP KHÔNG DẤU normalizeVN)
     // =========================================================================
     const QUICK_FILTER_GROUPS = {
       gan: ['viem gan', 'men gan', 'mat gan', 'giai doc', 'mun nhot', 'man ngua', 'vang da', 'xo gan', 'thap nhiet', 'gan mat', 'tieu doc', 'nang gan', 'nhiem mo'],
@@ -792,25 +805,64 @@
       return false;
     }
 
+    // Chuẩn hóa tên key bị thừa khoảng trắng từ Google Sheets (vd: "Qui  cách", "Ghi  chú")
+    function getSheetField(raw, ...candidates) {
+      if (!raw || typeof raw !== 'object') return '';
+      const map = {};
+      for (const k of Object.keys(raw)) {
+        const cleanKey = k.replace(/\s+/g, ' ').trim().toLowerCase();
+        map[cleanKey] = raw[k];
+      }
+      for (const c of candidates) {
+        const cleanC = c.replace(/\s+/g, ' ').trim().toLowerCase();
+        if (map[cleanC] !== undefined && map[cleanC] !== null && String(map[cleanC]).trim() !== '') {
+          return String(map[cleanC]).trim();
+        }
+      }
+      return '';
+    }
+
     function normalizeDrugItem(raw, idx) {
+      const unitVal = getSheetField(raw, 'unit', 'ĐVT', 'dvt');
+      const packVal = getSheetField(raw, 'packaging', 'Quy cách', 'Qui cách', 'quyCach', 'qui cach');
+      const combinedPack = (unitVal && packVal && !packVal.toLowerCase().includes(unitVal.toLowerCase()))
+        ? `${unitVal} • ${packVal}`
+        : (packVal || unitVal);
+
+      const oosRaw = getSheetField(raw, 'outOfStock', 'Trạng thái', 'Tạm hết', 'trangThai').toLowerCase();
       return {
-        stt: raw.stt || idx + 1,
-        name: String(raw.name || raw['Tên thuốc'] || raw.tenThuoc || '').trim(),
-        ingredient: String(raw.ingredient || raw['Thành phần'] || raw.thanhPhan || '').trim(),
+        stt: raw.stt || raw['STT'] || idx + 1,
+        name: getSheetField(raw, 'name', 'Tên thuốc', 'Tên vật tư', 'tenThuoc', 'ten vat tu'),
+        ingredient: getSheetField(raw, 'ingredient', 'Thành phần', 'Hoạt chất', 'thanhPhan', 'hoat chat'),
         ingredientHtml: raw.ingredientHtml || '',
-        dosage: String(raw.dosage || raw['Liều dùng'] || raw.lieuDung || '').trim(),
+        dosage: getSheetField(raw, 'dosage', 'Liều dùng', 'Cách dùng', 'lieuDung', 'cach dung'),
         dosageHtml: raw.dosageHtml || '',
-        indication: String(raw.indication || raw['Chỉ định'] || raw.chiDinh || '').trim(),
+        indication: getSheetField(raw, 'indication', 'Chỉ định', 'CĐ', 'chiDinh'),
         indicationHtml: raw.indicationHtml || '',
-        contraindication: String(raw.contraindication || raw['Chống chỉ định'] || raw.chongChiDinh || '').trim(),
+        contraindication: getSheetField(raw, 'contraindication', 'Chống chỉ định', 'CCĐ', 'chongChiDinh'),
         contraindicationHtml: raw.contraindicationHtml || '',
-        unit: String(raw.unit || raw['ĐVT'] || '').trim(),
-        packaging: String(raw.packaging || raw['Quy cách'] || raw.quyCach || '').trim(),
+        unit: unitVal,
+        packaging: combinedPack,
         packHighlight: Boolean(raw.packHighlight),
-        note: String(raw.note || raw['Ghi chú'] || raw.ghiChu || '').trim(),
+        note: getSheetField(raw, 'note', 'Ghi chú', 'ghiChu', 'ghi chu'),
         noteHtml: raw.noteHtml || '',
-        outOfStock: Boolean(raw.outOfStock === true || String(raw.outOfStock).toLowerCase() === 'true' || raw.outOfStock === 1 || String(raw.outOfStock).toLowerCase() === 'tạm hết')
+        outOfStock: Boolean(raw.outOfStock === true || oosRaw === 'true' || raw.outOfStock === 1 || oosRaw.includes('tạm hết') || oosRaw.includes('het'))
       };
+    }
+
+    // Highlight cảnh báo kê đơn BHYT chữ đỏ đậm (PNCT, Siro tránh ĐTĐ E11...)
+    function formatBhytHighlight(text) {
+      if (!text) return '';
+      let s = escapeHtml(text);
+      const patterns = [
+        /(PNCT|phụ nữ có thai|phu nu co thai)/gi,
+        /(tránh[^.,;\n]*ĐTĐ[^.,;\n]*|siro[^.,;\n]*ĐTĐ[^.,;\n]*|Đái tháo đường[^.,;\n]*|ĐTĐ|E11)/gi,
+        /(không dùng cho[^.,;\n]*|chống chỉ định[^.,;\n]*|thận trọng[^.,;\n]*)/gi
+      ];
+      patterns.forEach(re => {
+        s = s.replace(re, '<strong class="text-red-700 font-extrabold">$1</strong>');
+      });
+      return s;
     }
 
     async function syncFromGoogleSheets(showToast = false) {
@@ -856,7 +908,8 @@
     }
 
     function selectFacility(fac) {
-      currentFacility = fac;
+      currentFacility = (fac === 'CS2') ? 'CS2' : 'CS1';
+      try { localStorage.setItem(STORAGE_KEY_FACILITY, currentFacility); } catch (e) {}
       const b1 = document.getElementById('btn-facility-CS1');
       const b2 = document.getElementById('btn-facility-CS2');
       if (fac === 'CS1') {
@@ -988,8 +1041,8 @@
               <div class="mt-1"><span class="font-bold text-teal-800">Chỉ định:</span> ${escapeHtml(drug.indication || '—')}</div>
             </div>
             <div class="bg-slate-50/80 rounded-xl p-2.5 border border-slate-100">
-              ${drug.contraindication ? `<div class="text-red-700"><span class="font-bold">CCĐ / Thận trọng:</span> ${escapeHtml(drug.contraindication)}</div>` : `<div class="text-slate-400">CCĐ / Thận trọng: Chưa ghi chú</div>`}
-              ${drug.note ? `<div class="mt-1 text-amber-900 font-medium"><span class="font-bold">Ghi chú:</span> ${escapeHtml(drug.note)}</div>` : ''}
+              ${drug.contraindication ? `<div class="text-slate-800"><span class="font-bold text-red-700">CCĐ / Thận trọng:</span> ${formatBhytHighlight(drug.contraindication)}</div>` : `<div class="text-slate-400">CCĐ / Thận trọng: Chưa ghi chú</div>`}
+              ${drug.note ? `<div class="mt-1 text-amber-950 font-medium"><span class="font-bold text-amber-800">Ghi chú:</span> ${formatBhytHighlight(drug.note)}</div>` : ''}
             </div>
           </div>
         </article>
@@ -1007,14 +1060,74 @@
     }
 
     // =========================================================================
-    // v26.1.2: TRẠNG THÁI "TẠM HẾT" / "CÓ HÀNG LẠI" -> RIÊNG TỪNG CƠ SỞ
+    // v26.1.3: TRẠNG THÁI "TẠM HẾT" / "CÓ HÀNG LẠI" -> RIÊNG TỪNG CƠ SỞ
     // =========================================================================
+    function showUndoToast(message) {
+      const toast = document.getElementById('undo-toast');
+      const msgEl = document.getElementById('undo-toast-msg');
+      const cdEl = document.getElementById('undo-countdown');
+      if (!toast || !msgEl || !cdEl) return;
+
+      if (undoTimerInterval) clearInterval(undoTimerInterval);
+      let left = 5;
+      msgEl.textContent = message;
+      cdEl.textContent = left;
+      toast.classList.remove('hidden');
+
+      undoTimerInterval = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          hideUndoToast();
+        } else {
+          cdEl.textContent = left;
+        }
+      }, 1000);
+    }
+
+    function hideUndoToast() {
+      const toast = document.getElementById('undo-toast');
+      if (toast) toast.classList.add('hidden');
+      if (undoTimerInterval) {
+        clearInterval(undoTimerInterval);
+        undoTimerInterval = null;
+      }
+      lastOosUndo = null;
+    }
+
+    function undoLastOosAction() {
+      if (!lastOosUndo) return;
+      const { fac, origIdx, prevState, drugName } = lastOosUndo;
+      const drug = drugsDB[fac] && drugsDB[fac][origIdx];
+      if (drug) {
+        drug.outOfStock = prevState;
+        saveDrugsToLocal();
+        renderDrugList();
+        postToAppsScript({
+          action: 'toggleOutOfStock',
+          sheet: fac,
+          drugName: drugName,
+          outOfStock: prevState
+        });
+      }
+      hideUndoToast();
+    }
+
     function toggleOutOfStock(origIdx) {
       const drug = drugsDB[currentFacility][origIdx];
       if (!drug) return;
-      drug.outOfStock = !drug.outOfStock;
+      const prevState = Boolean(drug.outOfStock);
+      drug.outOfStock = !prevState;
       saveDrugsToLocal();
       renderDrugList();
+
+      lastOosUndo = {
+        fac: currentFacility,
+        origIdx,
+        prevState,
+        drugName: drug.name
+      };
+      const label = drug.outOfStock ? `Đã đánh dấu TẠM HẾT: ${drug.name} (${currentFacility})` : `Đã mở lại CÓ HÀNG: ${drug.name} (${currentFacility})`;
+      showUndoToast(label);
 
       postToAppsScript({
         action: 'toggleOutOfStock',
@@ -1055,7 +1168,7 @@
     }
 
     // =========================================================================
-    // v26.1.2: SỬA THÔNG TIN THUỐC -> ĐỒNG BỘ CHUNG CẢ CS1 & CS2
+    // v26.1.3: SỬA THÔNG TIN THUỐC -> ĐỒNG BỘ CHUNG CẢ CS1 & CS2
     //          (NHƯNG GIỮ NGUYÊN TRẠNG THÁI TẠM HẾT RIÊNG CỦA TỪNG CƠ SỞ)
     // =========================================================================
     function saveDrugForm(e) {
@@ -1152,7 +1265,7 @@
         });
       });
       const buf = await wb.xlsx.writeBuffer();
-      triggerDownload(buf, 'Kho_Thuoc_Thanh_Pham_YHCT_2026_v26_1_2.xlsx');
+      triggerDownload(buf, 'Kho_Thuoc_Thanh_Pham_YHCT_2026_v26_1_3.xlsx');
     }
 
     function triggerDownload(bufferOrBlob, filename) {
@@ -1478,7 +1591,7 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       loadDrugsFromLocal();
-      renderDrugList();
+      selectFacility(currentFacility);
       renderIcdTable();
       renderTable();
       syncFromGoogleSheets(false);
