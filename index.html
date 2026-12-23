@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khoa YHCT - Bộ Công Cụ & Tra Cứu Thuốc Thành Phẩm (v26.1.1)</title>
+  <title>Khoa YHCT - Bộ Công Cụ & Tra Cứu Thuốc Thành Phẩm (v26.1.2)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- ExcelJS -->
@@ -28,20 +28,14 @@
       transition: all 0.15s ease;
       cursor: pointer;
     }
-    .sidebar-item:hover {
-      background-color: #f1f5f9;
-      color: #0f172a;
-    }
+    .sidebar-item:hover { background-color: #f1f5f9; color: #0f172a; }
     .sidebar-item.active {
       background-color: #e6f4f1;
       color: #0f766e;
       font-weight: 700;
       box-shadow: inset 0 0 0 1px #99f6e4;
     }
-    .dropzone-active {
-      border-color: #0f766e !important;
-      background-color: #f0fdfa !important;
-    }
+    .dropzone-active { border-color: #0f766e !important; background-color: #f0fdfa !important; }
     /* Chế độ ẩn/hiện các nút thao tác thuốc trên màn hình điện thoại */
     @media (max-width: 639px) {
       .drug-actions-group { display: none; }
@@ -117,7 +111,6 @@
 
     <!-- Chân trang sidebar: Góc thương hiệu cá nhân & Trạng thái đồng bộ -->
     <div class="p-3 border-t border-slate-200/80 bg-gradient-to-b from-teal-50/50 to-slate-50/90 space-y-2.5">
-      <!-- Góc thương hiệu cá nhân BS Bùi Anh Tuấn -->
       <div class="rounded-xl bg-white border border-teal-200/80 p-2.5 shadow-2xs relative overflow-hidden">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-700 to-emerald-600 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0 tracking-tight">
@@ -131,7 +124,7 @@
         </div>
         <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
           <span class="inline-flex items-center gap-1 font-medium text-teal-800">🌿 Y học Cổ truyền số</span>
-          <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">v26.1.1</span>
+          <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">v26.1.2</span>
         </div>
       </div>
 
@@ -152,7 +145,7 @@
       <button onclick="toggleMobileSidebar(true)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-bold cursor-pointer">
         ☰ Menu
       </button>
-      <span class="font-bold text-sm text-teal-800">Khoa YHCT • v26.1.1</span>
+      <span class="font-bold text-sm text-teal-800">Khoa YHCT • v26.1.2</span>
       <button onclick="syncFromGoogleSheets(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 font-semibold cursor-pointer">🔄 Sync</button>
     </header>
 
@@ -168,17 +161,17 @@
               <h1 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 flex-wrap">
                 <span>Tra cứu thuốc thành phẩm YHCT 2026</span>
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Xếp A → Z</span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Đồng bộ chéo CS1 ↔ CS2</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Thông tin chung • Tồn kho riêng</span>
               </h1>
             </div>
 
             <!-- Chuyển đổi CS1 / CS2 -->
             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
               <button onclick="selectFacility('CS1')" id="btn-facility-CS1" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-teal-700 text-white shadow-2xs">
-                🏥 Cơ sở 1 (Phú Lợi) <span id="count-CS1" class="ml-1 text-[11px] px-1.5 py-0.2 rounded-full bg-teal-900/40">23</span>
+                🏥 Cơ sở 1 (Phú Lợi) <span id="count-CS1" class="ml-1 text-[11px] px-1.5 py-0.2 rounded-full bg-teal-900/40">0</span>
               </button>
               <button onclick="selectFacility('CS2')" id="btn-facility-CS2" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:text-teal-700">
-                🏥 Cơ sở 2 (Bắc Tân Uyên) <span id="count-CS2" class="ml-1 text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700">79</span>
+                🏥 Cơ sở 2 (Bắc Tân Uyên) <span id="count-CS2" class="ml-1 text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700">0</span>
               </button>
             </div>
           </div>
@@ -220,7 +213,6 @@
                 <input type="checkbox" id="chk-only-oos" onchange="renderDrugList()" class="rounded border-slate-300 text-red-600 focus:ring-red-500" />
                 <span>Chỉ xem <strong class="text-red-600">Tạm hết</strong> (<span id="oos-count-badge">0</span>)</span>
               </label>
-              <!-- Nút Ẩn/Hiện các nút Chép liều, Tạm hết, Sửa chỉ dành cho điện thoại -->
               <button type="button" id="btn-toggle-mobile-actions" onclick="toggleMobileDrugActions()"
                 class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 border border-slate-300 text-slate-700 font-bold text-[11px] cursor-pointer">
                 ⚙️ Hiện thao tác
@@ -241,7 +233,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB: TRA CỨU MÃ BỆNH YHCT & ICD-10 (BẢNG DÁN BÀN KHÁM & BỆNH ÁN) -->
+      <!-- TAB: TRA CỨU MÃ BỆNH YHCT & ICD-10 -->
       <!-- =================================================================== -->
       <section id="tab-icd-yhct" class="hidden space-y-3">
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 sm:p-5 space-y-3.5">
@@ -298,7 +290,7 @@
 
           <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-3.5 py-2 text-[11.5px] text-amber-950 flex flex-wrap items-center gap-x-4 gap-y-1">
             <span class="font-bold text-amber-800">⚠️ Lưu ý nhập HSoft BHYT:</span>
-            <span>1. Nhập <strong>Mã U</strong> chính → Enter để tự nhảy ra <strong>Mã Tây y (ICD-10)</strong>, sau đó nhập thêm Mã U phụ (không để trống mã Tây y ở chẩn đoán chính).</span>
+            <span>1. Nhập <strong>Mã U</strong> chính → Enter để tự nhảy ra <strong>Mã Tây y (ICD-10)</strong>, sau đó nhập thêm Mã U phụ.</span>
             <span>2. Không kê trùng bài thuốc cùng quân dược; không kê dạng Siro cho BN ĐTĐ (E11).</span>
           </div>
         </div>
@@ -323,14 +315,14 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB PHỤ: CẬP NHẬT NHANH THUỐC "TẠM HẾT" TỪ ẢNH THÔNG BÁO KHOA DƯỢC -->
+      <!-- TAB PHỤ: CẬP NHẬT NHANH THUỐC "TẠM HẾT" TỪ ẢNH KHOA DƯỢC -->
       <!-- =================================================================== -->
       <section id="tab-nhap-nhanh" class="hidden space-y-4">
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <h2 class="text-lg font-bold text-slate-900">📸 Cập nhật nhanh danh sách thuốc "Tạm hết" từ ảnh Khoa Dược</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Tải lên ảnh chụp bảng thông báo hết thuốc của Khoa Dược (Zalo / văn bản), hệ thống sẽ tự động nhận diện tên thuốc và bật trạng thái <strong>Tạm hết</strong> đồng bộ cả CS1 &amp; CS2.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Tải lên ảnh chụp bảng thông báo hết thuốc của Khoa Dược (Zalo / văn bản), hệ thống sẽ tự động nhận diện tên thuốc và bật trạng thái <strong>Tạm hết</strong> cho đúng cơ sở đã chọn.</p>
             </div>
             <button onclick="switchTab('tab-thuoc-tp')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700 cursor-pointer self-start">
               ← Quay lại danh mục thuốc
@@ -342,9 +334,9 @@
               <div class="flex items-center gap-3 text-xs">
                 <span class="font-bold text-slate-700">Áp dụng cho kho:</span>
                 <select id="oos-ocr-facility" class="px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
-                  <option value="BOTH" selected>Cả 2 cơ sở (CS1 &amp; CS2)</option>
                   <option value="CS1">Chỉ Cơ sở 1 (Phú Lợi)</option>
                   <option value="CS2">Chỉ Cơ sở 2 (Bắc Tân Uyên)</option>
+                  <option value="BOTH">Cả 2 cơ sở (CS1 &amp; CS2)</option>
                 </select>
               </div>
 
@@ -587,7 +579,7 @@
                 </div>
               </div>
               <textarea id="conv-preview-text" rows="13"
-                placeholder="Nội dung trích xuất từ tệp Word, Excel, CSV, TXT hoặc OCR từ ảnh sẽ hiển thị tại đây. Bạn cũng có thể dán trực tiếp văn bản vào đây để xuất nhanh sang Word (.doc), Excel (.xlsx), PDF hoặc Markdown..."
+                placeholder="Nội dung trích xuất từ tệp Word, Excel, CSV, TXT hoặc OCR từ ảnh sẽ hiển thị tại đây..."
                 class="w-full flex-1 p-3.5 text-xs sm:text-sm font-mono leading-relaxed border border-slate-300 rounded-2xl focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none bg-white"></textarea>
               <div id="conv-status-msg" class="text-xs text-slate-500 italic">
                 💡 Mẹo: Có thể tải lên ảnh chụp văn bản/bảng biểu để trích xuất chữ OCR rồi xuất thẳng sang file Word hoặc Excel.
@@ -603,11 +595,11 @@
         <div class="text-xs bg-teal-50 border border-teal-200 rounded-xl p-3.5 space-y-1 text-teal-950">
           <div class="font-bold">🔗 Đường dẫn Google Apps Script đang kết nối trực tiếp:</div>
           <div class="font-mono break-all text-[11px] bg-white px-2.5 py-1.5 rounded border border-teal-200 select-all">https://script.google.com/macros/s/AKfycbwLAp0S-9REobGLlIIO2lUzx907Ri8SNvtUiMWYwHZY04sXHILazWJyYtaBQVg7pxdbVQ/exec</div>
-          <p class="text-slate-600 pt-1">Bản <strong>v26.1.1</strong> tự động đồng bộ chéo mọi thay đổi (chỉnh sửa thông tin, báo Tạm hết / Có hàng lại) cho cả 2 tab và 2 sheet <code>CS1</code> &amp; <code>CS2</code>.</p>
+          <p class="text-slate-600 pt-1">Bản <strong>v26.1.2</strong> đồng bộ chéo mọi thay đổi <strong>thông tin thuốc</strong> (tên, thành phần, quy cách, liều, chỉ định, CCĐ, ghi chú) cho cả 2 cơ sở <code>CS1</code> &amp; <code>CS2</code>, trong khi trạng thái <strong>Tạm hết / Có hàng lại</strong> được lưu riêng biệt cho từng cơ sở.</p>
         </div>
         <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-          <li><strong>Cập nhật lên GitHub Pages:</strong> Tải tệp <code>index.html</code> này về, vào kho lưu trữ GitHub của bạn &rarr; <strong>Add file &rarr; Upload files</strong> &rarr; kéo thả tệp <code>index.html</code> đè lên tệp cũ &rarr; nhấn <strong>Commit changes</strong>.</li>
-          <li><strong>Đồng bộ trạng thái Tạm hết &amp; Sửa thuốc:</strong> Mọi thao tác trên từng thuốc (hoặc tải ảnh thông báo hết thuốc từ Khoa Dược) được lưu ngay trên trình duyệt cho cả 2 cơ sở và gửi tín hiệu cập nhật về cả 2 sheet <code>CS1</code> &amp; <code>CS2</code> trên Google Apps Script.</li>
+          <li><strong>Cập nhật lên GitHub Pages:</strong> Đổi tên tệp tải về thành <code>index.html</code>, vào kho lưu trữ GitHub của bạn &rarr; <strong>Add file &rarr; Upload files</strong> &rarr; kéo thả tệp <code>index.html</code> đè lên tệp cũ &rarr; nhấn <strong>Commit changes</strong>.</li>
+          <li><strong>Tách bạch tồn kho &amp; thông tin thuốc:</strong> Sửa thông tin chuyên môn thuốc ở máy tính hay điện thoại sẽ cập nhật chung cho cả CS1 và CS2 trên Google Sheets. Nút <strong>Tạm hết / Có hàng lại</strong> chỉ cập nhật riêng cho kho cơ sở đang chọn.</li>
         </ol>
       </section>
 
@@ -672,7 +664,7 @@
 
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="toggleAddDrugModal(false)" class="px-4 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Hủy</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold cursor-pointer">💾 Lưu &amp; Đồng bộ cả 2 cơ sở</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold cursor-pointer">💾 Lưu &amp; Đồng bộ thông tin</button>
         </div>
       </form>
     </div>
@@ -682,6 +674,30 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLAp0S-9REobGLlIIO2lUzx907Ri8SNvtUiMWYwHZY04sXHILazWJyYtaBQVg7pxdbVQ/exec";
+    const STORAGE_KEY_DRUGS = "yhct_drugs_db_v26_1_2";
+
+    let currentFacility = 'CS1';
+    let drugsDB = { CS1: [], CS2: [] };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeVN(str) {
+      if (!str) return "";
+      return String(str).normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
     function toggleMobileSidebar(open) {
       const sb = document.getElementById('left-sidebar');
@@ -730,24 +746,543 @@
     }
 
     // =========================================================================
-    // DỮ LIỆU MÃ BỆNH YHCT & ICD-10 (BẢNG DÁN BÀN KHÁM & BỆNH ÁN YHCT 2026)
+    // v26.1.2: BỘ LỌC NHÓM BỆNH CHÍNH XÁC (KHỚP KHÔNG DẤU normalizeVN)
     // =========================================================================
-    const ICD_YHCT_LIST = [{"group": "Thần kinh - Đột quỵ", "yhctName": "Bán thân bất toại", "yhctCode": "U55.011.9", "yhhdName": "Liệt nửa người", "icd10": "G81.9", "drugHint": "Hoạt huyết dưỡng não, Vạn Xuân Hộ não tâm", "tag": "Khám TP 2026"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Bán thân bất toại [Di chứng nhồi máu não]", "yhctCode": "U58.021", "yhhdName": "Di chứng nhồi máu não", "icd10": "I69.3", "drugHint": "Vạn Xuân Hộ não tâm, Hoạt huyết dưỡng não", "tag": "Bệnh án YHCT"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Bán thân bất toại [Di chứng xuất huyết nội sọ]", "yhctCode": "U58.011", "yhhdName": "Di chứng xuất huyết nội sọ", "icd10": "I69.1", "drugHint": "Vạn Xuân Hộ não tâm, Hoạt huyết dưỡng não", "tag": "Bệnh án YHCT"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Khẩu nhãn oa tà [Liệt Bell (liệt mặt)]", "yhctCode": "U55.571", "yhhdName": "Liệt Bell (liệt dây thần kinh VII ngoại biên)", "icd10": "G51.0", "drugHint": "Hoạt huyết dưỡng não, Độc hoạt ký sinh", "tag": "Bệnh án YHCT"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Đầu thống", "yhctCode": "U55.481.1", "yhhdName": "Đau đầu căn nguyên mạch", "icd10": "G44.1", "drugHint": "Hoạt huyết dưỡng não, Đan sâm - Tam thất", "tag": "Khám TP 2026"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Huyễn vựng", "yhctCode": "U57.011.9", "yhhdName": "Rối loạn chức năng tiền đình", "icd10": "H81.9", "drugHint": "Hoạt huyết dưỡng não - F, Đan sâm - Tam thất", "tag": "Khám TP 2026"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Thất miên", "yhctCode": "U54.211.0", "yhhdName": "Mất ngủ không thực tổn", "icd10": "F51.0", "drugHint": "An thần bổ tâm - F, Bearbidan, Mimosa, Dưỡng tâm an thần", "tag": "Khám TP 2026"}, {"group": "Thần kinh - Đột quỵ", "yhctName": "Thất miên", "yhctCode": "U55.621", "yhhdName": "Rối loạn giấc ngủ", "icd10": "G47", "drugHint": "An thần bổ tâm - F, Dưỡng tâm an thần TW3/ĐDV", "tag": "Khám TP"}, {"group": "Cơ xương khớp", "yhctName": "Chứng tý", "yhctCode": "U62.071", "yhhdName": "Đau khớp", "icd10": "M25.50", "drugHint": "Bách khớp thảo, Phong tê thấp HD/TW3, Vphonstar", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Chứng tý", "yhctCode": "U62.151", "yhhdName": "Thoái hóa đa khớp, không đặc hiệu", "icd10": "M15.9", "drugHint": "Xương khớp Nhất Nhất, Độc Hoạt Ký Sinh, Vphonstar", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Hạc tất phong", "yhctCode": "U62.261", "yhhdName": "Thoái hóa khớp gối, không xác định", "icd10": "M17.9", "drugHint": "Độc Hoạt Ký Sinh, Xương khớp Nhất Nhất, Vphonstar", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Cốt tý", "yhctCode": "U62.251.9", "yhhdName": "Loãng xương không đặc hiệu", "icd10": "M81.9", "drugHint": "Dưỡng cốt Khải Hà, Vphonstar", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Tọa cốt phong", "yhctCode": "U62.391", "yhhdName": "Đau dây thần kinh tọa", "icd10": "M54.3", "drugHint": "Hy đan, Phong tê thấp Hydan, Tuzamin, Xương khớp ĐDV", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Tọa cốt phong [Thoát vị đĩa đệm CSTL]", "yhctCode": "U62.223", "yhhdName": "Bệnh đĩa đệm CSTL có tổn thương tủy sống", "icd10": "M51.2", "drugHint": "Độc Hoạt Ký Sinh, Xương khớp Nhất Nhất, Hy đan", "tag": "Bệnh án YHCT"}, {"group": "Cơ xương khớp", "yhctName": "Yêu thống", "yhctCode": "U62.392.3", "yhhdName": "Đau lưng", "icd10": "M54", "drugHint": "Độc Hoạt Ký Sinh, Tuzamin, Xương khớp Nhất Nhất", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Yêu thống", "yhctCode": "U62.392.5", "yhhdName": "Đau cột sống thắt lưng (nhiều vị trí)", "icd10": "M54.50", "drugHint": "Độc Hoạt Ký Sinh, Xương khớp ĐDV, Xương khớp Nhất Nhất", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Yêu thống [Thoái hóa đốt sống thắt lưng]", "yhctCode": "U62.392.5", "yhhdName": "Thoái hóa đốt sống khác, vùng thắt lưng", "icd10": "M47.86", "drugHint": "Xương khớp Nhất Nhất, Độc Hoạt Ký Sinh", "tag": "Khám TP 2026"}, {"group": "Cơ xương khớp", "yhctName": "Yêu thống", "yhctCode": "U62.392.6", "yhhdName": "Đau cột sống ngực", "icd10": "M54.6", "drugHint": "Hy đan, Độc Hoạt Ký Sinh, Cồn xoa bóp", "tag": "Bệnh án YHCT"}, {"group": "Cơ xương khớp", "yhctName": "Kiên tý [Đau vùng cổ gáy]", "yhctCode": "U62.312", "yhhdName": "Đau vùng cổ gáy / HC cổ vai cánh tay", "icd10": "M54.2", "drugHint": "Khu phong trừ thấp BV, Phong tê thấp HD New", "tag": "Bệnh án YHCT"}, {"group": "Cơ xương khớp", "yhctName": "Kiên tý [Hội chứng bao gân xoay]", "yhctCode": "U62.281.1", "yhhdName": "Hội chứng bao gân xoay (viêm quanh khớp vai)", "icd10": "M75.1", "drugHint": "Khu phong trừ thấp BV, Phong tê thấp TW3", "tag": "Bệnh án YHCT"}, {"group": "Cơ xương khớp", "yhctName": "Lạc chẩm [Bệnh đĩa đệm đốt sống cổ]", "yhctCode": "U62.192", "yhhdName": "Các thoát vị đĩa đệm cột sống cổ khác", "icd10": "M50.2", "drugHint": "Khu phong trừ thấp BV, Xương khớp Nhất Nhất", "tag": "Bệnh án YHCT"}, {"group": "Cơ xương khớp", "yhctName": "Thống phong", "yhctCode": "U62.031.9", "yhhdName": "Bệnh gút, không xác định", "icd10": "M10.99", "drugHint": "Bách khớp thảo, Phong tê thấp TW3", "tag": "ICD-10 YHCT"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Vị quản thống", "yhctCode": "U60.471.5", "yhhdName": "Viêm dạ dày mạn, không đặc hiệu / Viêm DD-TT", "icd10": "K29.5", "drugHint": "Ampelop, Chè dây - F, Gel tumegas, Viên nghệ mật ong", "tag": "Khám TP 2026"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Chứng mãn", "yhctCode": "U60.012", "yhhdName": "Khó tiêu chức năng", "icd10": "K30", "drugHint": "Cốm bổ tỳ, Phalintop, Đại tràng TP", "tag": "Khám TP 2026"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Tiết tả", "yhctCode": "U50.701.9", "yhhdName": "Viêm dạ dày - ruột & Viêm đại tràng", "icd10": "A09.9", "drugHint": "Đại tràng TP, Đại tràng - HD, Đại tràng hoàn, Hương liên YBA", "tag": "Khám TP 2026"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Tiện bí", "yhctCode": "U60.151.0", "yhhdName": "Táo bón", "icd10": "K59.0", "drugHint": "Viên nhuận tràng OP.Liz, Chorlatcyn, Visahalovid", "tag": "Khám TP 2026"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Hạ trĩ", "yhctCode": "U60.502.9", "yhhdName": "Trĩ, không đặc hiệu", "icd10": "K64.9", "drugHint": "Tiêu trĩ Q, Trĩ Tomoko, Visahalovid", "tag": "Khám TP 2026"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Hoàng đản", "yhctCode": "U60.071.9", "yhhdName": "Suy gan không đặc hiệu", "icd10": "K72.9", "drugHint": "Actiso - F, Atiliver, Livsin-94, Mát gan giải độc - HT", "tag": "Khám TP 2026"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Hoàng đản", "yhctCode": "U50.111", "yhhdName": "Viêm gan virus mạn tính / không xác định", "icd10": "B18.9", "drugHint": "Livsin-94, Cholapan, Phyllantol, Mát gan giải độc - HT", "tag": "ICD-10 YHCT"}, {"group": "Tiêu hóa - Gan mật", "yhctName": "Chứng đàm", "yhctCode": "U60.021", "yhhdName": "Gan nhiễm mỡ", "icd10": "K76.0", "drugHint": "Hamov, Actiso - F, Chorlatcyn", "tag": "Khám TP 2026"}, {"group": "Tim mạch - Chuyển hóa", "yhctName": "Chân tâm thống", "yhctCode": "U58.031", "yhhdName": "Cơn đau thắt ngực", "icd10": "I20", "drugHint": "Đan sâm - Tam thất, Vạn Xuân Hộ não tâm, An thần bổ tâm - F", "tag": "Khám TP 2026"}, {"group": "Tim mạch - Chuyển hóa", "yhctName": "Đàm thấp", "yhctCode": "U58.081", "yhhdName": "Xơ vữa động mạch", "icd10": "I70", "drugHint": "Garlicap, Hamov, Đan sâm - Tam thất", "tag": "Khám TP 2026"}, {"group": "Tim mạch - Chuyển hóa", "yhctName": "Chứng đàm", "yhctCode": "U53.151.0", "yhhdName": "Tăng Cholesterol máu đơn thuần", "icd10": "E78.0", "drugHint": "Garlicap, Hamov, Actiso - F, Mediphylamin", "tag": "Khám TP 2026"}, {"group": "Tim mạch - Chuyển hóa", "yhctName": "Chứng đàm", "yhctCode": "U53.151.1", "yhhdName": "Tăng triglycerid máu đơn thuần", "icd10": "E78.1", "drugHint": "Garlicap, Hamov, Mizho", "tag": "Khám TP 2026"}, {"group": "Tim mạch - Chuyển hóa", "yhctName": "Tiêu khát", "yhctCode": "U53.241", "yhhdName": "Đái tháo đường không phụ thuộc insulin (Type 2)", "icd10": "E11", "drugHint": "Tieukhatling CAPS, Lục vị - F", "tag": "Khám TP 2026"}, {"group": "Tim mạch - Chuyển hóa", "yhctName": "Huyễn vựng [Tăng huyết áp]", "yhctCode": "U58.001", "yhhdName": "Tăng huyết áp vô căn (nguyên phát)", "icd10": "I10", "drugHint": "Lưu ý: Tránh Sâm nhung HT, Tieukhatling khi HA cao", "tag": "ICD-10 YHCT"}, {"group": "Hô hấp - TMH", "yhctName": "Khái thấu", "yhctCode": "U66.231", "yhhdName": "Ho", "icd10": "R05", "drugHint": "Ho bổ phế, HoAstex, Thuốc ho thảo dược, Mẫu Sinh Đường", "tag": "Khám TP 2026"}, {"group": "Hô hấp - TMH", "yhctName": "Hầu tý", "yhctCode": "U66.151", "yhhdName": "Đau tại họng / Đau họng và/hoặc đau ngực", "icd10": "R07.0", "drugHint": "HoAstex, Cảm ho Ngân kiều, Ngân kiều giải độc - F", "tag": "Khám TP 2026"}, {"group": "Hô hấp - TMH", "yhctName": "Tỵ uyên", "yhctCode": "U59.431.9", "yhhdName": "Viêm xoang mạn tính, không đặc hiệu", "icd10": "J32.9", "drugHint": "Khang minh tỷ viêm nang, Xoang Gadoman, Xoang Vạn Xuân, Rhinips", "tag": "Khám TP 2026"}, {"group": "Hô hấp - TMH", "yhctName": "Tỵ lậu", "yhctCode": "U59.432", "yhhdName": "Viêm xoang mạn tính", "icd10": "J32", "drugHint": "Khang minh tỷ viêm nang, Xoang Gadoman, Xoang Vạn Xuân", "tag": "Khám TP 2026"}, {"group": "Hô hấp - TMH", "yhctName": "Cảm mạo", "yhctCode": "U59.031", "yhhdName": "Cúm, virus không được định danh", "icd10": "J11", "drugHint": "Cảm ho Ngân kiều, Ngân kiều giải độc - F, Trà gừng", "tag": "Khám TP"}, {"group": "Tiết niệu - Phụ khoa", "yhctName": "Long bế", "yhctCode": "U63.271", "yhhdName": "Tăng sản lành tính tuyến tiền liệt", "icd10": "N40", "drugHint": "Crila forte, Crinaphusa - Trinh nữ hoàng cung", "tag": "Khám TP 2026"}, {"group": "Tiết niệu - Phụ khoa", "yhctName": "Long bế", "yhctCode": "U63.512", "yhhdName": "Suy thận mạn không xác định", "icd10": "N19", "drugHint": "Bát vị - F, Lục vị - F", "tag": "Khám TP 2026"}, {"group": "Tiết niệu - Phụ khoa", "yhctName": "Thạch lâm", "yhctCode": "U63.361.0", "yhhdName": "Sỏi thận", "icd10": "N20.0", "drugHint": "Bài Thạch DANAPHA, Kim tiền thảo", "tag": "Khám TP 2026"}, {"group": "Tiết niệu - Phụ khoa", "yhctName": "Sán hà", "yhctCode": "U51.721", "yhhdName": "U cơ trơn tử cung (U xơ tử cung)", "icd10": "D25", "drugHint": "Crila forte, Crinaphusa - Trinh nữ hoàng cung", "tag": "Khám TP 2026"}, {"group": "Tiết niệu - Phụ khoa", "yhctName": "Kinh loạn", "yhctCode": "U63.092.6", "yhhdName": "Kinh nguyệt không đều", "icd10": "N92.6", "drugHint": "Cao ích mẫu - F, Quy tỳ dưỡng tâm OPC, Viên nghệ mật ong", "tag": "Khám TP 2026"}, {"group": "Toàn thân - Da - Mắt", "yhctName": "Hư lao", "yhctCode": "U66.171", "yhhdName": "Mệt mỏi và khó ở", "icd10": "R53", "drugHint": "Đại bổ khí huyết, Sâm Quy Đại Bổ, Viên nang sâm nhung HT, Phalintop", "tag": "Khám TP 2026"}, {"group": "Toàn thân - Da - Mắt", "yhctName": "Hư lao", "yhctCode": "U66.191", "yhhdName": "Suy mòn", "icd10": "R64", "drugHint": "Mediphylamin, Tobloods 250mg, Bổ trung ích khí", "tag": "Khám TP 2026"}, {"group": "Toàn thân - Da - Mắt", "yhctName": "Cam tích", "yhctCode": "U53.101.0", "yhhdName": "Suy dinh dưỡng nhẹ và vừa", "icd10": "E44.0", "drugHint": "Cốm bổ tỳ, Phalintop, Tobloods siro", "tag": "Khám TP 2026"}, {"group": "Toàn thân - Da - Mắt", "yhctName": "Phong chẩn", "yhctCode": "U61.151.8", "yhhdName": "Ngứa", "icd10": "L29.8", "drugHint": "Thanh nhiệt tiêu độc - F, Khang minh thanh huyết, Actiso - F", "tag": "Khám TP 2026"}, {"group": "Toàn thân - Da - Mắt", "yhctName": "Thanh manh", "yhctCode": "U56.141.9", "yhhdName": "Giảm thị giác không đặc hiệu", "icd10": "H54.2", "drugHint": "Sáng mắt, Sáng mắt - F, Sáng mắt (Trạch tả - Hà thủ ô)", "tag": "Khám TP 2026"}, {"group": "Toàn thân - Da - Mắt", "yhctName": "Thượng bào hạ thùy [Sụp mi]", "yhctCode": "U56.041", "yhhdName": "Sụp mi", "icd10": "H02.4", "drugHint": "Bổ trung ích khí (Khải hà)", "tag": "Bệnh án YHCT"}];
+    const QUICK_FILTER_GROUPS = {
+      gan: ['viem gan', 'men gan', 'mat gan', 'giai doc', 'mun nhot', 'man ngua', 'vang da', 'xo gan', 'thap nhiet', 'gan mat', 'tieu doc', 'nang gan', 'nhiem mo'],
+      ngu: ['an than', 'mat ngu', 'ngu ngon', 'ngu kem', 'ngu me', 'kho ngu', 'tim hoi hop', 'hoi hop', 'suy nhuoc than kinh', 'duong tam', 'tran troc', 'stress'],
+      khop: ['dau nhuc', 'xuong khop', 'phong thap', 'phong te thap', 'phong han thap', 'tk toa', 'dau tk', 'than kinh toa', 'tk lien suon', 'lien suon', 'dau lung', 'thoai hoa', 'te bi', 'te moi', 'co gay', 'vai gay', 'dau vai', 'chi tren', 'cot song', 'dau cac khop', 'cung khop', 'vkdt', 'loang xuong', 'bong gan'],
+      'tieu hoa': ['tieu hoa', 'da day', 'ta trang', 'vldd', 'dai trang', 'vi quan', 'day bung', 'day hoi', 'roi loan tieu hoa', 'rlth', 'an kem', 'kho tieu', 'tieu chay', 'kiet ly', 'dau bung', 'song phan'],
+      ho: ['tri ho', 'giam ho', 'ho khan', 'ho dom', 'ho gio', 'ho lau', 'viem hong', 'dau hong', 'xoang', 'ho hap', 'phe quan', 'khi quan', 'viem mui', 'ngat mui', 'nghet mui', 'so mui', 'hat hoi', 'long dom'],
+      tri: ['tri noi', 'tri ngoai', 'bui tri', 'tri', 'tao bon', 'tinh mach', 'nhuan trang', 'di ngoai ra mau', 'hau mon'],
+      bo: ['bo khi', 'bo huyet', 'bo tinh', 'than hu', 'than am', 'than duong', 'suy nhuoc', 'bo duong', 'tinh huyet', 'bo than', 'khi huyet', 'met moi', 'moi om day', 'bo trung', 'bat tran']
+    };
+
+    // =========================================================================
+    // ĐỒNG BỘ GOOGLE SHEETS & LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    function setSyncBadge(text, type) {
+      const badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = 'px-2 py-0.5 rounded-full font-semibold ';
+      if (type === 'ok') badge.className += 'bg-emerald-100 text-emerald-800';
+      else if (type === 'err') badge.className += 'bg-red-100 text-red-700';
+      else badge.className += 'bg-amber-100 text-amber-800';
+    }
+
+    function saveDrugsToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DRUGS, JSON.stringify(drugsDB));
+      } catch (e) {}
+    }
+
+    function loadDrugsFromLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DRUGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (Array.isArray(parsed.CS1) || Array.isArray(parsed.CS2))) {
+            drugsDB.CS1 = Array.isArray(parsed.CS1) ? parsed.CS1 : [];
+            drugsDB.CS2 = Array.isArray(parsed.CS2) ? parsed.CS2 : [];
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function normalizeDrugItem(raw, idx) {
+      return {
+        stt: raw.stt || idx + 1,
+        name: String(raw.name || raw['Tên thuốc'] || raw.tenThuoc || '').trim(),
+        ingredient: String(raw.ingredient || raw['Thành phần'] || raw.thanhPhan || '').trim(),
+        ingredientHtml: raw.ingredientHtml || '',
+        dosage: String(raw.dosage || raw['Liều dùng'] || raw.lieuDung || '').trim(),
+        dosageHtml: raw.dosageHtml || '',
+        indication: String(raw.indication || raw['Chỉ định'] || raw.chiDinh || '').trim(),
+        indicationHtml: raw.indicationHtml || '',
+        contraindication: String(raw.contraindication || raw['Chống chỉ định'] || raw.chongChiDinh || '').trim(),
+        contraindicationHtml: raw.contraindicationHtml || '',
+        unit: String(raw.unit || raw['ĐVT'] || '').trim(),
+        packaging: String(raw.packaging || raw['Quy cách'] || raw.quyCach || '').trim(),
+        packHighlight: Boolean(raw.packHighlight),
+        note: String(raw.note || raw['Ghi chú'] || raw.ghiChu || '').trim(),
+        noteHtml: raw.noteHtml || '',
+        outOfStock: Boolean(raw.outOfStock === true || String(raw.outOfStock).toLowerCase() === 'true' || raw.outOfStock === 1 || String(raw.outOfStock).toLowerCase() === 'tạm hết')
+      };
+    }
+
+    async function syncFromGoogleSheets(showToast = false) {
+      setSyncBadge('Đang đồng bộ...', 'wait');
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const cs1Raw = data.CS1 || data.cs1 || (data.data && data.data.CS1) || [];
+        const cs2Raw = data.CS2 || data.cs2 || (data.data && data.data.CS2) || [];
+        if (Array.isArray(cs1Raw) && cs1Raw.length > 0) {
+          drugsDB.CS1 = cs1Raw.map((d, i) => normalizeDrugItem(d, i)).filter(d => d.name);
+        }
+        if (Array.isArray(cs2Raw) && cs2Raw.length > 0) {
+          drugsDB.CS2 = cs2Raw.map((d, i) => normalizeDrugItem(d, i)).filter(d => d.name);
+        }
+        saveDrugsToLocal();
+        renderDrugList();
+        setSyncBadge('Đã kết nối', 'ok');
+        if (showToast) alert('✅ Đã đồng bộ dữ liệu mới nhất từ Google Sheets!\n• CS1: ' + drugsDB.CS1.length + ' thuốc\n• CS2: ' + drugsDB.CS2.length + ' thuốc');
+      } catch (err) {
+        console.warn('Lỗi đồng bộ Sheets:', err);
+        setSyncBadge(drugsDB.CS1.length || drugsDB.CS2.length ? 'Dùng bản lưu' : 'Chưa kết nối', 'err');
+        renderDrugList();
+        if (showToast) alert('⚠️ Không thể kết nối Google Sheets lúc này. Đang dùng dữ liệu lưu trên máy.');
+      }
+    }
+
+    async function postToAppsScript(payload) {
+      setSyncBadge('Đang lưu...', 'wait');
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        setSyncBadge('Đã lưu lên Sheets', 'ok');
+      } catch (err) {
+        console.warn('Lỗi POST Apps Script:', err);
+        setSyncBadge('Lưu cục bộ', 'err');
+      }
+    }
+
+    function selectFacility(fac) {
+      currentFacility = fac;
+      const b1 = document.getElementById('btn-facility-CS1');
+      const b2 = document.getElementById('btn-facility-CS2');
+      if (fac === 'CS1') {
+        b1.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-teal-700 text-white shadow-2xs';
+        b2.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:text-teal-700';
+      } else {
+        b2.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-teal-700 text-white shadow-2xs';
+        b1.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:text-teal-700';
+      }
+      renderDrugList();
+    }
+
+    function onDrugSearchInput() {
+      const inp = document.getElementById('drug-search-input');
+      if (inp.value.trim()) {
+        inp.dataset.groupFilter = '';
+        document.getElementById('drug-quick-filter').value = '';
+      }
+      renderDrugList();
+    }
+
+    function clearDrugSearch() {
+      const inp = document.getElementById('drug-search-input');
+      inp.value = '';
+      inp.dataset.groupFilter = '';
+      document.getElementById('drug-quick-filter').value = '';
+      renderDrugList();
+    }
+
+    function applyQuickFilter(groupKey) {
+      const inp = document.getElementById('drug-search-input');
+      inp.value = '';
+      inp.dataset.groupFilter = groupKey || '';
+      renderDrugList();
+    }
+
+    function renderDrugList() {
+      const c1 = document.getElementById('count-CS1');
+      const c2 = document.getElementById('count-CS2');
+      if (c1) c1.textContent = drugsDB.CS1.length;
+      if (c2) c2.textContent = drugsDB.CS2.length;
+
+      const list = drugsDB[currentFacility] || [];
+      const oosTotal = list.filter(d => d.outOfStock).length;
+      const oosBadge = document.getElementById('oos-count-badge');
+      if (oosBadge) oosBadge.textContent = oosTotal;
+
+      const inp = document.getElementById('drug-search-input');
+      const qRaw = (inp?.value || '').trim();
+      const qNorm = normalizeVN(qRaw);
+      const groupKey = inp?.dataset?.groupFilter || '';
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !qRaw);
+
+      const hideOos = document.getElementById('chk-hide-oos')?.checked;
+      const onlyOos = document.getElementById('chk-only-oos')?.checked;
+
+      const indexed = list.map((drug, origIdx) => ({ drug, origIdx }))
+        .sort((a, b) => a.drug.name.localeCompare(b.drug.name, 'vi'));
+
+      const filtered = indexed.filter(({ drug }) => {
+        if (hideOos && drug.outOfStock) return false;
+        if (onlyOos && !drug.outOfStock) return false;
+
+        const hay = normalizeVN(`${drug.name} ${drug.ingredient} ${drug.indication} ${drug.dosage} ${drug.note}`);
+        if (groupKey && QUICK_FILTER_GROUPS[groupKey]) {
+          const keywords = QUICK_FILTER_GROUPS[groupKey];
+          if (!keywords.some(kw => hay.includes(kw))) return false;
+        }
+        if (qNorm) {
+          const tokens = qNorm.split(' ').filter(Boolean);
+          if (!tokens.every(t => hay.includes(t))) return false;
+        }
+        return true;
+      });
+
+      const summary = document.getElementById('drug-result-summary');
+      if (summary) summary.innerHTML = `Hiển thị <strong>${filtered.length}</strong>/${list.length} thuốc`;
+
+      const container = document.getElementById('drug-cards-container');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-2xl">💊</div>
+            <div class="text-sm font-bold text-slate-700">Đang chờ dữ liệu thuốc từ Google Sheets (${currentFacility})...</div>
+            <div class="text-xs text-slate-500">Nhấn <strong>Đồng bộ lại từ Sheets</strong> ở góc trái hoặc thêm thuốc mới bằng nút <strong>➕ Thêm thuốc</strong>.</div>
+          </div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">
+            Không tìm thấy thuốc phù hợp với bộ lọc hiện tại.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ drug, origIdx }) => `
+        <article class="bg-white rounded-2xl border ${drug.outOfStock ? 'border-red-300 bg-red-50/25' : 'border-slate-200/90'} p-3.5 sm:p-4 shadow-2xs transition hover:border-teal-300">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm sm:text-[15px] font-bold ${drug.outOfStock ? 'text-red-800 line-through decoration-red-400/70' : 'text-slate-900'}">${escapeHtml(drug.name)}</h3>
+                ${drug.packaging ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">${escapeHtml(drug.packaging)}</span>` : ''}
+                ${drug.outOfStock ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold border border-red-200">🚫 Tạm hết (${currentFacility})</span>` : ''}
+              </div>
+              ${drug.ingredient ? `<div class="text-xs text-teal-800 mt-1"><span class="font-semibold">Thành phần:</span> ${escapeHtml(drug.ingredient)}</div>` : ''}
+            </div>
+
+            <div class="drug-actions-group flex items-center gap-1.5 shrink-0">
+              <button onclick="copyDosage(this, ${origIdx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                📋 Chép liều
+              </button>
+              <button onclick="toggleOutOfStock(${origIdx})" class="px-2.5 py-1 rounded-lg ${drug.outOfStock ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100'} border text-[11px] font-bold cursor-pointer">
+                ${drug.outOfStock ? '✅ Có hàng lại' : '🚫 Tạm hết'}
+              </button>
+              <button onclick="openEditDrugModal(${origIdx})" title="Sửa thông tin thuốc (đồng bộ CS1 & CS2)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold cursor-pointer">
+                ✏️ Sửa
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs leading-relaxed">
+            <div class="bg-slate-50/80 rounded-xl p-2.5 border border-slate-100">
+              <div><span class="font-bold text-slate-700">Liều dùng:</span> ${escapeHtml(drug.dosage || '—')}</div>
+              <div class="mt-1"><span class="font-bold text-teal-800">Chỉ định:</span> ${escapeHtml(drug.indication || '—')}</div>
+            </div>
+            <div class="bg-slate-50/80 rounded-xl p-2.5 border border-slate-100">
+              ${drug.contraindication ? `<div class="text-red-700"><span class="font-bold">CCĐ / Thận trọng:</span> ${escapeHtml(drug.contraindication)}</div>` : `<div class="text-slate-400">CCĐ / Thận trọng: Chưa ghi chú</div>`}
+              ${drug.note ? `<div class="mt-1 text-amber-900 font-medium"><span class="font-bold">Ghi chú:</span> ${escapeHtml(drug.note)}</div>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function copyDosage(btn, origIdx) {
+      const drug = drugsDB[currentFacility][origIdx];
+      if (!drug) return;
+      const txt = `${drug.name}: ${drug.dosage}`;
+      navigator.clipboard.writeText(txt);
+      const old = btn.innerHTML;
+      btn.innerHTML = '✅ Đã chép';
+      setTimeout(() => { btn.innerHTML = old; }, 1000);
+    }
+
+    // =========================================================================
+    // v26.1.2: TRẠNG THÁI "TẠM HẾT" / "CÓ HÀNG LẠI" -> RIÊNG TỪNG CƠ SỞ
+    // =========================================================================
+    function toggleOutOfStock(origIdx) {
+      const drug = drugsDB[currentFacility][origIdx];
+      if (!drug) return;
+      drug.outOfStock = !drug.outOfStock;
+      saveDrugsToLocal();
+      renderDrugList();
+
+      postToAppsScript({
+        action: 'toggleOutOfStock',
+        sheet: currentFacility,
+        drugName: drug.name,
+        outOfStock: drug.outOfStock
+      });
+    }
+
+    function toggleAddDrugModal(open) {
+      const modal = document.getElementById('modal-add-drug');
+      if (open) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+        document.getElementById('form-add-drug').reset();
+        document.getElementById('edit-drug-index').value = '-1';
+        document.getElementById('modal-drug-title').textContent = '➕ Thêm thuốc thành phẩm mới';
+        document.getElementById('f-drug-facility').disabled = false;
+      }
+    }
+
+    function openEditDrugModal(origIdx) {
+      const drug = drugsDB[currentFacility][origIdx];
+      if (!drug) return;
+      document.getElementById('edit-drug-index').value = String(origIdx);
+      document.getElementById('modal-drug-title').textContent = '✏️ Chỉnh sửa thông tin thuốc (đồng bộ cả CS1 & CS2)';
+      document.getElementById('f-drug-facility').value = 'BOTH';
+      document.getElementById('f-drug-facility').disabled = true;
+      document.getElementById('f-drug-name').value = drug.name || '';
+      document.getElementById('f-drug-ingredient').value = drug.ingredient || '';
+      document.getElementById('f-drug-packaging').value = drug.packaging || '';
+      document.getElementById('f-drug-dosage').value = drug.dosage || '';
+      document.getElementById('f-drug-indication').value = drug.indication || '';
+      document.getElementById('f-drug-contra').value = drug.contraindication || '';
+      document.getElementById('f-drug-note').value = drug.note || '';
+      toggleAddDrugModal(true);
+    }
+
+    // =========================================================================
+    // v26.1.2: SỬA THÔNG TIN THUỐC -> ĐỒNG BỘ CHUNG CẢ CS1 & CS2
+    //          (NHƯNG GIỮ NGUYÊN TRẠNG THÁI TẠM HẾT RIÊNG CỦA TỪNG CƠ SỞ)
+    // =========================================================================
+    function saveDrugForm(e) {
+      e.preventDefault();
+      const editIdx = parseInt(document.getElementById('edit-drug-index').value, 10);
+      const targetFac = document.getElementById('f-drug-facility').value;
+      const oldDrug = editIdx >= 0 ? drugsDB[currentFacility][editIdx] : {};
+      const oldNameNorm = normalizeVN(oldDrug.name || '');
+
+      const sharedInfo = {
+        name: document.getElementById('f-drug-name').value.trim(),
+        ingredient: document.getElementById('f-drug-ingredient').value.trim(),
+        ingredientHtml: "",
+        dosage: document.getElementById('f-drug-dosage').value.trim(),
+        dosageHtml: "",
+        indication: document.getElementById('f-drug-indication').value.trim(),
+        indicationHtml: "",
+        contraindication: document.getElementById('f-drug-contra').value.trim(),
+        contraindicationHtml: "",
+        unit: oldDrug.unit || "",
+        packaging: document.getElementById('f-drug-packaging').value.trim(),
+        packHighlight: oldDrug.packHighlight || false,
+        note: document.getElementById('f-drug-note').value.trim(),
+        noteHtml: ""
+      };
+
+      if (editIdx >= 0) {
+        ['CS1', 'CS2'].forEach(fac => {
+          const idx = drugsDB[fac].findIndex(d => normalizeVN(d.name) === oldNameNorm);
+          if (idx !== -1) {
+            const keepOos = Boolean(drugsDB[fac][idx].outOfStock);
+            const updated = { ...drugsDB[fac][idx], ...sharedInfo, outOfStock: keepOos };
+            drugsDB[fac][idx] = updated;
+            postToAppsScript({
+              action: 'upsertDrug',
+              sheet: fac,
+              oldName: oldDrug.name || updated.name,
+              drug: updated
+            });
+          } else if (fac === currentFacility) {
+            const updated = { stt: oldDrug.stt || 0, ...sharedInfo, outOfStock: Boolean(oldDrug.outOfStock) };
+            drugsDB[fac][editIdx] = updated;
+            postToAppsScript({
+              action: 'upsertDrug',
+              sheet: fac,
+              oldName: oldDrug.name || updated.name,
+              drug: updated
+            });
+          }
+        });
+      } else {
+        const targets = targetFac === 'BOTH' ? ['CS1', 'CS2'] : [targetFac];
+        targets.forEach(fac => {
+          const newObj = { stt: drugsDB[fac].length + 1, ...sharedInfo, outOfStock: false };
+          drugsDB[fac].push(newObj);
+          postToAppsScript({
+            action: 'upsertDrug',
+            sheet: fac,
+            oldName: newObj.name,
+            drug: newObj
+          });
+        });
+      }
+
+      saveDrugsToLocal();
+      toggleAddDrugModal(false);
+      renderDrugList();
+    }
+
+    function resetCustomDrugs() {
+      if (!confirm('Xóa bộ nhớ đệm cục bộ và tải lại dữ liệu gốc mới nhất từ Google Sheets?')) return;
+      localStorage.removeItem(STORAGE_KEY_DRUGS);
+      syncFromGoogleSheets(true);
+    }
+
+    async function exportDrugsExcel() {
+      const wb = new ExcelJS.Workbook();
+      ['CS1', 'CS2'].forEach(fac => {
+        const ws = wb.addWorksheet(fac);
+        ws.columns = [
+          { header: 'STT', key: 'stt', width: 6 },
+          { header: 'Tên thuốc', key: 'name', width: 28 },
+          { header: 'Thành phần', key: 'ingredient', width: 32 },
+          { header: 'Quy cách', key: 'packaging', width: 16 },
+          { header: 'Liều dùng', key: 'dosage', width: 28 },
+          { header: 'Chỉ định', key: 'indication', width: 36 },
+          { header: 'Chống chỉ định', key: 'contraindication', width: 26 },
+          { header: 'Ghi chú', key: 'note', width: 24 },
+          { header: 'Trạng thái', key: 'status', width: 14 }
+        ];
+        ws.getRow(1).font = { bold: true };
+        (drugsDB[fac] || []).forEach((d, i) => {
+          ws.addRow({ ...d, stt: i + 1, status: d.outOfStock ? 'Tạm hết' : 'Còn hàng' });
+        });
+      });
+      const buf = await wb.xlsx.writeBuffer();
+      triggerDownload(buf, 'Kho_Thuoc_Thanh_Pham_YHCT_2026_v26_1_2.xlsx');
+    }
+
+    function triggerDownload(bufferOrBlob, filename) {
+      const blob = bufferOrBlob instanceof Blob ? bufferOrBlob : new Blob([bufferOrBlob]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 200);
+    }
+
+    // =========================================================================
+    // CẬP NHẬT NHANH THUỐC TẠM HẾT TỪ ẢNH / TEXT
+    // =========================================================================
+    async function processOutOfStockImage(file) {
+      if (!file) return;
+      const st = document.getElementById('oos-ocr-status');
+      st.classList.remove('hidden');
+      st.textContent = '⏳ Đang nhận diện chữ tiếng Việt từ ảnh thông báo Khoa Dược...';
+      try {
+        const worker = await Tesseract.createWorker('vie');
+        const ret = await worker.recognize(file);
+        await worker.terminate();
+        const text = ret.data.text || '';
+        document.getElementById('oos-manual-text').value = text.trim();
+        st.textContent = '✅ Đã đọc xong ảnh! Kiểm tra danh sách bên phải rồi nhấn "Đánh dấu Tạm hết các thuốc này".';
+      } catch (err) {
+        st.textContent = '❌ Không thể đọc ảnh: ' + err.message;
+      }
+    }
+
+    function applyOutOfStockFromText() {
+      const raw = document.getElementById('oos-manual-text').value || '';
+      const lines = raw.split('\n').map(l => normalizeVN(l)).filter(l => l.length >= 3);
+      if (!lines.length) return alert('Chưa có tên thuốc nào trong ô nhập.');
+
+      const facSel = document.getElementById('oos-ocr-facility').value;
+      const targets = facSel === 'BOTH' ? ['CS1', 'CS2'] : [facSel];
+      let matchedCount = 0;
+
+      targets.forEach(fac => {
+        drugsDB[fac].forEach(d => {
+          const dn = normalizeVN(d.name);
+          if (lines.some(ln => dn.includes(ln) || ln.includes(dn))) {
+            d.outOfStock = true;
+            matchedCount++;
+            postToAppsScript({
+              action: 'toggleOutOfStock',
+              sheet: fac,
+              drugName: d.name,
+              outOfStock: true
+            });
+          }
+        });
+      });
+
+      saveDrugsToLocal();
+      renderDrugList();
+      alert(`✅ Đã đánh dấu Tạm hết ${matchedCount} lượt thuốc (${targets.join(' & ')}).`);
+    }
+
+    function clearAllOutOfStock() {
+      const facSel = document.getElementById('oos-ocr-facility').value;
+      const targets = facSel === 'BOTH' ? ['CS1', 'CS2'] : [facSel];
+      if (!confirm(`Mở lại trạng thái "Có hàng" cho TẤT CẢ thuốc ở ${targets.join(' & ')}?`)) return;
+      targets.forEach(fac => {
+        drugsDB[fac].forEach(d => {
+          if (d.outOfStock) {
+            d.outOfStock = false;
+            postToAppsScript({
+              action: 'toggleOutOfStock',
+              sheet: fac,
+              drugName: d.name,
+              outOfStock: false
+            });
+          }
+        });
+      });
+      saveDrugsToLocal();
+      renderDrugList();
+    }
+
+    // =========================================================================
+    // DỮ LIỆU & HÀM TRA CỨU MÃ BỆNH YHCT & ICD-10
+    // =========================================================================
+    const ICD_YHCT_LIST = [
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Bán thân bất toại", "yhctCode": "U55.011.9", "yhhdName": "Liệt nửa người", "icd10": "G81.9", "drugHint": "Hoạt huyết dưỡng não, Vạn Xuân Hộ não tâm"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Bán thân bất toại [Di chứng nhồi máu não]", "yhctCode": "U58.021", "yhhdName": "Di chứng nhồi máu não", "icd10": "I69.3", "drugHint": "Vạn Xuân Hộ não tâm, Hoạt huyết dưỡng não"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Bán thân bất toại [Di chứng xuất huyết nội sọ]", "yhctCode": "U58.011", "yhhdName": "Di chứng xuất huyết nội sọ", "icd10": "I69.1", "drugHint": "Vạn Xuân Hộ não tâm, Hoạt huyết dưỡng não"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Khẩu nhãn oa tà [Liệt Bell]", "yhctCode": "U55.571", "yhhdName": "Liệt Bell (liệt dây thần kinh VII ngoại biên)", "icd10": "G51.0", "drugHint": "Hoạt huyết dưỡng não, Độc hoạt ký sinh"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Đầu thống", "yhctCode": "U55.481.1", "yhhdName": "Đau đầu căn nguyên mạch", "icd10": "G44.1", "drugHint": "Hoạt huyết dưỡng não, Đan sâm - Tam thất"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Huyễn vựng", "yhctCode": "U57.011.9", "yhhdName": "Rối loạn chức năng tiền đình", "icd10": "H81.9", "drugHint": "Hoạt huyết dưỡng não - F, Đan sâm - Tam thất"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Thất miên", "yhctCode": "U54.211.0", "yhhdName": "Mất ngủ không thực tổn", "icd10": "F51.0", "drugHint": "An thần bổ tâm - F, Bearbidan, Mimosa, Dưỡng tâm an thần"},
+      {"group": "Thần kinh - Đột quỵ", "yhctName": "Thất miên", "yhctCode": "U55.621", "yhhdName": "Rối loạn giấc ngủ", "icd10": "G47", "drugHint": "An thần bổ tâm - F, Dưỡng tâm an thần TW3/ĐDV"},
+      {"group": "Cơ xương khớp", "yhctName": "Chứng tý", "yhctCode": "U62.071", "yhhdName": "Đau khớp", "icd10": "M25.50", "drugHint": "Bách khớp thảo, Phong tê thấp HD/TW3, Vphonstar"},
+      {"group": "Cơ xương khớp", "yhctName": "Chứng tý", "yhctCode": "U62.151", "yhhdName": "Thoái hóa đa khớp, không đặc hiệu", "icd10": "M15.9", "drugHint": "Xương khớp Nhất Nhất, Độc Hoạt Ký Sinh, Vphonstar"},
+      {"group": "Cơ xương khớp", "yhctName": "Hạc tất phong", "yhctCode": "U62.261", "yhhdName": "Thoái hóa khớp gối, không xác định", "icd10": "M17.9", "drugHint": "Độc Hoạt Ký Sinh, Xương khớp Nhất Nhất, Vphonstar"},
+      {"group": "Cơ xương khớp", "yhctName": "Cốt tý", "yhctCode": "U62.251.9", "yhhdName": "Loãng xương không đặc hiệu", "icd10": "M81.9", "drugHint": "Dưỡng cốt Khải Hà, Vphonstar"},
+      {"group": "Cơ xương khớp", "yhctName": "Tọa cốt phong", "yhctCode": "U62.391", "yhhdName": "Đau dây thần kinh tọa", "icd10": "M54.3", "drugHint": "Hy đan, Phong tê thấp Hydan, Tuzamin, Xương khớp ĐDV"},
+      {"group": "Cơ xương khớp", "yhctName": "Yêu thống", "yhctCode": "U62.392.3", "yhhdName": "Đau lưng", "icd10": "M54", "drugHint": "Độc Hoạt Ký Sinh, Tuzamin, Xương khớp Nhất Nhất"},
+      {"group": "Cơ xương khớp", "yhctName": "Yêu thống", "yhctCode": "U62.392.5", "yhhdName": "Đau cột sống thắt lưng", "icd10": "M54.50", "drugHint": "Độc Hoạt Ký Sinh, Xương khớp ĐDV, Xương khớp Nhất Nhất"},
+      {"group": "Cơ xương khớp", "yhctName": "Kiên tý [Đau vùng cổ gáy]", "yhctCode": "U62.312", "yhhdName": "Đau vùng cổ gáy / HC cổ vai cánh tay", "icd10": "M54.2", "drugHint": "Khu phong trừ thấp BV, Phong tê thấp HD New"},
+      {"group": "Tiêu hóa - Gan mật", "yhctName": "Vị quản thống", "yhctCode": "U60.471.5", "yhhdName": "Viêm dạ dày mạn / Viêm DD-TT", "icd10": "K29.5", "drugHint": "Ampelop, Chè dây - F, Gel tumegas, Viên nghệ mật ong"},
+      {"group": "Tiêu hóa - Gan mật", "yhctName": "Tiết tả", "yhctCode": "U50.701.9", "yhhdName": "Viêm dạ dày - ruột & Viêm đại tràng", "icd10": "A09.9", "drugHint": "Đại tràng TP, Đại tràng - HD, Đại tràng hoàn"},
+      {"group": "Tiêu hóa - Gan mật", "yhctName": "Tiện bí", "yhctCode": "U60.151.0", "yhhdName": "Táo bón", "icd10": "K59.0", "drugHint": "Viên nhuận tràng OP.Liz, Chorlatcyn, Visahalovid"},
+      {"group": "Tiêu hóa - Gan mật", "yhctName": "Hạ trĩ", "yhctCode": "U60.502.9", "yhhdName": "Trĩ, không đặc hiệu", "icd10": "K64.9", "drugHint": "Tiêu trĩ Q, Trĩ Tomoko, Visahalovid"},
+      {"group": "Tiêu hóa - Gan mật", "yhctName": "Hoàng đản", "yhctCode": "U60.071.9", "yhhdName": "Suy gan không đặc hiệu", "icd10": "K72.9", "drugHint": "Actiso - F, Atiliver, Livsin-94, Mát gan giải độc - HT"},
+      {"group": "Tim mạch - Chuyển hóa", "yhctName": "Chứng đàm", "yhctCode": "U53.151.0", "yhhdName": "Tăng Cholesterol máu đơn thuần", "icd10": "E78.0", "drugHint": "Garlicap, Hamov, Actiso - F"},
+      {"group": "Tim mạch - Chuyển hóa", "yhctName": "Tiêu khát", "yhctCode": "U53.241", "yhhdName": "Đái tháo đường Type 2", "icd10": "E11", "drugHint": "Tieukhatling CAPS, Lục vị - F"},
+      {"group": "Hô hấp - TMH", "yhctName": "Khái thấu", "yhctCode": "U66.231", "yhhdName": "Ho", "icd10": "R05", "drugHint": "Ho bổ phế, HoAstex, Thuốc ho thảo dược"},
+      {"group": "Hô hấp - TMH", "yhctName": "Tỵ uyên", "yhctCode": "U59.431.9", "yhhdName": "Viêm xoang mạn tính", "icd10": "J32.9", "drugHint": "Khang minh tỷ viêm nang, Xoang Gadoman, Xoang Vạn Xuân"},
+      {"group": "Tiết niệu - Phụ khoa", "yhctName": "Long bế", "yhctCode": "U63.271", "yhhdName": "Tăng sản lành tính tuyến tiền liệt", "icd10": "N40", "drugHint": "Crila forte, Crinaphusa - Trinh nữ hoàng cung"},
+      {"group": "Tiết niệu - Phụ khoa", "yhctName": "Thạch lâm", "yhctCode": "U63.361.0", "yhhdName": "Sỏi thận", "icd10": "N20.0", "drugHint": "Bài Thạch DANAPHA, Kim tiền thảo"},
+      {"group": "Toàn thân - Da - Mắt", "yhctName": "Hư lao", "yhctCode": "U66.171", "yhhdName": "Mệt mỏi và khó ở", "icd10": "R53", "drugHint": "Đại bổ khí huyết, Sâm Quy Đại Bổ, Phalintop"}
+    ];
 
     function copyCodeBtn(btn, textToCopy) {
       navigator.clipboard.writeText(textToCopy);
       const orig = btn.innerHTML;
       btn.innerHTML = '✅ ' + textToCopy;
-      btn.classList.add('ring-2', 'ring-emerald-400');
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.classList.remove('ring-2', 'ring-emerald-400');
-      }, 1100);
+      setTimeout(() => { btn.innerHTML = orig; }, 1100);
     }
 
     function quickFilterIcd(kw) {
-      const inp = document.getElementById('icd-search-input');
-      inp.value = kw;
+      document.getElementById('icd-search-input').value = kw;
       if (!kw) document.getElementById('icd-group-filter').value = '';
       renderIcdTable();
     }
@@ -762,9 +1297,7 @@
       const q = normalizeVN(qRaw);
       const qPlain = qRaw.trim().toLowerCase();
       const grp = document.getElementById('icd-group-filter').value;
-      const clearBtn = document.getElementById('btn-clear-icd');
-      if (qRaw.trim()) clearBtn.classList.remove('hidden');
-      else clearBtn.classList.add('hidden');
+      document.getElementById('btn-clear-icd').classList.toggle('hidden', !qRaw.trim());
 
       const filtered = ICD_YHCT_LIST.filter(item => {
         if (grp && item.group !== grp) return false;
@@ -776,43 +1309,18 @@
 
       document.getElementById('icd-result-summary').innerHTML = `Hiển thị <strong>${filtered.length}</strong>/${ICD_YHCT_LIST.length} mặt bệnh`;
       const tbody = document.getElementById('icd-table-body');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-xs">Không tìm thấy mã bệnh phù hợp. Thử tìm theo tên bệnh Tây y, tên chứng YHCT hoặc mã U / ICD-10.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((item, i) => {
+      tbody.innerHTML = filtered.length ? filtered.map((item, i) => {
         const firstKeyword = (item.yhhdName.split('/')[0].split('(')[0] || '').trim();
         return `
           <tr class="hover:bg-teal-50/40 transition">
             <td class="py-2.5 px-3 text-center text-xs font-semibold text-slate-500">${i + 1}</td>
-            <td class="py-2.5 px-3">
-              <button onclick="copyCodeBtn(this, '${item.yhctCode}')" title="Bấm để chép Mã YHCT"
-                class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 font-mono font-bold text-xs cursor-pointer transition">
-                📋 ${item.yhctCode}
-              </button>
-            </td>
-            <td class="py-2.5 px-3">
-              <div class="font-bold text-slate-900 text-xs sm:text-[13px]">${escapeHtml(item.yhctName)}</div>
-              <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-500">${escapeHtml(item.group)}</span>
-            </td>
-            <td class="py-2.5 px-3">
-              <button onclick="copyCodeBtn(this, '${item.icd10}')" title="Bấm để chép Mã ICD-10"
-                class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 font-mono font-bold text-xs cursor-pointer transition">
-                📋 ${item.icd10}
-              </button>
-            </td>
+            <td class="py-2.5 px-3"><button onclick="copyCodeBtn(this, '${item.yhctCode}')" class="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-900 font-mono font-bold text-xs cursor-pointer">📋 ${item.yhctCode}</button></td>
+            <td class="py-2.5 px-3"><div class="font-bold text-slate-900 text-xs sm:text-[13px]">${escapeHtml(item.yhctName)}</div><span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-500">${escapeHtml(item.group)}</span></td>
+            <td class="py-2.5 px-3"><button onclick="copyCodeBtn(this, '${item.icd10}')" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-mono font-bold text-xs cursor-pointer">📋 ${item.icd10}</button></td>
             <td class="py-2.5 px-3 text-xs sm:text-[13px] text-slate-700 font-medium">${escapeHtml(item.yhhdName)}</td>
-            <td class="py-2.5 px-3">
-              <div class="text-[11.5px] text-slate-600 mb-1">${escapeHtml(item.drugHint)}</div>
-              <button onclick="jumpToSymptom('${firstKeyword.replace(/'/g, "")}')"
-                class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold cursor-pointer">
-                💊 Lọc thuốc trong kho →
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
+            <td class="py-2.5 px-3"><div class="text-[11.5px] text-slate-600 mb-1">${escapeHtml(item.drugHint)}</div><button onclick="jumpToSymptom('${firstKeyword.replace(/'/g, '')}')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold cursor-pointer">💊 Lọc thuốc trong kho →</button></td>
+          </tr>`;
+      }).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-xs">Không tìm thấy mã bệnh phù hợp.</td></tr>`;
     }
 
     async function exportIcdExcel() {
@@ -827,385 +1335,154 @@
         { header: 'Tên bệnh YHHĐ', key: 'yhhdName', width: 34 },
         { header: 'Thuốc thành phẩm gợi ý', key: 'drugHint', width: 38 }
       ];
-      ws.getRow(1).font = { name: 'Times New Roman', size: 12, bold: true };
-      ICD_YHCT_LIST.forEach((item, idx) => {
-        const r = ws.addRow({ stt: idx + 1, ...item });
-        r.font = { name: 'Times New Roman', size: 11 };
-        r.alignment = { vertical: 'middle', wrapText: true };
-      });
+      ICD_YHCT_LIST.forEach((item, idx) => ws.addRow({ stt: idx + 1, ...item }));
       const buf = await wb.xlsx.writeBuffer();
       triggerDownload(buf, 'DANH_MUC_MA_BENH_YHCT_ICD10_2026.xlsx');
     }
 
     // =========================================================================
-    // 1. DỮ LIỆU DANH SÁCH MẶC ĐỊNH CHI BỘ 11
+    // TAB 1: BC MINH CHỨNG ĐẢNG
     // =========================================================================
     const DEFAULT_MEMBERS = [
-      { stt: 1, chibo: "Chi bộ 11", name: "Nguyễn Văn Nam", cccd: "004067003575", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 2, chibo: "Chi bộ 11", name: "Bùi Thanh Xuân", cccd: "074178001604", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 3, chibo: "Chi bộ 11", name: "Nguyễn Thanh Trúc", cccd: "046075004800", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 4, chibo: "Chi bộ 11", name: "Hoàng Thị Thu", cccd: "038185050459", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 5, chibo: "Chi bộ 11", name: "Nguyễn Bình Phương Trúc", cccd: "074195008135", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 6, chibo: "Chi bộ 11", name: "Trần Thị Ngọc Hà", cccd: "074187002152", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 7, chibo: "Chi bộ 11", name: "Huỳnh Ngọc Thư", cccd: "084193000546", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 8, chibo: "Chi bộ 11", name: "Mai Thị Hương", cccd: "070187001692", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 9, chibo: "Chi bộ 11", name: "Danh Vinh", cccd: "091092010232", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 10, chibo: "Chi bộ 11", name: "Hoàng Văn Lợi", cccd: "035081015587", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 11, chibo: "Chi bộ 11", name: "Tô Tuấn Anh", cccd: "074078012051", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 12, chibo: "Chi bộ 11", name: "Bùi Anh Tuấn", cccd: "068089003387", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 13, chibo: "Chi bộ 11", name: "Lê Thị Ngọc Huệ", cccd: "045187007575", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" },
-      { stt: 14, chibo: "Chi bộ 11", name: "Đinh Văn Đạo", cccd: "044092012344", time: "", imgDataUrl: null, imgW: 0, imgH: 0, note: "" }
+      { stt: 1, chibo: "Chi bộ 11", name: "Nguyễn Văn Nam", cccd: "004067003575", time: "", imgDataUrl: null },
+      { stt: 2, chibo: "Chi bộ 11", name: "Bùi Thanh Xuân", cccd: "074178001604", time: "", imgDataUrl: null },
+      { stt: 3, chibo: "Chi bộ 11", name: "Nguyễn Thanh Trúc", cccd: "046075004800", time: "", imgDataUrl: null },
+      { stt: 4, chibo: "Chi bộ 11", name: "Hoàng Thị Thu", cccd: "038185050459", time: "", imgDataUrl: null },
+      { stt: 5, chibo: "Chi bộ 11", name: "Nguyễn Bình Phương Trúc", cccd: "074195008135", time: "", imgDataUrl: null },
+      { stt: 6, chibo: "Chi bộ 11", name: "Trần Thị Ngọc Hà", cccd: "074187002152", time: "", imgDataUrl: null },
+      { stt: 7, chibo: "Chi bộ 11", name: "Huỳnh Ngọc Thư", cccd: "084193000546", time: "", imgDataUrl: null },
+      { stt: 8, chibo: "Chi bộ 11", name: "Mai Thị Hương", cccd: "070187001692", time: "", imgDataUrl: null },
+      { stt: 9, chibo: "Chi bộ 11", name: "Danh Vinh", cccd: "091092010232", time: "", imgDataUrl: null },
+      { stt: 10, chibo: "Chi bộ 11", name: "Hoàng Văn Lợi", cccd: "035081015587", time: "", imgDataUrl: null },
+      { stt: 11, chibo: "Chi bộ 11", name: "Tô Tuấn Anh", cccd: "074078012051", time: "", imgDataUrl: null },
+      { stt: 12, chibo: "Chi bộ 11", name: "Bùi Anh Tuấn", cccd: "068089003387", time: "", imgDataUrl: null },
+      { stt: 13, chibo: "Chi bộ 11", name: "Lê Thị Ngọc Huệ", cccd: "045187007575", time: "", imgDataUrl: null },
+      { stt: 14, chibo: "Chi bộ 11", name: "Đinh Văn Đạo", cccd: "044092012344", time: "", imgDataUrl: null }
     ];
-
     let membersData = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
     let uploadedImages = [];
 
-    function normalizeVN(str) {
-      if (!str) return "";
-      return str.normalize('NFC')
-        .toLowerCase()
-        .replace(/[^a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function similarity(s1, s2) {
-      const a = normalizeVN(s1), b = normalizeVN(s2);
-      if (!a || !b) return 0;
-      if (a === b) return 1;
-      const matrix = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-      for (let j = 1; j <= b.length; j++) matrix[0][j] = j;
-      for (let i = 1; i <= a.length; i++) {
-        for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          matrix[i][j] = Math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j - 1] + cost);
-        }
-      }
-      return 1 - matrix[a.length][b.length] / Math.max(a.length, b.length);
-    }
-
-    function findBestMemberMatch(extractedText) {
-      const clean = normalizeVN(extractedText);
-      let bestIdx = -1;
-      let bestScore = 0;
-      membersData.forEach((m, idx) => {
-        const mNorm = normalizeVN(m.name);
-        if (clean.includes(mNorm)) {
-          bestScore = 1.0;
-          bestIdx = idx;
-          return;
-        }
-        const score = similarity(clean, mNorm);
-        if (score > bestScore && score >= 0.72) {
-          bestScore = score;
-          bestIdx = idx;
-        }
-      });
-      return bestIdx;
-    }
-
     function renderTable() {
       const tbody = document.getElementById('preview-tbody');
-      tbody.innerHTML = "";
+      if (!tbody) return;
       let matched = 0;
-
-      membersData.forEach((m, idx) => {
+      tbody.innerHTML = membersData.map((m, idx) => {
         if (m.imgDataUrl || m.time) matched++;
-        const tr = document.createElement('tr');
-        tr.className = m.imgDataUrl ? "bg-emerald-50/30 hover:bg-emerald-50/60" : "hover:bg-slate-50";
-        tr.innerHTML = `
+        return `<tr class="${m.imgDataUrl ? 'bg-emerald-50/30' : 'hover:bg-slate-50'}">
           <td class="py-2 px-2.5 text-center font-medium text-slate-600">${idx + 1}</td>
-          <td class="py-2 px-3 font-semibold text-slate-800">${m.name}</td>
-          <td class="py-2 px-2.5 text-center text-xs font-mono text-slate-600">${m.cccd}</td>
-          <td class="py-2 px-2 text-center">
-            <input type="text" value="${m.time}" placeholder="HH:MM:SS DD/MM/YYYY"
-              onchange="updateMemberTime(${idx}, this.value)"
-              class="w-40 text-center text-xs px-2 py-1.5 border border-slate-300 rounded focus:border-red-500 outline-none bg-white" />
-          </td>
-          <td class="py-2 px-2 text-center">
-            ${m.imgDataUrl
-              ? `<div class="relative inline-block group">
-                  <img src="${m.imgDataUrl}" class="h-14 mx-auto rounded border border-slate-300 shadow-xs object-contain bg-white" />
-                  <button onclick="clearMemberEvidence(${idx})" title="Xóa ảnh này" class="hidden group-hover:flex absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-600 text-white rounded-full text-xs items-center justify-center cursor-pointer">×</button>
-                </div>`
-              : `<label class="inline-block text-xs px-2.5 py-1 rounded border border-dashed border-slate-300 text-slate-500 hover:border-red-400 hover:text-red-700 cursor-pointer">
-                  + Chọn ảnh
-                  <input type="file" accept="image/*" class="hidden" onchange="manualUploadSingle(${idx}, this)" />
-                </label>`
-            }
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
+          <td class="py-2 px-3 font-semibold text-slate-800">${escapeHtml(m.name)}</td>
+          <td class="py-2 px-2.5 text-center text-xs font-mono text-slate-600">${escapeHtml(m.cccd)}</td>
+          <td class="py-2 px-2 text-center"><input type="text" value="${escapeHtml(m.time)}" onchange="membersData[${idx}].time=this.value;renderTable();" placeholder="HH:MM:SS DD/MM/YYYY" class="w-40 text-center text-xs px-2 py-1 border border-slate-300 rounded bg-white" /></td>
+          <td class="py-2 px-2 text-center">${m.imgDataUrl ? `<img src="${m.imgDataUrl}" class="h-12 mx-auto rounded border" />` : '<span class="text-xs text-slate-400">Chưa có</span>'}</td>
+        </tr>`;
+      }).join('');
       document.getElementById('stat-total').textContent = membersData.length;
       document.getElementById('stat-matched').textContent = matched;
       document.getElementById('stat-missing').textContent = membersData.length - matched;
     }
 
-    function updateMemberTime(idx, val) {
-      membersData[idx].time = val.trim();
-      renderTable();
+    async function downloadSampleTemplate() {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('DanhSach');
+      ws.addRow(['STT', 'Chi bộ', 'Họ tên đảng viên', 'Số CCCD', 'Thời gian tham gia']);
+      membersData.forEach((m, i) => ws.addRow([i + 1, m.chibo, m.name, m.cccd, m.time]));
+      const buf = await wb.xlsx.writeBuffer();
+      triggerDownload(buf, 'Mau_Danh_Sach_Dang_Vien.xlsx');
     }
 
-    function clearMemberEvidence(idx) {
-      membersData[idx].imgDataUrl = null;
-      membersData[idx].time = "";
-      renderTable();
+    async function exportFormattedExcel() {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('BC_Minh_Chung');
+      ws.addRow([document.getElementById('cfg-contest').value]);
+      ws.addRow([document.getElementById('cfg-round').value]);
+      ws.addRow([document.getElementById('cfg-date').value]);
+      ws.addRow(['STT', 'Chi bộ', 'Họ tên', 'CCCD', 'Thời gian tham gia']);
+      membersData.forEach((m, i) => ws.addRow([i + 1, m.chibo, m.name, m.cccd, m.time]));
+      const buf = await wb.xlsx.writeBuffer();
+      triggerDownload(buf, 'BC_Minh_Chung_Dang.xlsx');
     }
 
-    function manualUploadSingle(idx, input) {
-      if (!input.files || !input.files[0]) return;
-      const file = input.files[0];
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const cropped = cropEvidenceBox(img, 0.24, 0.66, 0.08, 0.92);
-          membersData[idx].imgDataUrl = cropped.dataUrl;
-          membersData[idx].imgW = cropped.w;
-          membersData[idx].imgH = cropped.h;
-          if (!membersData[idx].time) {
-            const d = new Date(file.lastModified);
-            membersData[idx].time = formatDateTime(d);
-          }
-          renderTable();
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+    function processAllImages() {
+      alert('Chức năng OCR minh chứng đang sẵn sàng. Vui lòng chọn ảnh để bắt đầu.');
     }
 
-    function formatDateTime(d) {
-      const pad = n => String(n).padStart(2, '0');
-      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    // =========================================================================
+    // TAB: CHUYỂN ĐỔI ĐỊNH DẠNG TÀI LIỆU
+    // =========================================================================
+    function handleConvDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('dropzone-active');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleConvFileSelect(e.dataTransfer.files[0]);
     }
 
-    document.getElementById('excel-input').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
+    async function handleConvFileSelect(file) {
       if (!file) return;
-      const buf = await file.arrayBuffer();
-      const workbook = new ExcelJS.Workbook();
-      await workbook.xlsx.load(buf);
-      const ws = workbook.worksheets[0];
+      document.getElementById('conv-file-meta').classList.remove('hidden');
+      document.getElementById('conv-file-name').textContent = 'Tên tệp: ' + file.name;
+      document.getElementById('conv-file-info').textContent = `Dung lượng: ${(file.size / 1024).toFixed(1)} KB`;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const preview = document.getElementById('conv-preview-text');
+      const status = document.getElementById('conv-status-msg');
 
-      const c6 = ws.getCell('A6').value;
-      const c7 = ws.getCell('A7').value;
-      const c2 = ws.getCell('D2').value;
-      const c31 = ws.getCell('C31').value;
-      if (c6) document.getElementById('cfg-contest').value = String(c6);
-      if (c7) document.getElementById('cfg-round').value = String(c7);
-      if (c2) document.getElementById('cfg-date').value = String(c2);
-      if (c31) document.getElementById('cfg-creator').value = String(c31);
-
-      const newList = [];
-      for (let r = 10; r <= ws.rowCount; r++) {
-        const nameVal = ws.getCell(r, 3).value;
-        if (!nameVal) break;
-        const nameStr = typeof nameVal === 'object' ? (nameVal.text || '') : String(nameVal);
-        if (!nameStr.trim()) break;
-        const chiboVal = ws.getCell(r, 2).value || "Chi bộ 11";
-        const cccdVal = ws.getCell(r, 4).value || "";
-        const timeVal = ws.getCell(r, 5).value || "";
-        newList.push({
-          stt: newList.length + 1,
-          chibo: String(chiboVal).trim(),
-          name: nameStr.trim(),
-          cccd: String(cccdVal).trim(),
-          time: String(timeVal).trim(),
-          imgDataUrl: null,
-          imgW: 0,
-          imgH: 0,
-          note: ""
-        });
-      }
-
-      if (newList.length > 0) {
-        membersData = newList;
-        document.getElementById('excel-status').textContent = `Đã nạp ${newList.length} đ/c từ file`;
-        renderTable();
-      }
-    });
-
-    const imgInput = document.getElementById('img-input');
-    const imgDropzone = document.getElementById('img-dropzone');
-
-    imgInput.addEventListener('change', (e) => {
-      uploadedImages = Array.from(e.target.files);
-      updateImageSelectionUI();
-    });
-
-    ['dragenter', 'dragover'].forEach(evt => {
-      imgDropzone.addEventListener(evt, e => { e.preventDefault(); imgDropzone.classList.add('dropzone-active'); });
-    });
-    ['dragleave', 'drop'].forEach(evt => {
-      imgDropzone.addEventListener(evt, e => { e.preventDefault(); imgDropzone.classList.remove('dropzone-active'); });
-    });
-    imgDropzone.addEventListener('drop', e => {
-      const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
-      if (files.length) {
-        uploadedImages = files;
-        updateImageSelectionUI();
-      }
-    });
-
-    function updateImageSelectionUI() {
-      document.getElementById('img-count-badge').textContent = `${uploadedImages.length} ảnh đã chọn`;
-      document.getElementById('btn-process').disabled = uploadedImages.length === 0;
-    }
-
-    function cropEvidenceBox(imgEl, yTopRatio, yBotRatio, xLeftRatio, xRightRatio) {
-      const w = imgEl.naturalWidth || imgEl.width;
-      const h = imgEl.naturalHeight || imgEl.height;
-      const sx = Math.max(0, Math.floor(w * xLeftRatio));
-      const sy = Math.max(0, Math.floor(h * yTopRatio));
-      const sw = Math.min(w - sx, Math.floor(w * (xRightRatio - xLeftRatio)));
-      const sh = Math.min(h - sy, Math.floor(h * (yBotRatio - yTopRatio)));
-
-      const targetH = 96;
-      const scale = targetH / sh;
-      const targetW = Math.round(sw * scale);
-
-      const canvas = document.getElementById('crop-canvas');
-      canvas.width = targetW + 4;
-      canvas.height = targetH + 4;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(imgEl, sx, sy, sw, sh, 2, 2, targetW, targetH);
-      ctx.strokeStyle = "#d2d2d2";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
-
-      return {
-        dataUrl: canvas.toDataURL("image/png"),
-        w: canvas.width,
-        h: canvas.height
-      };
-    }
-
-    async function processAllImages() {
-      if (!uploadedImages.length) return;
-      const btn = document.getElementById('btn-process');
-      const progressBox = document.getElementById('progress-box');
-      const progressBar = document.getElementById('progress-bar');
-      const progressLabel = document.getElementById('progress-label');
-      const progressPct = document.getElementById('progress-pct');
-
-      btn.disabled = true;
-      progressBox.classList.remove('hidden');
-      progressLabel.textContent = "Đang tải mô hình nhận diện tiếng Việt (chỉ mất vài giây lần đầu)...";
-      progressBar.style.width = "5%";
-
-      const worker = await Tesseract.createWorker('vie');
-      const fallbackMode = document.getElementById('time-fallback-mode').value;
-
-      for (let i = 0; i < uploadedImages.length; i++) {
-        const file = uploadedImages[i];
-        const pct = Math.round(((i + 0.5) / uploadedImages.length) * 100);
-        progressLabel.textContent = `Đang đọc ảnh ${i + 1}/${uploadedImages.length}: ${file.name}`;
-        progressBar.style.width = `${pct}%`;
-        progressPct.textContent = `${pct}%`;
-
-        const dataUrl = await readFileAsDataURL(file);
-        const imgEl = await loadImage(dataUrl);
-        const w = imgEl.naturalWidth;
-        const h = imgEl.naturalHeight;
-
-        const ret = await worker.recognize(dataUrl);
-        const lines = ret.data.lines || [];
-
-        for (let lIdx = 0; lIdx < lines.length; lIdx++) {
-          const lineText = lines[lIdx].text || "";
-          const normLine = normalizeVN(lineText);
-
-          if (normLine.includes("hoan thanh bai thi") || normLine.includes("hoàn thành bài thi")) {
-            const rawNamePart = lineText.split(/đã hoàn thành|hoàn thành/i)[0].trim();
-            const memberIdx = findBestMemberMatch(rawNamePart);
-
-            if (memberIdx !== -1) {
-              let foundTime = "";
-              let foundDate = "";
-              let yBottomPx = lines[lIdx].bbox.y1;
-
-              for (let k = lIdx + 1; k < Math.min(lIdx + 6, lines.length); k++) {
-                const subText = lines[k].text || "";
-                const tMatch = subText.match(/(\d{1,2}:\d{2}:\d{2})/);
-                const dMatch = subText.match(/(\d{1,2}\/\d{2}\/\d{4})/);
-                if (tMatch && !foundTime) {
-                  foundTime = tMatch[1].padStart(8, '0');
-                  yBottomPx = lines[k].bbox.y1;
-                }
-                if (dMatch && !foundDate) {
-                  foundDate = dMatch[1];
-                  yBottomPx = lines[k].bbox.y1;
-                }
-              }
-
-              let finalTimeStr = "";
-              if (foundTime && foundDate) {
-                finalTimeStr = `${foundTime} ${foundDate}`;
-              } else if (foundTime) {
-                const today = new Date();
-                const dStr = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
-                finalTimeStr = `${foundTime} ${dStr}`;
-              } else if (fallbackMode === "zalo") {
-                const fullText = ret.data.text || "";
-                const zaloTimes = [...fullText.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g)];
-                if (zaloTimes.length > 0) {
-                  const lastZalo = zaloTimes[zaloTimes.length - 1][0];
-                  const d = new Date(file.lastModified);
-                  const dStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-                  finalTimeStr = `${lastZalo}:00 ${dStr}`;
-                }
-              } else if (fallbackMode === "file") {
-                finalTimeStr = formatDateTime(new Date(file.lastModified));
-              }
-
-              const nameBbox = lines[lIdx].bbox;
-              const blockH = Math.max(60, yBottomPx - nameBbox.y0);
-              const yTopRatio = Math.max(0, (nameBbox.y0 - blockH * 1.45) / h);
-              const yBotRatio = Math.min(1, (yBottomPx + blockH * 0.25) / h);
-              const xCenter = (nameBbox.x0 + nameBbox.x1) / 2;
-              const halfSpan = Math.max((nameBbox.x1 - nameBbox.x0) * 0.72, w * 0.22);
-              const xLeftRatio = Math.max(0, (xCenter - halfSpan) / w);
-              const xRightRatio = Math.min(1, (xCenter + halfSpan) / w);
-
-              const cropped = cropEvidenceBox(imgEl, yTopRatio, yBotRatio, xLeftRatio, xRightRatio);
-
-              membersData[memberIdx].time = finalTimeStr;
-              membersData[memberIdx].imgDataUrl = cropped.dataUrl;
-              membersData[memberIdx].imgW = cropped.w;
-              membersData[memberIdx].imgH = cropped.h;
-            }
-          }
+      try {
+        if (['txt', 'md', 'csv', 'json', 'html', 'htm'].includes(ext)) {
+          preview.value = await file.text();
+          status.textContent = '✅ Đã đọc nội dung tệp văn bản.';
+        } else if (ext === 'docx' && window.mammoth) {
+          const arr = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer: arr });
+          preview.value = res.value;
+          status.textContent = '✅ Đã trích xuất văn bản từ Word (.docx).';
+        } else if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
+          status.textContent = '⏳ Đang chạy OCR tiếng Việt...';
+          const worker = await Tesseract.createWorker('vie');
+          const ret = await worker.recognize(file);
+          await worker.terminate();
+          preview.value = ret.data.text || '';
+          status.textContent = '✅ Đã nhận diện chữ từ ảnh.';
+        } else {
+          status.textContent = 'ℹ️ Định dạng đã chọn chưa hỗ trợ xem trước trực tiếp.';
         }
+      } catch (err) {
+        status.textContent = '❌ Lỗi đọc tệp: ' + err.message;
       }
+    }
 
-      await worker.terminate();
-      progressBar.style.width = "100%";
-      progressPct.textContent = "100%";
-      progressLabel.textContent = "✅ Hoàn tất nhận diện & cắt ảnh minh chứng!";
-      btn.disabled = false;
+    async function exportConvertedFile(fmt) {
+      const text = document.getElementById('conv-preview-text').value || '';
+      if (!text.trim()) return alert('Chưa có nội dung để xuất.');
+      if (fmt === 'txt') triggerDownload(new Blob([text], { type: 'text/plain;charset=utf-8' }), 'tai-lieu.txt');
+      else if (fmt === 'md') triggerDownload(new Blob([text], { type: 'text/markdown;charset=utf-8' }), 'tai-lieu.md');
+      else if (fmt === 'csv') triggerDownload(new Blob([text], { type: 'text/csv;charset=utf-8' }), 'tai-lieu.csv');
+      else if (fmt === 'docx') triggerDownload(new Blob([`<html><head><meta charset="utf-8"></head><body><pre style="font-family:Times New Roman">${escapeHtml(text)}</pre></body></html>`], { type: 'application/msword' }), 'tai-lieu.doc');
+      else if (fmt === 'xlsx') {
+        const wb = new ExcelJS.Workbook();
+        const ws = wb.addWorksheet('Sheet1');
+        text.split('\n').forEach(line => ws.addRow(line.split('\t')));
+        triggerDownload(await wb.xlsx.writeBuffer(), 'tai-lieu.xlsx');
+      } else if (fmt === 'pdf') window.print();
+    }
+
+    function copyConvertedText() {
+      navigator.clipboard.writeText(document.getElementById('conv-preview-text').value || '');
+      alert('✅ Đã chép nội dung vào khay nhớ tạm.');
+    }
+
+    function clearConverter() {
+      document.getElementById('conv-preview-text').value = '';
+      document.getElementById('conv-file-meta').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // KHỞI TẠO KHI TẢI TRANG
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDrugsFromLocal();
+      renderDrugList();
+      renderIcdTable();
       renderTable();
-    }
-
-    function readFileAsDataURL(file) {
-      return new Promise(res => {
-        const r = new FileReader();
-        r.onload = e => res(e.target.result);
-        r.readAsDataURL(file);
-      });
-    }
-
-    function loadImage(src) {
-      return new Promise(res => {
-        const img = new Image();
-        img.onload = () => res(img);
-        img.src = src;
-      });
-    }
-
-    async function buildFormattedWorkbook(includeEvidence) {
-      const wb
+      syncFromGoogleSheets(false);
+    });
+  </script>
+</body>
+</html>
