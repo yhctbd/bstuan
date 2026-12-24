@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khoa YHCT - Bộ Công Cụ & Tra Cứu Thuốc Thành Phẩm (v26.1.5)</title>
+  <title>Khoa YHCT - Bộ Công Cụ & Tra Cứu Thuốc Thành Phẩm (v26.1.6)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- ExcelJS -->
@@ -124,7 +124,7 @@
         </div>
         <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
           <span class="inline-flex items-center gap-1 font-medium text-teal-800">🌿 Y học Cổ truyền số</span>
-          <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">v26.1.5</span>
+          <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-semibold">v26.1.6</span>
         </div>
       </div>
 
@@ -145,7 +145,7 @@
       <button onclick="toggleMobileSidebar(true)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-bold cursor-pointer">
         ☰ Menu
       </button>
-      <span class="font-bold text-sm text-teal-800">Khoa YHCT • v26.1.5</span>
+      <span class="font-bold text-sm text-teal-800">Khoa YHCT • v26.1.6</span>
       <button onclick="syncFromGoogleSheets(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 font-semibold cursor-pointer">🔄 Sync</button>
     </header>
 
@@ -593,7 +593,7 @@
         <div class="text-xs bg-teal-50 border border-teal-200 rounded-xl p-3.5 space-y-1 text-teal-950">
           <div class="font-bold">🔗 Đường dẫn Google Apps Script đang kết nối trực tiếp:</div>
           <div class="font-mono break-all text-[11px] bg-white px-2.5 py-1.5 rounded border border-teal-200 select-all">https://script.google.com/macros/s/AKfycbwLAp0S-9REobGLlIIO2lUzx907Ri8SNvtUiMWYwHZY04sXHILazWJyYtaBQVg7pxdbVQ/exec</div>
-          <p class="text-slate-600 pt-1">Bản <strong>v26.1.5</strong> đồng bộ chéo mọi thay đổi <strong>thông tin thuốc</strong> (tên, thành phần, quy cách, liều, chỉ định, CCĐ, ghi chú) cho cả 2 cơ sở <code>CS1</code> &amp; <code>CS2</code>, trong khi trạng thái <strong>Tạm hết / Có hàng lại</strong> được lưu riêng biệt cho từng cơ sở.</p>
+          <p class="text-slate-600 pt-1">Bản <strong>v26.1.6</strong> đồng bộ chéo mọi thay đổi <strong>thông tin thuốc</strong> (tên, thành phần, quy cách, liều, chỉ định, CCĐ, ghi chú) cho cả 2 cơ sở <code>CS1</code> &amp; <code>CS2</code>, trong khi trạng thái <strong>Tạm hết / Có hàng lại</strong> được lưu riêng biệt cho từng cơ sở.</p>
         </div>
         <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <li><strong>Cập nhật lên GitHub Pages:</strong> Đổi tên tệp tải về thành <code>index.html</code>, vào kho lưu trữ GitHub của bạn &rarr; <strong>Add file &rarr; Upload files</strong> &rarr; kéo thả tệp <code>index.html</code> đè lên tệp cũ &rarr; nhấn <strong>Commit changes</strong>.</li>
@@ -682,7 +682,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLAp0S-9REobGLlIIO2lUzx907Ri8SNvtUiMWYwHZY04sXHILazWJyYtaBQVg7pxdbVQ/exec";
-    const STORAGE_KEY_DRUGS = "yhct_drugs_db_v26_1_5";
+    const STORAGE_KEY_DRUGS = "yhct_drugs_db_v26_1_6";
     const STORAGE_KEY_FACILITY = "yhct_last_facility";
 
     let currentFacility = (localStorage.getItem(STORAGE_KEY_FACILITY) === 'CS2') ? 'CS2' : 'CS1';
@@ -757,7 +757,7 @@
     }
 
     // =========================================================================
-    // v26.1.5: BỘ LỌC NHÓM BỆNH CHÍNH XÁC (KHỚP KHÔNG DẤU normalizeVN)
+    // v26.1.6: BỘ LỌC NHÓM BỆNH CHÍNH XÁC (KHỚP KHÔNG DẤU normalizeVN)
     // =========================================================================
     const QUICK_FILTER_GROUPS = {
       gan: ['viem gan', 'men gan', 'mat gan', 'giai doc', 'mun nhot', 'man ngua', 'vang da', 'xo gan', 'thap nhiet', 'gan mat', 'tieu doc', 'nang gan', 'nhiem mo'],
@@ -892,16 +892,38 @@
     async function postToAppsScript(payload) {
       setSyncBadge('Đang lưu...', 'wait');
       try {
-        await fetch(APPS_SCRIPT_URL, {
+        // Thử gửi bình thường để đọc được phản hồi thật từ Google Apps Script
+        const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (e) {}
+        if (data && data.status === 'error') {
+          throw new Error(data.message || 'Google Sheets báo lỗi khi ghi dữ liệu');
+        }
         setSyncBadge('Đã lưu lên Sheets', 'ok');
+        return { ok: true, data };
       } catch (err) {
-        console.warn('Lỗi POST Apps Script:', err);
-        setSyncBadge('Lưu cục bộ', 'err');
+        // Fallback no-cors nếu trình duyệt chặn đọc response (do redirect của Apps Script)
+        console.warn('Chuyển sang fallback no-cors POST:', err);
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          setSyncBadge('Đã gửi lên Sheets', 'ok');
+          return { ok: true, opaque: true };
+        } catch (err2) {
+          console.error('Lỗi POST Apps Script:', err2);
+          setSyncBadge('Lưu cục bộ', 'err');
+          return { ok: false, error: err2.message };
+        }
       }
     }
 
@@ -1058,7 +1080,7 @@
     }
 
     // =========================================================================
-    // v26.1.5: TRẠNG THÁI "TẠM HẾT" / "CÓ HÀNG LẠI" -> RIÊNG TỪNG CƠ SỞ
+    // v26.1.6: TRẠNG THÁI "TẠM HẾT" / "CÓ HÀNG LẠI" -> RIÊNG TỪNG CƠ SỞ
     // =========================================================================
     function showUndoToast(message) {
       const toast = document.getElementById('undo-toast');
@@ -1166,11 +1188,18 @@
     }
 
     // =========================================================================
-    // v26.1.5: SỬA THÔNG TIN THUỐC -> ĐỒNG BỘ CHUNG CẢ CS1 & CS2
+    // v26.1.6: SỬA THÔNG TIN THUỐC -> ĐỒNG BỘ CHUNG CẢ CS1 & CS2
     //          (NHƯNG GIỮ NGUYÊN TRẠNG THÁI TẠM HẾT RIÊNG CỦA TỪNG CƠ SỞ)
     // =========================================================================
-    function saveDrugForm(e) {
+    async function saveDrugForm(e) {
       e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '⏳ Đang lưu & đồng bộ...';
+      }
+
       const editIdx = parseInt(document.getElementById('edit-drug-index').value, 10);
       const targetFac = document.getElementById('f-drug-facility').value;
       const oldDrug = editIdx >= 0 ? drugsDB[currentFacility][editIdx] : {};
@@ -1193,6 +1222,7 @@
         noteHtml: ""
       };
 
+      const payloads = [];
       if (editIdx >= 0) {
         ['CS1', 'CS2'].forEach(fac => {
           const idx = drugsDB[fac].findIndex(d => normalizeVN(d.name) === oldNameNorm);
@@ -1200,18 +1230,20 @@
             const keepOos = Boolean(drugsDB[fac][idx].outOfStock);
             const updated = { ...drugsDB[fac][idx], ...sharedInfo, outOfStock: keepOos };
             drugsDB[fac][idx] = updated;
-            postToAppsScript({
+            payloads.push({
               action: 'upsertDrug',
               sheet: fac,
+              facility: fac,
               oldName: oldDrug.name || updated.name,
               drug: updated
             });
           } else if (fac === currentFacility) {
             const updated = { stt: oldDrug.stt || 0, ...sharedInfo, outOfStock: Boolean(oldDrug.outOfStock) };
             drugsDB[fac][editIdx] = updated;
-            postToAppsScript({
+            payloads.push({
               action: 'upsertDrug',
               sheet: fac,
+              facility: fac,
               oldName: oldDrug.name || updated.name,
               drug: updated
             });
@@ -1222,18 +1254,39 @@
         targets.forEach(fac => {
           const newObj = { stt: drugsDB[fac].length + 1, ...sharedInfo, outOfStock: false };
           drugsDB[fac].push(newObj);
-          postToAppsScript({
+          payloads.push({
             action: 'upsertDrug',
             sheet: fac,
-            oldName: newObj.name,
+            facility: fac,
+            isNew: true,
+            oldName: '',
             drug: newObj
           });
         });
       }
 
+      // Lưu ngay vào máy trước để hiển thị tức thì
       saveDrugsToLocal();
-      toggleAddDrugModal(false);
       renderDrugList();
+
+      // Gửi tuần tự lên Google Sheets (tránh xung đột khi ghi đồng thời 2 sheet CS1 & CS2)
+      let allOk = true;
+      for (const pl of payloads) {
+        const res = await postToAppsScript(pl);
+        if (!res.ok) allOk = false;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+      }
+      toggleAddDrugModal(false);
+
+      if (allOk) {
+        showUndoToast(`✅ Đã gửi lưu "${sharedInfo.name}" lên Google Sheets!`);
+      } else {
+        alert('⚠️ Đã lưu trên máy nhưng gửi lên Google Sheets bị lỗi mạng. Vui lòng kiểm tra kết nối và thử lại.');
+      }
     }
 
     function resetCustomDrugs() {
@@ -1263,7 +1316,7 @@
         });
       });
       const buf = await wb.xlsx.writeBuffer();
-      triggerDownload(buf, 'Kho_Thuoc_Thanh_Pham_YHCT_2026_v26_1_5.xlsx');
+      triggerDownload(buf, 'Kho_Thuoc_Thanh_Pham_YHCT_2026_v26_1_6.xlsx');
     }
 
     function triggerDownload(bufferOrBlob, filename) {
