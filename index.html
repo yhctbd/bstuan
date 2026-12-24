@@ -1237,8 +1237,7 @@
           if (st) st.textContent = '⚠️ Không đọc được chữ từ ảnh. Vui lòng chụp rõ hơn.';
           return;
         }
-        const lines = rawText.split(/?
-/).map(l => l.trim()).filter(Boolean);
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         // Đoán tên thuốc là dòng đầu tiên ngắn gọn nếu ô tên đang trống
         const nameEl = document.getElementById('f-drug-name');
         if (!nameEl.value.trim() && lines.length > 0) {
@@ -1252,14 +1251,10 @@
           }
           return '';
         };
-        const ing = extractSection([/thành\s*phần\s*[:\-]?\s*([\s\S]{5,300}?)(?=
-\s*(?:chỉ\s*định|công\s*dụng|liều\s*dùng|cách\s*dùng|chống\s*chỉ\s*định|quy\s*cách|bảo\s*quản)|$)/i]);
-        const ind = extractSection([/(?:chỉ\s*định|công\s*dụng)\s*[:\-]?\s*([\s\S]{5,400}?)(?=
-\s*(?:liều\s*dùng|cách\s*dùng|chống\s*chỉ\s*định|thận\s*trọng|tác\s*dụng\s*phụ|bảo\s*quản)|$)/i]);
-        const dos = extractSection([/(?:liều\s*dùng|cách\s*dùng|liều\s*lượng)\s*[:\-]?\s*([\s\S]{5,350}?)(?=
-\s*(?:chống\s*chỉ\s*định|thận\s*trọng|tác\s*dụng\s*phụ|quy\s*cách|bảo\s*quản)|$)/i]);
-        const con = extractSection([/(?:chống\s*chỉ\s*định|thận\s*trọng)\s*[:\-]?\s*([\s\S]{5,350}?)(?=
-\s*(?:tác\s*dụng\s*phụ|tương\s*tác|bảo\s*quản|quy\s*cách|hạn\s*dùng)|$)/i]);
+        const ing = extractSection([/thành\s*phần\s*[:\-]?\s*([\s\S]{5,300}?)(?=\n\s*(?:chỉ\s*định|công\s*dụng|liều\s*dùng|cách\s*dùng|chống\s*chỉ\s*định|quy\s*cách|bảo\s*quản)|$)/i]);
+        const ind = extractSection([/(?:chỉ\s*định|công\s*dụng)\s*[:\-]?\s*([\s\S]{5,400}?)(?=\n\s*(?:liều\s*dùng|cách\s*dùng|chống\s*chỉ\s*định|thận\s*trọng|tác\s*dụng\s*phụ|bảo\s*quản)|$)/i]);
+        const dos = extractSection([/(?:liều\s*dùng|cách\s*dùng|liều\s*lượng)\s*[:\-]?\s*([\s\S]{5,350}?)(?=\n\s*(?:chống\s*chỉ\s*định|thận\s*trọng|tác\s*dụng\s*phụ|quy\s*cách|bảo\s*quản)|$)/i]);
+        const con = extractSection([/(?:chống\s*chỉ\s*định|thận\s*trọng)\s*[:\-]?\s*([\s\S]{5,350}?)(?=\n\s*(?:tác\s*dụng\s*phụ|tương\s*tác|bảo\s*quản|quy\s*cách|hạn\s*dùng)|$)/i]);
 
         if (ing) document.getElementById('f-drug-ingredient').value = ing;
         if (ind) document.getElementById('f-drug-indication').value = ind;
